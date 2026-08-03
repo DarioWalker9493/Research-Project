@@ -142,6 +142,36 @@ def parse_concentration(raw_value: object) -> dict[str, object]:
         "uncertainty": None,
     }
 
+def normalize_unit(raw_unit: object) -> str | None:
+    """Standardize common concentration units from DBAASP."""
+
+    if raw_unit is None:
+        return None
+
+    unit = str(raw_unit).strip()
+
+    if not unit:
+        return None
+
+    normalized = (
+        unit.lower()
+        .replace("μ", "µ")
+        .replace(" ", "")
+    )
+
+    aliases = {
+        "µm": "uM",
+        "um": "uM",
+        "nm": "nM",
+        "µg/ml": "ug/mL",
+        "ug/ml": "ug/mL",
+        "mg/l": "ug/mL",
+    }
+
+    return aliases.get(normalized, unit)
+
+
+
 def extract_target_activities(peptides: list[dict]) -> pd.DataFrame:
     rows: list[dict] = []
 
@@ -194,9 +224,46 @@ def main() -> None:
         axis=1,
     )
 
+    activities["unit_normalized"] = activities["unit_raw"].apply(
+        normalize_unit
+    )
+
+    activities["is_mic"] = (
+        activities["measure_type"]
+        .fillna("")
+        .str.strip()
+        .str.upper()
+        .eq("MIC")
+    )
+
+    mic_rows = activities[activities["is_mic"]].copy()
+
+    print()
+    print("MIC units:")
+    print(mic_rows["unit_normalized"].value_counts(dropna=False))
+
+    print()
+    print("MIC value types:")
+    print(mic_rows["value_type"].value_counts(dropna=False))
+
+
+
+    
+    print()
+    print("Activity measure types:")
+    print(activities["measure_type"].value_counts(dropna=False))
+
+    print()
+    print("MIC rows:")
+    print(activities["is_mic"].value_counts(dropna=False))
+    
     print()
     print("Concentration value types:")
     print(activities["value_type"].value_counts(dropna=False))
+
+    print()
+    print("Normalized units:")
+    print(activities["unit_normalized"].value_counts(dropna=False))
 
     unparsed_values = (
         activities.loc[
