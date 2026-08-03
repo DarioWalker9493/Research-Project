@@ -1,10 +1,22 @@
 # Research-Project
+## Overview
 
-Clone repo:
+Development of protein language models for species-aware antimicrobial peptide redesign with mechanistic interpretability.
 
-git clone https://github.com/DarioWalker9493/Research-Project
+---
 
-set-up virtual environment:
-.venv\Scripts\activate
+## Setup
+
+```bash
+git clone https://github.com/DarioWalker9493/Research-Project.git
+
+cd Research-Project
+
 uv sync
+```
+
+Run
+
+```bash
 uv run python main.py
+```
