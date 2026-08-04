@@ -180,6 +180,10 @@ def extract_target_activities(peptides: list[dict]) -> pd.DataFrame:
         dbaasp_id = peptide.get("dbaaspId")
         sequence = peptide.get("sequence")
         peptide_name = peptide.get("name")
+        monomers = peptide.get("monomers", [])
+        complexity = (
+                peptide.get("complexity") or {}
+        ).get("name")
 
         for activity in peptide.get("targetActivities", []):
             target_species = activity.get("targetSpecies") or {}
@@ -193,6 +197,7 @@ def extract_target_activities(peptides: list[dict]) -> pd.DataFrame:
                     "dbaasp_id": dbaasp_id,
                     "peptide_name": peptide_name,
                     "sequence": sequence,
+                    "monomers_raw": monomers,
                     "activity_id": activity.get("id"),
                     "target_species_raw": target_species.get("name"),
                     "measure_type": measure_group.get("name"),
@@ -201,6 +206,8 @@ def extract_target_activities(peptides: list[dict]) -> pd.DataFrame:
                     "medium_raw": medium.get("name"),
                     "reference": activity.get("reference"),
                     "note": activity.get("note"),
+                    "complexity": complexity,
+                    
                 }
             )
 
@@ -212,6 +219,65 @@ def main() -> None:
 
     peptides = load_json_files()
     activities = extract_target_activities(peptides)
+
+
+    missing_sequences = activities["sequence"].isna().sum()
+
+    empty_sequences = (
+        activities["sequence"]
+        .fillna("")
+        .str.strip()
+        .eq("")
+        .sum()
+    )
+
+    print()
+    print("Sequence quality:")
+    print(f"Missing sequences: {missing_sequences}")
+    print(f"Empty sequences: {empty_sequences}")
+
+
+    sequence_missing_mask = (
+        activities["sequence"]
+        .fillna("")
+        .str.strip()
+        .eq("")
+    )
+
+    peptides_without_sequence = (
+        activities.loc[
+            sequence_missing_mask,
+            [
+                "peptide_id",
+                "dbaasp_id",
+                "peptide_name",
+            ],
+        ]
+        .drop_duplicates()
+    )
+
+    print()
+    print("Peptides without a sequence:")
+    print(peptides_without_sequence.to_string(index=False))
+
+
+    print()
+    print("Peptides without a sequence and their monomers:")
+
+    print(
+        activities.loc[
+            sequence_missing_mask,
+            [
+                "peptide_id",
+                "dbaasp_id",
+                "peptide_name",
+                "monomers_raw",
+            ],
+        ]
+        .drop_duplicates(subset=["peptide_id"])
+        .to_string(index=False)
+    )
+
 
     parsed = activities["concentration_raw"].apply(parse_concentration)
     parsed_df = pd.DataFrame(parsed.tolist())
@@ -248,7 +314,7 @@ def main() -> None:
 
 
 
-    
+
     print()
     print("Activity measure types:")
     print(activities["measure_type"].value_counts(dropna=False))
@@ -264,6 +330,18 @@ def main() -> None:
     print()
     print("Normalized units:")
     print(activities["unit_normalized"].value_counts(dropna=False))
+
+    print()
+    print("Complexity:")
+    print(
+        activities
+        .groupby("dbaasp_id")
+        .first()["complexity"]
+        .value_counts(dropna=False)
+    )
+
+
+
 
     unparsed_values = (
         activities.loc[
