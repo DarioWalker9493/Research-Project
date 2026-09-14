@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -17,12 +18,7 @@ STANDARD_AA = set(
 )
 
 
-def is_canonical_sequence(sequence):
-    """
-    True if the sequence consists only of the
-    20 standard uppercase amino-acid letters.
-    """
-
+def is_canonical(sequence):
     if not isinstance(sequence, str):
         return False
 
@@ -36,6 +32,20 @@ def is_canonical_sequence(sequence):
     )
 
 
+def get_name(obj):
+    """
+    Safely retrieve a DBAASP annotation name.
+    """
+
+    if obj is None:
+        return None
+
+    if isinstance(obj, dict):
+        return obj.get("name")
+
+    return str(obj)
+
+
 def main():
 
     # --------------------------------------------------
@@ -47,27 +57,15 @@ def main():
         low_memory=False,
     )
 
-    df["canonical_sequence"] = (
-        df["sequence"]
-        .apply(
-            is_canonical_sequence
+    canonical = df[
+        df["sequence"].apply(
+            is_canonical
         )
-    )
-
-    canonical_rows = df[
-        df["canonical_sequence"]
     ].copy()
 
     canonical_ids = set(
-        canonical_rows[
-            "dbaasp_id"
-        ]
+        canonical["dbaasp_id"]
         .astype(str)
-    )
-
-    print(
-        f"Canonical peptide-species rows: "
-        f"{len(canonical_rows)}"
     )
 
     print(
@@ -76,10 +74,20 @@ def main():
     )
 
     # --------------------------------------------------
-    # Inspect raw DBAASP structural annotations
+    # Counters
     # --------------------------------------------------
 
-    records = []
+    n_terminal = Counter()
+    c_terminal = Counter()
+
+    intrachain_types = Counter()
+    intrachain_cycle_types = Counter()
+
+    peptide_annotations = []
+
+    # --------------------------------------------------
+    # Inspect raw DBAASP records
+    # --------------------------------------------------
 
     for file_path in PEPTIDE_DIR.glob(
         "*.json"
@@ -99,185 +107,252 @@ def main():
         if dbaasp_id not in canonical_ids:
             continue
 
-        has_n_terminal_mod = (
+        # ----------------------------------------------
+        # Terminal modifications
+        # ----------------------------------------------
+
+        n_term = get_name(
             peptide.get("nTerminus")
-            is not None
         )
 
-        has_c_terminal_mod = (
+        c_term = get_name(
             peptide.get("cTerminus")
-            is not None
         )
 
-        has_unusual_aa = bool(
-            peptide.get(
-                "unusualAminoAcids"
-            )
-        )
+        if n_term:
+            n_terminal[n_term] += 1
 
-        has_intrachain_bond = bool(
+        if c_term:
+            c_terminal[c_term] += 1
+
+        # ----------------------------------------------
+        # Intrachain bonds
+        # ----------------------------------------------
+
+        bonds = (
             peptide.get(
                 "intrachainBonds"
             )
+            or []
         )
 
-        has_interchain_bond = bool(
-            peptide.get(
-                "interchainBonds"
+        bond_types_this_peptide = []
+        cycle_types_this_peptide = []
+
+        for bond in bonds:
+
+            bond_type = get_name(
+                bond.get("type")
             )
-        )
 
-        has_coordination_bond = bool(
-            peptide.get(
-                "coordinationBonds"
+            cycle_type = get_name(
+                bond.get("cycleType")
             )
-        )
 
-        plain_linear = not any(
-            [
-                has_n_terminal_mod,
-                has_c_terminal_mod,
-                has_unusual_aa,
-                has_intrachain_bond,
-                has_interchain_bond,
-                has_coordination_bond,
-            ]
-        )
+            if bond_type:
+                intrachain_types[
+                    bond_type
+                ] += 1
 
-        records.append(
+                bond_types_this_peptide.append(
+                    bond_type
+                )
+
+            if cycle_type:
+                intrachain_cycle_types[
+                    cycle_type
+                ] += 1
+
+                cycle_types_this_peptide.append(
+                    cycle_type
+                )
+
+        peptide_annotations.append(
             {
                 "dbaasp_id": dbaasp_id,
+                "n_terminus": n_term,
+                "c_terminus": c_term,
+                "intrachain_bond_count": (
+                    len(bonds)
+                ),
                 "has_n_terminal_mod": (
-                    has_n_terminal_mod
+                    n_term is not None
                 ),
                 "has_c_terminal_mod": (
-                    has_c_terminal_mod
-                ),
-                "has_unusual_aa": (
-                    has_unusual_aa
+                    c_term is not None
                 ),
                 "has_intrachain_bond": (
-                    has_intrachain_bond
+                    len(bonds) > 0
                 ),
-                "has_interchain_bond": (
-                    has_interchain_bond
+                "bond_types": "|".join(
+                    sorted(
+                        set(
+                            bond_types_this_peptide
+                        )
+                    )
                 ),
-                "has_coordination_bond": (
-                    has_coordination_bond
-                ),
-                "plain_linear": (
-                    plain_linear
+                "cycle_types": "|".join(
+                    sorted(
+                        set(
+                            cycle_types_this_peptide
+                        )
+                    )
                 ),
             }
         )
 
     annotations = pd.DataFrame(
-        records
-    )
-
-    print(
-        f"\nRaw records found: "
-        f"{len(annotations)}"
+        peptide_annotations
     )
 
     # --------------------------------------------------
-    # Peptide-level results
+    # N-terminal modifications
     # --------------------------------------------------
 
     print(
-        "\nCanonical peptides with annotations:"
+        "\nN-terminal modification types:"
     )
 
-    columns = [
-        "has_n_terminal_mod",
-        "has_c_terminal_mod",
-        "has_unusual_aa",
-        "has_intrachain_bond",
-        "has_interchain_bond",
-        "has_coordination_bond",
-    ]
+    if not n_terminal:
+        print("None")
 
-    for column in columns:
-
-        count = int(
-            annotations[column].sum()
-        )
-
-        print(
-            f"  {column}: "
-            f"{count} "
-            f"({count / len(annotations) * 100:.2f}%)"
-        )
-
-    plain_count = int(
-        annotations[
-            "plain_linear"
-        ].sum()
-    )
-
-    print(
-        f"\nPlain linear canonical peptides: "
-        f"{plain_count}"
-    )
-
-    print(
-        f"Fraction plain linear: "
-        f"{plain_count / len(annotations) * 100:.2f}%"
-    )
+    else:
+        for name, count in (
+            n_terminal.most_common(20)
+        ):
+            print(
+                f"  {name}: {count}"
+            )
 
     # --------------------------------------------------
-    # Map structural status back to model rows
+    # C-terminal modifications
     # --------------------------------------------------
 
-    status = dict(
-        zip(
-            annotations[
-                "dbaasp_id"
-            ],
-            annotations[
-                "plain_linear"
-            ],
-        )
+    print(
+        "\nC-terminal modification types:"
     )
 
-    canonical_rows[
-        "plain_linear"
+    if not c_terminal:
+        print("None")
+
+    else:
+        for name, count in (
+            c_terminal.most_common(20)
+        ):
+            print(
+                f"  {name}: {count}"
+            )
+
+    # --------------------------------------------------
+    # Intrachain bond types
+    # --------------------------------------------------
+
+    print(
+        "\nIntrachain bond types:"
+    )
+
+    if not intrachain_types:
+        print("None")
+
+    else:
+        for name, count in (
+            intrachain_types.most_common(20)
+        ):
+            print(
+                f"  {name}: {count}"
+            )
+
+    print(
+        "\nIntrachain cycle types:"
+    )
+
+    if not intrachain_cycle_types:
+        print("None")
+
+    else:
+        for name, count in (
+            intrachain_cycle_types
+            .most_common(20)
+        ):
+            print(
+                f"  {name}: {count}"
+            )
+
+    # --------------------------------------------------
+    # Modification combinations
+    # --------------------------------------------------
+
+    annotations[
+        "modification_pattern"
     ] = (
-        canonical_rows[
-            "dbaasp_id"
+        annotations[
+            [
+                "has_n_terminal_mod",
+                "has_c_terminal_mod",
+                "has_intrachain_bond",
+            ]
         ]
+        .astype(int)
         .astype(str)
-        .map(status)
-        .fillna(False)
-    )
-
-    plain_rows = canonical_rows[
-        canonical_rows[
-            "plain_linear"
-        ]
-    ]
-
-    print(
-        f"\nPlain linear canonical "
-        f"peptide-species rows: "
-        f"{len(plain_rows)}"
+        .agg(
+            "-".join,
+            axis=1,
+        )
     )
 
     print(
-        f"Fraction of full model dataset: "
-        f"{len(plain_rows) / len(df) * 100:.2f}%"
+        "\nModification combinations "
+        "(N-term / C-term / intrachain):"
     )
 
     print(
-        "\nGram distribution "
-        "of plain linear canonical rows:"
-    )
-
-    print(
-        plain_rows[
-            "gram_stain"
+        annotations[
+            "modification_pattern"
         ]
         .value_counts()
+        .to_string()
+    )
+
+    # --------------------------------------------------
+    # Map annotations back to model rows
+    # --------------------------------------------------
+
+    canonical = canonical.merge(
+        annotations,
+        on="dbaasp_id",
+        how="left",
+        validate="many_to_one",
+    )
+
+    print(
+        "\nCanonical model rows by "
+        "C-terminal modification:"
+    )
+
+    print(
+        canonical[
+            "c_terminus"
+        ]
+        .fillna(
+            "None"
+        )
+        .value_counts()
+        .head(20)
+        .to_string()
+    )
+
+    print(
+        "\nCanonical model rows with "
+        "intrachain bonds:"
+    )
+
+    print(
+        canonical[
+            "has_intrachain_bond"
+        ]
+        .value_counts(
+            dropna=False
+        )
         .to_string()
     )
 
