@@ -60,8 +60,12 @@ def main():
     sequences = (
         df["sequence"]
         .dropna()
-        .unique()
-        .copy()
+        .astype(str)
+        .drop_duplicates()
+        .to_numpy(
+            dtype=object,
+            copy=True,
+        )
     )
 
     rng = np.random.default_rng(
@@ -128,6 +132,7 @@ def main():
 
     df["split"] = (
         df["sequence"]
+        .astype(str)
         .map(
             split_mapping
         )
