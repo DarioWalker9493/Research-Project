@@ -16,9 +16,10 @@ def get_name(value):
 
     Examples:
         {"name": "µM"} -> "µM"
-        {"name": "Escherichia coli ATCC 25922"} ->
-            "Escherichia coli ATCC 25922"
+        {"name": "Escherichia coli ATCC 25922"}
+        -> "Escherichia coli ATCC 25922"
     """
+
     if isinstance(value, dict):
         return value.get("name")
 
@@ -32,11 +33,13 @@ def normalize_unit(unit):
     """
     Normalize common MIC concentration units.
     """
+
     if unit is None:
         return None
 
     unit = str(unit).strip()
 
+    # Normalize different micro symbols
     unit = unit.replace("μ", "µ")
 
     normalized = unit.lower()
@@ -64,6 +67,22 @@ def parse_concentration(raw_value):
     """
     Parse DBAASP MIC concentration values.
 
+    Supported examples:
+
+        14.5
+        2.33±0.24
+        >100
+        >=100
+        ≥100
+        >>100
+        <1
+        <=1
+        ≤1
+        64.0<
+        11-15
+
+    Ambiguous values are deliberately kept as 'unparsed'.
+
     Returns:
         value_type
         value
@@ -79,6 +98,10 @@ def parse_concentration(raw_value):
         "upper": None,
         "uncertainty": None,
     }
+
+    # --------------------------------------------------
+    # Missing values
+    # --------------------------------------------------
 
     if raw_value is None:
         result["value_type"] = "missing"
@@ -97,17 +120,30 @@ def parse_concentration(raw_value):
         result["value_type"] = "missing"
         return result
 
+    # --------------------------------------------------
     # Normalize formatting
+    # --------------------------------------------------
+
     text = text.replace(",", ".")
+
+    # Different dash symbols
     text = text.replace("–", "-")
     text = text.replace("—", "-")
     text = text.replace("−", "-")
+
+    # Unicode inequality symbols
+    text = text.replace("≥", ">=")
+    text = text.replace("≤", "<=")
+
+    # Remove whitespace / tabs
     text = re.sub(r"\s+", "", text)
 
-    # ----------------------------------------
+    # --------------------------------------------------
     # Mean ± uncertainty
-    # Example: 2.33±0.24
-    # ----------------------------------------
+    #
+    # Example:
+    # 2.33±0.24
+    # --------------------------------------------------
 
     match = re.fullmatch(
         r"([0-9]*\.?[0-9]+)±([0-9]*\.?[0-9]+)",
@@ -124,13 +160,20 @@ def parse_concentration(raw_value):
 
         return result
 
-    # ----------------------------------------
+    # --------------------------------------------------
     # Right censored
-    # Example: >100 or >=100
-    # ----------------------------------------
+    #
+    # Examples:
+    # >100
+    # >=100
+    # >>100
+    #
+    # Means:
+    # MIC is greater than the reported threshold.
+    # --------------------------------------------------
 
     match = re.fullmatch(
-        r">=?([0-9]*\.?[0-9]+)",
+        r">{1,}=?([0-9]*\.?[0-9]+)",
         text,
     )
 
@@ -142,13 +185,42 @@ def parse_concentration(raw_value):
 
         return result
 
-    # ----------------------------------------
-    # Left censored
-    # Example: <1 or <=1
-    # ----------------------------------------
+    # --------------------------------------------------
+    # Alternative right-censored notation
+    #
+    # Example:
+    # 64.0<
+    #
+    # Equivalent to:
+    # 64.0 < MIC
+    # --------------------------------------------------
 
     match = re.fullmatch(
-        r"<=?([0-9]*\.?[0-9]+)",
+        r"([0-9]*\.?[0-9]+)<",
+        text,
+    )
+
+    if match:
+        value = float(match.group(1))
+
+        result["value_type"] = "right_censored"
+        result["lower"] = value
+
+        return result
+
+    # --------------------------------------------------
+    # Left censored
+    #
+    # Examples:
+    # <1
+    # <=1
+    #
+    # Means:
+    # MIC is below the reported threshold.
+    # --------------------------------------------------
+
+    match = re.fullmatch(
+        r"<{1,}=?([0-9]*\.?[0-9]+)",
         text,
     )
 
@@ -160,10 +232,15 @@ def parse_concentration(raw_value):
 
         return result
 
-    # ----------------------------------------
+    # --------------------------------------------------
     # Range
-    # Example: 11-15
-    # ----------------------------------------
+    #
+    # Example:
+    # 11-15
+    #
+    # Store midpoint as central value while keeping
+    # both limits.
+    # --------------------------------------------------
 
     match = re.fullmatch(
         r"([0-9]*\.?[0-9]+)-([0-9]*\.?[0-9]+)",
@@ -181,9 +258,9 @@ def parse_concentration(raw_value):
 
         return result
 
-    # ----------------------------------------
+    # --------------------------------------------------
     # Exact numeric value
-    # ----------------------------------------
+    # --------------------------------------------------
 
     match = re.fullmatch(
         r"[0-9]*\.?[0-9]+",
@@ -200,9 +277,18 @@ def parse_concentration(raw_value):
 
         return result
 
-    # ----------------------------------------
-    # Anything not recognized
-    # ----------------------------------------
+    # --------------------------------------------------
+    # Anything ambiguous or malformed
+    #
+    # We intentionally do NOT guess values such as:
+    #
+    # 16->32
+    # <=0.03-0.12
+    # >128-256
+    # 4.5.5
+    #
+    # These remain available through concentration_raw.
+    # --------------------------------------------------
 
     result["value_type"] = "unparsed"
 
@@ -210,9 +296,12 @@ def parse_concentration(raw_value):
 
 
 def main():
+
     rows = []
 
-    files = list(PEPTIDE_DIR.glob("*.json"))
+    files = list(
+        PEPTIDE_DIR.glob("*.json")
+    )
 
     for file_path in files:
 
@@ -220,40 +309,64 @@ def main():
             "r",
             encoding="utf-8",
         ) as file:
+
             peptide = json.load(file)
 
-        # ----------------------------------------
+        # --------------------------------------------------
         # Keep monomers only
-        # ----------------------------------------
+        # --------------------------------------------------
 
-        complexity = peptide.get("complexity")
+        complexity = peptide.get(
+            "complexity"
+        )
 
-        complexity_name = get_name(complexity)
+        complexity_name = get_name(
+            complexity
+        )
 
         if complexity_name != "Monomer":
             continue
 
-        sequence = peptide.get("sequence")
+        # --------------------------------------------------
+        # Sequence
+        # --------------------------------------------------
+
+        sequence = peptide.get(
+            "sequence"
+        )
 
         if not sequence:
             continue
 
         sequence = sequence.strip()
 
-        # ----------------------------------------
+        if not sequence:
+            continue
+
+        # --------------------------------------------------
         # Peptide information
-        # ----------------------------------------
+        # --------------------------------------------------
 
-        peptide_id = peptide.get("id")
-        dbaasp_id = peptide.get("dbaaspId")
-        peptide_name = peptide.get("name")
+        peptide_id = peptide.get(
+            "id"
+        )
 
-        # ----------------------------------------
+        dbaasp_id = peptide.get(
+            "dbaaspId"
+        )
+
+        peptide_name = peptide.get(
+            "name"
+        )
+
+        # --------------------------------------------------
         # Activity records
-        # ----------------------------------------
+        # --------------------------------------------------
 
         target_activities = (
-            peptide.get("targetActivities")
+            peptide.get(
+                "targetActivities"
+            )
             or []
         )
 
@@ -263,62 +376,86 @@ def main():
                 "activityMeasureValue"
             )
 
-            if not isinstance(measure, str):
+            if not isinstance(
+                measure,
+                str,
+            ):
                 continue
 
-            if measure.strip().upper() != "MIC":
+            if (
+                measure.strip().upper()
+                != "MIC"
+            ):
                 continue
 
-            # ----------------------------------------
-            # Target
-            # ----------------------------------------
+            # --------------------------------------------------
+            # Target organism
+            # --------------------------------------------------
 
-            target_species = activity.get(
-                "targetSpecies"
+            target_species = (
+                activity.get(
+                    "targetSpecies"
+                )
             )
 
             target_name = get_name(
                 target_species
             )
 
-            # ----------------------------------------
+            # --------------------------------------------------
             # Unit
-            # ----------------------------------------
+            # --------------------------------------------------
 
             unit_raw = get_name(
-                activity.get("unit")
+                activity.get(
+                    "unit"
+                )
             )
 
-            unit = normalize_unit(unit_raw)
-
-            # ----------------------------------------
-            # Concentration
-            # ----------------------------------------
-
-            concentration_raw = activity.get(
-                "concentration"
+            unit = normalize_unit(
+                unit_raw
             )
 
-            concentration = parse_concentration(
-                concentration_raw
+            # --------------------------------------------------
+            # MIC concentration
+            # --------------------------------------------------
+
+            concentration_raw = (
+                activity.get(
+                    "concentration"
+                )
             )
 
-            # ----------------------------------------
-            # Row
-            # ----------------------------------------
+            concentration = (
+                parse_concentration(
+                    concentration_raw
+                )
+            )
+
+            # --------------------------------------------------
+            # Create one table row
+            # --------------------------------------------------
 
             row = {
                 "peptide_id": peptide_id,
                 "dbaasp_id": dbaasp_id,
                 "peptide_name": peptide_name,
                 "sequence": sequence,
-                "sequence_length": len(sequence),
+                "sequence_length": len(
+                    sequence
+                ),
 
-                "activity_id": activity.get("id"),
+                "activity_id": activity.get(
+                    "id"
+                ),
 
-                "target_name_raw": target_name,
+                "target_name_raw": (
+                    target_name
+                ),
 
-                "concentration_raw": concentration_raw,
+                "concentration_raw": (
+                    concentration_raw
+                ),
 
                 "value_type": concentration[
                     "value_type"
@@ -336,33 +473,44 @@ def main():
                     "upper"
                 ],
 
-                "mic_uncertainty": concentration[
-                    "uncertainty"
-                ],
+                "mic_uncertainty": (
+                    concentration[
+                        "uncertainty"
+                    ]
+                ),
 
                 "unit_raw": unit_raw,
+
                 "unit": unit,
 
                 "medium": get_name(
-                    activity.get("medium")
+                    activity.get(
+                        "medium"
+                    )
                 ),
 
-                "ph": activity.get("ph"),
+                "ph": activity.get(
+                    "ph"
+                ),
 
                 "reference": activity.get(
                     "reference"
                 ),
 
-                "note": activity.get("note"),
+                "note": activity.get(
+                    "note"
+                ),
             }
 
             rows.append(row)
 
-    # ----------------------------------------
+    # --------------------------------------------------
     # DataFrame
-    # ----------------------------------------
+    # --------------------------------------------------
 
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(
+        rows
+    )
 
     OUTPUT_DIR.mkdir(
         parents=True,
@@ -374,11 +522,13 @@ def main():
         index=False,
     )
 
-    # ----------------------------------------
+    # --------------------------------------------------
     # Summary
-    # ----------------------------------------
+    # --------------------------------------------------
 
-    print(f"MIC rows: {len(df)}")
+    print(
+        f"MIC rows: {len(df)}"
+    )
 
     print(
         f"Unique peptides: "
@@ -394,18 +544,25 @@ def main():
 
     print(
         df["unit"]
-        .value_counts(dropna=False)
+        .value_counts(
+            dropna=False
+        )
     )
 
-    print("\nMIC value types:")
+    print(
+        "\nMIC value types:"
+    )
 
     print(
         df["value_type"]
-        .value_counts(dropna=False)
+        .value_counts(
+            dropna=False
+        )
     )
 
     print(
-        f"\nSaved to: {OUTPUT_FILE}"
+        f"\nSaved to: "
+        f"{OUTPUT_FILE}"
     )
 
 
