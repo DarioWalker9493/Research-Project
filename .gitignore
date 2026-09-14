@@ -59,6 +59,7 @@ htmlcov/
 
 data/raw/
 data/interim/
+data/processed/
 
 # Optional large processed datasets
 # data/processed/
