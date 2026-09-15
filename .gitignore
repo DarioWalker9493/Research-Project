@@ -68,7 +68,6 @@ data/processed/
 # Models
 # ============================================================================
 
-models/
 checkpoints/
 weights/
 embeddings/
@@ -105,3 +104,5 @@ alphafold_output/
 .DS_Store
 Thumbs.db
 datasets.exe
+# Generated model artifacts
+artifacts/
