@@ -2,9 +2,9 @@
 #SBATCH --partition=epyc2
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=32G
-#SBATCH --time=04:00:00
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=64G
+#SBATCH --time=08:00:00
 #SBATCH --output=logs/hybrid/%x_%j.out
 #SBATCH --error=logs/hybrid/%x_%j.err
 #SBATCH --mail-type=END,FAIL
@@ -25,12 +25,10 @@ eval "$(conda shell.bash hook)"
 conda activate "$CONDA_ENV"
 
 export PYTHONUNBUFFERED=1
-export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-32}"
 
 mkdir -p logs/hybrid
 mkdir -p "$OUTPUT_ROOT"
-
-rm -f "$SUMMARY_CSV"
 
 FEATURE_SETS=("esm" "esm_kmer")
 CONTEXTS=("none" "gram" "species")
@@ -38,60 +36,19 @@ CONTEXTS=("none" "gram" "species")
 TOTAL_RUNS=$(( ${#FEATURE_SETS[@]} * ${#CONTEXTS[@]} ))
 RUN_NUMBER=0
 
-echo "============================================================"
-echo "Frozen ESM-2 Random Forest hybrid benchmark"
-echo "============================================================"
-echo "Date:            $(date)"
-echo "Host:            $(hostname)"
-echo "Job ID:          ${SLURM_JOB_ID}"
-echo "CPU workers:     ${SLURM_CPUS_PER_TASK:-8}"
-echo "Trees/model:     300"
-echo "k-mer size:      4"
-echo "k-mer SVD dims:  256"
-echo "Total runs:      ${TOTAL_RUNS}"
-echo "============================================================"
-echo
+# Rebuild the summary from completed runs.
+rm -f "$SUMMARY_CSV"
 
-for FEATURE_SET in "${FEATURE_SETS[@]}"; do
-    for CONTEXT in "${CONTEXTS[@]}"; do
+append_metrics_to_summary() {
+    local METRICS_FILE="$1"
+    local FEATURE_SET="$2"
+    local CONTEXT="$3"
 
-        RUN_NUMBER=$((RUN_NUMBER + 1))
-
-        echo
-        echo "============================================================"
-        echo "RUN ${RUN_NUMBER}/${TOTAL_RUNS}"
-        echo "Feature set: ${FEATURE_SET}"
-        echo "Context:     ${CONTEXT}"
-        echo "Start:       $(date)"
-        echo "============================================================"
-        echo
-
-        rm -rf "${OUTPUT_ROOT}/${FEATURE_SET}/${CONTEXT}"
-
-        python src/models/hybrid_esm_rf.py \
-            --feature-set "$FEATURE_SET" \
-            --context "$CONTEXT" \
-            --output-root "$OUTPUT_ROOT" \
-            --kmer-size 4 \
-            --kmer-components 256 \
-            --n-estimators 300 \
-            --n-jobs "${SLURM_CPUS_PER_TASK:-8}"
-
-        METRICS_FILE="${OUTPUT_ROOT}/${FEATURE_SET}/${CONTEXT}/metrics.json"
-
-        if [[ ! -f "$METRICS_FILE" ]]; then
-            echo
-            echo "ERROR: metrics.json missing for:"
-            echo "  feature_set=${FEATURE_SET}"
-            echo "  context=${CONTEXT}"
-            exit 1
-        fi
-
-        python - \
-            "$METRICS_FILE" \
-            "$SUMMARY_CSV" \
-            "$FEATURE_SET" \
-            "$CONTEXT" <<'PY'
+    python - \
+        "$METRICS_FILE" \
+        "$SUMMARY_CSV" \
+        "$FEATURE_SET" \
+        "$CONTEXT" <<'PY'
 import csv
 import json
 import sys
@@ -145,6 +102,76 @@ with summary_path.open("a", newline="") as handle:
 
     writer.writerow(row)
 PY
+}
+
+echo "============================================================"
+echo "Frozen ESM-2 Random Forest hybrid benchmark"
+echo "============================================================"
+echo "Date:            $(date)"
+echo "Host:            $(hostname)"
+echo "Job ID:          ${SLURM_JOB_ID}"
+echo "CPU workers:     ${SLURM_CPUS_PER_TASK:-32}"
+echo "Trees/model:     300"
+echo "k-mer size:      4"
+echo "k-mer SVD dims:  256"
+echo "Total runs:      ${TOTAL_RUNS}"
+echo "Resume mode:     enabled"
+echo "============================================================"
+echo
+
+for FEATURE_SET in "${FEATURE_SETS[@]}"; do
+    for CONTEXT in "${CONTEXTS[@]}"; do
+
+        RUN_NUMBER=$((RUN_NUMBER + 1))
+
+        METRICS_FILE="${OUTPUT_ROOT}/${FEATURE_SET}/${CONTEXT}/metrics.json"
+
+        echo
+        echo "============================================================"
+        echo "RUN ${RUN_NUMBER}/${TOTAL_RUNS}"
+        echo "Feature set: ${FEATURE_SET}"
+        echo "Context:     ${CONTEXT}"
+        echo "============================================================"
+        echo
+
+        if [[ -f "$METRICS_FILE" ]]; then
+            echo "Completed metrics already exist."
+            echo "Skipping model fitting:"
+            echo "  ${METRICS_FILE}"
+            echo
+
+            append_metrics_to_summary \
+                "$METRICS_FILE" \
+                "$FEATURE_SET" \
+                "$CONTEXT"
+
+            continue
+        fi
+
+        echo "Start: $(date)"
+        echo
+
+        python src/models/hybrid_esm_rf.py \
+            --feature-set "$FEATURE_SET" \
+            --context "$CONTEXT" \
+            --output-root "$OUTPUT_ROOT" \
+            --kmer-size 4 \
+            --kmer-components 256 \
+            --n-estimators 300 \
+            --n-jobs "${SLURM_CPUS_PER_TASK:-32}"
+
+        if [[ ! -f "$METRICS_FILE" ]]; then
+            echo
+            echo "ERROR: metrics.json missing for:"
+            echo "  feature_set=${FEATURE_SET}"
+            echo "  context=${CONTEXT}"
+            exit 1
+        fi
+
+        append_metrics_to_summary \
+            "$METRICS_FILE" \
+            "$FEATURE_SET" \
+            "$CONTEXT"
 
         echo
         echo "Finished:"
