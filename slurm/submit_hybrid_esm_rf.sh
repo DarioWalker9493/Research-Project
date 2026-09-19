@@ -4,7 +4,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=64G
-#SBATCH --time=08:00:00
+#SBATCH --time=05:00:00
 #SBATCH --output=logs/hybrid/%x_%j.out
 #SBATCH --error=logs/hybrid/%x_%j.err
 #SBATCH --mail-type=END,FAIL
