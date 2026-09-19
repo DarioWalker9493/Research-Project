@@ -111,3 +111,5 @@ artifacts/
 # logs
 logs/esm_finetune/*.out
 logs/esm_finetune/*.err
+logs/hybrid/*.out
+logs/hybrid/*.err
