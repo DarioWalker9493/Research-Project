@@ -12,24 +12,49 @@
 
 set -euo pipefail
 
+PROJECT_DIR="/storage/homefs/dw18d007/Research-Project"
 AF3_ROOT="/storage/homefs/dw18d007/alphafold3"
 CONTAINER="/storage/software/singularity/containers/alphafold3.sif"
 
+if [[ $# -ne 1 ]]; then
+    echo "Usage:"
+    echo "  sbatch $0 <input.json>"
+    echo
+    echo "Example:"
+    echo "  sbatch $0 DBAASPS_21757.json"
+    exit 1
+fi
+
+INPUT_JSON="$(basename "$1")"
+INPUT_PATH="${AF3_ROOT}/input/${INPUT_JSON}"
+
+if [[ ! -f "$INPUT_PATH" ]]; then
+    echo "ERROR: AlphaFold 3 input not found:"
+    echo "  ${INPUT_PATH}"
+    exit 1
+fi
+
+cd "$PROJECT_DIR"
+
 mkdir -p \
-    /storage/homefs/dw18d007/Research-Project/logs/alphafold3 \
+    logs/alphafold3 \
     "${AF3_ROOT}/output" \
     "${AF3_ROOT}/jax_cache"
 
 echo "============================================================"
 echo "AlphaFold 3 AMP pilot"
 echo "============================================================"
-echo "Date:      $(date)"
-echo "Host:      $(hostname)"
-echo "Job ID:    ${SLURM_JOB_ID}"
-echo "CPUs:      ${SLURM_CPUS_PER_TASK}"
+echo "Date:        $(date)"
+echo "Host:        $(hostname)"
+echo "Job ID:      ${SLURM_JOB_ID}"
+echo "Input JSON:  ${INPUT_JSON}"
+echo "CPUs:        ${SLURM_CPUS_PER_TASK}"
 echo "GPU:"
-nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+nvidia-smi \
+    --query-gpu=name,memory.total \
+    --format=csv,noheader
 echo "============================================================"
+echo
 
 module load CUDA/12.6
 
@@ -42,7 +67,7 @@ apptainer exec \
     --bind "${AF3_ROOT}/jax_cache:/root/jax_cache" \
     "${CONTAINER}" \
     python /app/alphafold/run_alphafold.py \
-        --json_path=/root/af_input/DBAASPS_14475.json \
+        --json_path="/root/af_input/${INPUT_JSON}" \
         --model_dir=/root/models \
         --db_dir=/root/public_databases \
         --output_dir=/root/af_output \
@@ -53,5 +78,6 @@ apptainer exec \
 echo
 echo "============================================================"
 echo "AlphaFold 3 pilot complete"
+echo "Input:    ${INPUT_JSON}"
 echo "Finished: $(date)"
 echo "============================================================"
