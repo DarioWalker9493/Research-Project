@@ -20,3 +20,10 @@ Run
 ```bash
 uv run python main.py
 ```
+Ubelix: 
+
+```bash
+module load Anaconda3
+eval "$(conda shell.bash hook)"
+conda activate /storage/homefs/dw18d007/conda-envs/research-project
+```
