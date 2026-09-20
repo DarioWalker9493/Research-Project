@@ -1,6 +1,8 @@
 import argparse
 import hashlib
 import json
+import os
+import time
 from pathlib import Path
 
 import numpy as np
@@ -33,25 +35,15 @@ CANONICAL_AMINO_ACIDS = set(
 )
 
 
-def calculate_sha256(
-    path: Path,
-) -> str:
-    """
-    Calculate SHA256 checksum of a file.
-    """
-
+def calculate_sha256(path: Path) -> str:
     sha256 = hashlib.sha256()
 
     with path.open("rb") as file:
         for chunk in iter(
-            lambda: file.read(
-                1024 * 1024
-            ),
+            lambda: file.read(1024 * 1024),
             b"",
         ):
-            sha256.update(
-                chunk
-            )
+            sha256.update(chunk)
 
     return sha256.hexdigest()
 
@@ -59,15 +51,9 @@ def calculate_sha256(
 def validate_sequences(
     sequences: pd.DataFrame,
 ) -> None:
-    """
-    Validate canonical peptide sequences.
-    """
-
     invalid = []
 
-    for sequence in sequences[
-        "sequence"
-    ]:
+    for sequence in sequences["sequence"]:
         invalid_characters = (
             set(sequence)
             - CANONICAL_AMINO_ACIDS
@@ -82,14 +68,11 @@ def validate_sequences(
             )
 
     if invalid:
-        sequence, characters = (
-            invalid[0]
-        )
+        sequence, characters = invalid[0]
 
         raise ValueError(
             "Non-canonical sequence found. "
-            f"Example: {sequence} "
-            f"with characters "
+            f"Example: {sequence} with characters "
             f"{sorted(characters)}"
         )
 
@@ -102,35 +85,20 @@ def mean_pool_residues(
     torch.Tensor,
     torch.Tensor,
 ]:
-    """
-    Mean-pool residue representations.
-
-    Padding and tokenizer special tokens
-    are excluded exactly as in the frozen
-    ESM embedding workflow.
-    """
-
     residue_mask = (
         attention_mask.bool()
         & ~special_tokens_mask.bool()
     )
 
-    expanded_mask = (
-        residue_mask.unsqueeze(-1)
-    )
-
     residue_counts = (
-        residue_mask.sum(
-            dim=1
-        )
+        residue_mask.sum(dim=1)
     )
 
     summed_embeddings = (
         hidden_states
-        * expanded_mask
-    ).sum(
-        dim=1
-    )
+        * residue_mask
+        .unsqueeze(-1)
+    ).sum(dim=1)
 
     pooled_embeddings = (
         summed_embeddings
@@ -145,21 +113,86 @@ def mean_pool_residues(
     )
 
 
+def resolve_device(
+    requested_device: str,
+) -> torch.device:
+    if requested_device == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError(
+                "CUDA was requested but "
+                "no CUDA GPU is available."
+            )
+
+        return torch.device("cuda")
+
+    if requested_device == "cpu":
+        return torch.device("cpu")
+
+    if requested_device == "auto":
+        if torch.cuda.is_available():
+            return torch.device("cuda")
+
+        return torch.device("cpu")
+
+    raise ValueError(
+        f"Unknown device: {requested_device}"
+    )
+
+
+def determine_cpu_threads(
+    requested_threads: int | None,
+) -> int:
+    if requested_threads is not None:
+        if requested_threads < 1:
+            raise ValueError(
+                "--cpu-threads must be >= 1."
+            )
+
+        return requested_threads
+
+    slurm_threads = os.environ.get(
+        "SLURM_CPUS_PER_TASK"
+    )
+
+    if slurm_threads is not None:
+        return max(
+            1,
+            int(slurm_threads),
+        )
+
+    return max(
+        1,
+        os.cpu_count() or 1,
+    )
+
+
+def configure_cpu(
+    cpu_threads: int,
+) -> None:
+    torch.set_num_threads(
+        cpu_threads
+    )
+
+    interop_threads = min(
+        4,
+        cpu_threads,
+    )
+
+    try:
+        torch.set_num_interop_threads(
+            interop_threads
+        )
+    except RuntimeError:
+        # Can only be set before parallel work
+        # has started. Safe to continue if the
+        # runtime already initialized it.
+        pass
+
+
 def load_finetuned_backbone(
     checkpoint_path: Path,
     device: torch.device,
 ):
-    """
-    Reconstruct the ESM backbone from the
-    original pretrained model and restore
-    the fine-tuned ESM parameters stored
-    in the MIC checkpoint.
-
-    Non-ESM prediction-head parameters are
-    deliberately ignored because this script
-    extracts sequence representations only.
-    """
-
     if not checkpoint_path.exists():
         raise FileNotFoundError(
             "Fine-tuned checkpoint "
@@ -179,24 +212,20 @@ def load_finetuned_backbone(
         "unfreeze_last_n_layers",
     }
 
-    missing_checkpoint_keys = (
+    missing_keys = (
         required_keys
-        - set(
-            checkpoint.keys()
-        )
+        - set(checkpoint.keys())
     )
 
-    if missing_checkpoint_keys:
+    if missing_keys:
         raise KeyError(
             "Checkpoint is missing "
             "required keys: "
-            f"{sorted(missing_checkpoint_keys)}"
+            f"{sorted(missing_keys)}"
         )
 
     model_name = str(
-        checkpoint[
-            "model_name"
-        ]
+        checkpoint["model_name"]
     )
 
     print(
@@ -206,10 +235,8 @@ def load_finetuned_backbone(
         f"  {model_name}"
     )
 
-    model = (
-        AutoModel.from_pretrained(
-            model_name
-        )
+    model = AutoModel.from_pretrained(
+        model_name
     )
 
     model_state = (
@@ -223,34 +250,26 @@ def load_finetuned_backbone(
     )
 
     backbone_state = {}
-
-    ignored_head_parameters = []
+    ignored_non_backbone = []
 
     for name, tensor in (
         trainable_state.items()
     ):
-        if not name.startswith(
-            "esm."
-        ):
-            ignored_head_parameters.append(
+        if not name.startswith("esm."):
+            ignored_non_backbone.append(
                 name
             )
             continue
 
         backbone_name = (
-            name.removeprefix(
-                "esm."
-            )
+            name.removeprefix("esm.")
         )
 
-        if backbone_name not in (
-            model_state
-        ):
+        if backbone_name not in model_state:
             raise KeyError(
                 "Fine-tuned ESM parameter "
-                "does not exist in the "
-                "reconstructed backbone: "
-                f"{backbone_name}"
+                "not found in reconstructed "
+                f"backbone: {backbone_name}"
             )
 
         if (
@@ -262,9 +281,8 @@ def load_finetuned_backbone(
             raise ValueError(
                 "Shape mismatch for "
                 f"{backbone_name}: "
-                f"base model "
                 f"{tuple(model_state[backbone_name].shape)} "
-                f"vs checkpoint "
+                "vs "
                 f"{tuple(tensor.shape)}"
             )
 
@@ -275,7 +293,7 @@ def load_finetuned_backbone(
     if not backbone_state:
         raise RuntimeError(
             "No ESM backbone parameters "
-            "were found in checkpoint."
+            "found in checkpoint."
         )
 
     load_result = (
@@ -287,10 +305,17 @@ def load_finetuned_backbone(
 
     if load_result.unexpected_keys:
         raise RuntimeError(
-            "Unexpected ESM checkpoint "
+            "Unexpected checkpoint "
             "parameters: "
             f"{load_result.unexpected_keys}"
         )
+
+    model = model.to(device)
+
+    model.eval()
+
+    for parameter in model.parameters():
+        parameter.requires_grad = False
 
     print(
         f"Fine-tune context: "
@@ -298,8 +323,7 @@ def load_finetuned_backbone(
     )
 
     print(
-        "Unfrozen ESM layers during "
-        f"training: "
+        "Unfrozen ESM layers during training: "
         f"{checkpoint['unfreeze_last_n_layers']}"
     )
 
@@ -310,29 +334,14 @@ def load_finetuned_backbone(
 
     print(
         "Ignored non-backbone tensors: "
-        f"{len(ignored_head_parameters):,}"
+        f"{len(ignored_non_backbone):,}"
     )
-
-    model = model.to(
-        device
-    )
-
-    model.eval()
-
-    for parameter in (
-        model.parameters()
-    ):
-        parameter.requires_grad = (
-            False
-        )
 
     return (
         model,
         checkpoint,
         len(backbone_state),
-        len(
-            ignored_head_parameters
-        ),
+        len(ignored_non_backbone),
     )
 
 
@@ -354,9 +363,7 @@ def main() -> None:
     parser.add_argument(
         "--checkpoint-root",
         type=Path,
-        default=(
-            DEFAULT_CHECKPOINT_ROOT
-        ),
+        default=DEFAULT_CHECKPOINT_ROOT,
     )
 
     parser.add_argument(
@@ -369,6 +376,22 @@ def main() -> None:
         "--context",
         choices=CONTEXTS,
         required=True,
+    )
+
+    parser.add_argument(
+        "--device",
+        choices=[
+            "auto",
+            "cpu",
+            "cuda",
+        ],
+        default="auto",
+    )
+
+    parser.add_argument(
+        "--cpu-threads",
+        type=int,
+        default=None,
     )
 
     parser.add_argument(
@@ -395,19 +418,20 @@ def main() -> None:
             "--batch-size must be >= 1."
         )
 
-    # --------------------------------------------------
-    # Device
-    # --------------------------------------------------
-
-    if not torch.cuda.is_available():
-        raise RuntimeError(
-            "CUDA GPU not available. "
-            "Run this script on a GPU node."
-        )
-
-    device = torch.device(
-        "cuda"
+    device = resolve_device(
+        args.device
     )
+
+    cpu_threads = (
+        determine_cpu_threads(
+            args.cpu_threads
+        )
+    )
+
+    if device.type == "cpu":
+        configure_cpu(
+            cpu_threads
+        )
 
     checkpoint_path = (
         args.checkpoint_root
@@ -437,18 +461,21 @@ def main() -> None:
     )
 
     print(
-        f"GPU: "
-        f"{torch.cuda.get_device_name(0)}"
+        f"Device: {device}"
     )
 
-    print(
-        f"PyTorch: "
-        f"{torch.__version__}"
-    )
+    if device.type == "cuda":
+        print(
+            "GPU: "
+            f"{torch.cuda.get_device_name(0)}"
+        )
+    else:
+        print(
+            f"CPU threads: {cpu_threads}"
+        )
 
     print(
-        f"CUDA runtime: "
-        f"{torch.version.cuda}"
+        f"PyTorch: {torch.__version__}"
     )
 
     print(
@@ -457,12 +484,12 @@ def main() -> None:
     )
 
     print(
-        f"Checkpoint:"
-        f"\n  {checkpoint_path}"
+        f"Checkpoint:\n  "
+        f"{checkpoint_path}"
     )
 
     # --------------------------------------------------
-    # Load sequences
+    # Load unique sequences
     # --------------------------------------------------
 
     df = pd.read_csv(
@@ -474,23 +501,20 @@ def main() -> None:
     )
 
     sequences = (
-        df.drop_duplicates(
+        df
+        .drop_duplicates(
             subset="sequence"
         )
         .copy()
     )
 
     sequences["sequence"] = (
-        sequences[
-            "sequence"
-        ]
+        sequences["sequence"]
         .astype(str)
     )
 
     calculated_lengths = (
-        sequences[
-            "sequence"
-        ]
+        sequences["sequence"]
         .str.len()
     )
 
@@ -532,9 +556,7 @@ def main() -> None:
 
         sequences = (
             sequences
-            .head(
-                args.limit
-            )
+            .head(args.limit)
             .copy()
         )
 
@@ -555,7 +577,7 @@ def main() -> None:
     )
 
     # --------------------------------------------------
-    # Load checkpoint and ESM backbone
+    # Load fine-tuned ESM
     # --------------------------------------------------
 
     (
@@ -564,24 +586,16 @@ def main() -> None:
         restored_tensor_count,
         ignored_tensor_count,
     ) = load_finetuned_backbone(
-        checkpoint_path=(
-            checkpoint_path
-        ),
+        checkpoint_path=checkpoint_path,
         device=device,
     )
 
     model_name = str(
-        checkpoint[
-            "model_name"
-        ]
+        checkpoint["model_name"]
     )
 
     if (
-        str(
-            checkpoint[
-                "context"
-            ]
-        )
+        str(checkpoint["context"])
         != args.context
     ):
         raise ValueError(
@@ -590,8 +604,7 @@ def main() -> None:
         )
 
     tokenizer = (
-        AutoTokenizer
-        .from_pretrained(
+        AutoTokenizer.from_pretrained(
             model_name
         )
     )
@@ -624,8 +637,7 @@ def main() -> None:
         ):
             raise ValueError(
                 "At least one sequence "
-                "exceeds the ESM position "
-                "limit."
+                "exceeds the ESM position limit."
             )
 
     # --------------------------------------------------
@@ -640,11 +652,16 @@ def main() -> None:
         dtype=np.float32,
     )
 
-    torch.cuda.reset_peak_memory_stats()
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats()
 
     print(
         f"\nBatch size: "
         f"{args.batch_size}"
+    )
+
+    start_time = (
+        time.perf_counter()
     )
 
     for start in range(
@@ -653,8 +670,7 @@ def main() -> None:
         args.batch_size,
     ):
         end = min(
-            start
-            + args.batch_size,
+            start + args.batch_size,
             n_sequences,
         )
 
@@ -663,9 +679,7 @@ def main() -> None:
         ]
 
         batch_sequences = (
-            batch[
-                "sequence"
-            ]
+            batch["sequence"]
             .tolist()
         )
 
@@ -692,15 +706,11 @@ def main() -> None:
             encoded.pop(
                 "special_tokens_mask"
             )
-            .to(
-                device
-            )
+            .to(device)
         )
 
         encoded = {
-            key: value.to(
-                device
-            )
+            key: value.to(device)
             for key, value
             in encoded.items()
         }
@@ -715,8 +725,7 @@ def main() -> None:
                 residue_counts,
             ) = mean_pool_residues(
                 hidden_states=(
-                    outputs
-                    .last_hidden_state
+                    outputs.last_hidden_state
                 ),
                 attention_mask=(
                     encoded[
@@ -756,11 +765,30 @@ def main() -> None:
             or end % 1000
             < args.batch_size
         ):
+            elapsed = (
+                time.perf_counter()
+                - start_time
+            )
+
+            throughput = (
+                end / elapsed
+            )
+
             print(
                 f"Embedded "
-                f"{end:,}/"
-                f"{n_sequences:,}"
+                f"{end:,}/{n_sequences:,} "
+                f"| {throughput:.2f} seq/s"
             )
+
+    elapsed_seconds = (
+        time.perf_counter()
+        - start_time
+    )
+
+    throughput = (
+        n_sequences
+        / elapsed_seconds
+    )
 
     # --------------------------------------------------
     # Validation
@@ -774,11 +802,14 @@ def main() -> None:
             "in fine-tuned ESM embeddings."
         )
 
-    peak_memory_gb = (
-        torch.cuda
-        .max_memory_allocated()
-        / 1024**3
-    )
+    peak_memory_gb = None
+
+    if device.type == "cuda":
+        peak_memory_gb = (
+            torch.cuda
+            .max_memory_allocated()
+            / 1024**3
+        )
 
     print(
         f"\nEmbedding matrix: "
@@ -786,9 +817,20 @@ def main() -> None:
     )
 
     print(
-        f"Peak CUDA memory: "
-        f"{peak_memory_gb:.2f} GB"
+        f"Elapsed: "
+        f"{elapsed_seconds / 60:.2f} min"
     )
+
+    print(
+        f"Throughput: "
+        f"{throughput:.2f} seq/s"
+    )
+
+    if peak_memory_gb is not None:
+        print(
+            f"Peak CUDA memory: "
+            f"{peak_memory_gb:.2f} GB"
+        )
 
     # --------------------------------------------------
     # Save
@@ -802,9 +844,7 @@ def main() -> None:
     np.savez_compressed(
         output_path,
         sequences=(
-            sequences[
-                "sequence"
-            ]
+            sequences["sequence"]
             .to_numpy(
                 dtype=str
             )
@@ -828,9 +868,7 @@ def main() -> None:
         "fine_tune_context": (
             args.context
         ),
-        "model_name": (
-            model_name
-        ),
+        "model_name": model_name,
         "pooling": (
             "mean residue embedding, "
             "excluding special tokens "
@@ -844,6 +882,20 @@ def main() -> None:
         ),
         "batch_size": (
             args.batch_size
+        ),
+        "device": (
+            device.type
+        ),
+        "cpu_threads": (
+            cpu_threads
+            if device.type == "cpu"
+            else None
+        ),
+        "elapsed_seconds": (
+            elapsed_seconds
+        ),
+        "throughput_sequences_per_second": (
+            throughput
         ),
         "input_dataset": str(
             args.input
@@ -862,9 +914,7 @@ def main() -> None:
             )
         ),
         "checkpoint_context": (
-            checkpoint[
-                "context"
-            ]
+            checkpoint["context"]
         ),
         "unfreeze_last_n_layers": (
             checkpoint[
@@ -890,8 +940,9 @@ def main() -> None:
             transformers.__version__
         ),
         "gpu": (
-            torch.cuda
-            .get_device_name(0)
+            torch.cuda.get_device_name(0)
+            if device.type == "cuda"
+            else None
         ),
         "peak_cuda_memory_gb": (
             peak_memory_gb
