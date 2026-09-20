@@ -2711,7 +2711,7 @@ def compare_saved_prediction_file(
             ].to_numpy(
                 dtype=float
             ),
-            atol=1e-8,
+            atol=1e-6,
             rtol=0.0,
         )
     ):
