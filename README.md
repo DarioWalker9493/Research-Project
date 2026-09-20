@@ -30,4 +30,5 @@ conda activate /storage/homefs/dw18d007/conda-envs/research-project
 IBU cluster:
 ```bash
 conda activate /data/users/dwalker/conda-envs/research-project
+uv run ...
 ```
