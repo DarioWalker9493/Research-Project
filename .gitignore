@@ -113,3 +113,6 @@ logs/esm_finetune/*.out
 logs/esm_finetune/*.err
 logs/hybrid/*.out
 logs/hybrid/*.err
+# Slurm job logs
+logs/**/*.out
+logs/**/*.err
