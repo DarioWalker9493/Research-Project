@@ -1,0 +1,54 @@
+{
+  "model_type": "equal_weight_ensemble",
+  "ensemble_id": "E043",
+  "context": "species",
+  "target": "log10_mic_ug_ml",
+  "selection_split": "validation",
+  "test_accessed": false,
+  "weighting": "equal",
+  "members": [
+    {
+      "name": "rf_species",
+      "weight": 0.25,
+      "source_type": "sklearn_pipeline",
+      "model_path": "artifacts/baseline_random_forest/species/model.joblib"
+    },
+    {
+      "name": "frozen_esm_mlp_species",
+      "weight": 0.25,
+      "source_type": "esm_mlp_artifact",
+      "model_path": "artifacts/esm_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/esm_mlp/species/preprocessing.joblib"
+    },
+    {
+      "name": "frozen_esm_kmer_mlp_species",
+      "weight": 0.25,
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/hybrid_esm_kmer_mlp/species/validation_predictions.csv",
+      "model_path": "artifacts/hybrid_esm_kmer_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/hybrid_esm_kmer_mlp/species/preprocessing.joblib"
+    },
+    {
+      "name": "finetuned_esm_kmer_mlp_species",
+      "weight": 0.25,
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/finetuned_esm_kmer_mlp/species/validation_predictions.csv",
+      "model_path": "artifacts/finetuned_esm_kmer_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/finetuned_esm_kmer_mlp/species/preprocessing.joblib"
+    }
+  ],
+  "validation_metrics": {
+    "n": 4183,
+    "mae": 0.379922500255587,
+    "rmse": 0.5032047930450286,
+    "r2": 0.4676395625140143,
+    "spearman": 0.6571126355307869
+  },
+  "selection_rule": [
+    "minimum_validation_mae",
+    "minimum_validation_rmse",
+    "maximum_validation_spearman",
+    "minimum_number_of_members",
+    "ensemble_id"
+  ]
+}

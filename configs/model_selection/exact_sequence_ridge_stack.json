@@ -1,0 +1,82 @@
+{
+  "model_type": "ridge_stacking",
+  "context": "species",
+  "target": "log10_mic_ug_ml",
+  "selection_split": "validation",
+  "test_accessed": false,
+  "base_models": [
+    "rf_species",
+    "xgb_species",
+    "frozen_esm_mlp_species",
+    "frozen_esm_kmer_mlp_species",
+    "finetuned_esm_end_to_end_species",
+    "finetuned_esm_kmer_mlp_species"
+  ],
+  "base_model_definitions": {
+    "rf_species": {
+      "source_type": "sklearn_pipeline",
+      "model_path": "artifacts/baseline_random_forest/species/model.joblib"
+    },
+    "xgb_species": {
+      "source_type": "sklearn_pipeline",
+      "model_path": "artifacts/baseline_xgboost/species/model.joblib"
+    },
+    "frozen_esm_mlp_species": {
+      "source_type": "esm_mlp_artifact",
+      "model_path": "artifacts/esm_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/esm_mlp/species/preprocessing.joblib"
+    },
+    "frozen_esm_kmer_mlp_species": {
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/hybrid_esm_kmer_mlp/species/validation_predictions.csv",
+      "model_path": "artifacts/hybrid_esm_kmer_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/hybrid_esm_kmer_mlp/species/preprocessing.joblib"
+    },
+    "finetuned_esm_end_to_end_species": {
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/esm_finetune_final_150m/species/validation_predictions.csv",
+      "model_path": "artifacts/esm_finetune_final_150m/species/model.pt",
+      "preprocessing_path": "artifacts/esm_finetune_final_150m/species/preprocessing.joblib"
+    },
+    "finetuned_esm_kmer_mlp_species": {
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/finetuned_esm_kmer_mlp/species/validation_predictions.csv",
+      "model_path": "artifacts/finetuned_esm_kmer_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/finetuned_esm_kmer_mlp/species/preprocessing.joblib"
+    }
+  },
+  "meta_features": "base_model_predictions",
+  "meta_feature_scaling": "StandardScaler",
+  "ridge_alpha_candidates": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "selected_alpha": 10.0,
+  "cross_validation": {
+    "type": "GroupKFold",
+    "group": "sequence",
+    "n_splits": 5
+  },
+  "nested_cv_metrics": {
+    "n": 4183,
+    "mae": 0.37716597021562365,
+    "rmse": 0.5014625342110611,
+    "r2": 0.47131959107343446,
+    "spearman": 0.6583584200529475
+  },
+  "original_scale_intercept": -0.10696106500824731,
+  "original_scale_coefficients": {
+    "rf_species": 0.3892230551746878,
+    "xgb_species": 0.15408360759998513,
+    "frozen_esm_mlp_species": 0.18870705452422254,
+    "frozen_esm_kmer_mlp_species": 0.16864534159567807,
+    "finetuned_esm_end_to_end_species": -0.09361841822609075,
+    "finetuned_esm_kmer_mlp_species": 0.29811482300755265
+  }
+}

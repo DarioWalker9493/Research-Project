@@ -1,0 +1,1016 @@
+{
+  "model_family": "predefined_equal_weight_ensembles",
+  "context": "species",
+  "target": "log10_mic_ug_ml",
+  "selection_split": "validation",
+  "test_accessed": false,
+  "candidate_order": [
+    "rf_species",
+    "xgb_species",
+    "frozen_esm_mlp_species",
+    "frozen_esm_kmer_mlp_species",
+    "finetuned_esm_end_to_end_species",
+    "finetuned_esm_kmer_mlp_species"
+  ],
+  "candidate_models": {
+    "rf_species": {
+      "source_type": "sklearn_pipeline",
+      "model_path": "artifacts/baseline_random_forest/species/model.joblib"
+    },
+    "xgb_species": {
+      "source_type": "sklearn_pipeline",
+      "model_path": "artifacts/baseline_xgboost/species/model.joblib"
+    },
+    "frozen_esm_mlp_species": {
+      "source_type": "esm_mlp_artifact",
+      "model_path": "artifacts/esm_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/esm_mlp/species/preprocessing.joblib"
+    },
+    "frozen_esm_kmer_mlp_species": {
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/hybrid_esm_kmer_mlp/species/validation_predictions.csv",
+      "model_path": "artifacts/hybrid_esm_kmer_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/hybrid_esm_kmer_mlp/species/preprocessing.joblib"
+    },
+    "finetuned_esm_end_to_end_species": {
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/esm_finetune_final_150m/species/validation_predictions.csv",
+      "model_path": "artifacts/esm_finetune_final_150m/species/model.pt",
+      "preprocessing_path": "artifacts/esm_finetune_final_150m/species/preprocessing.joblib"
+    },
+    "finetuned_esm_kmer_mlp_species": {
+      "source_type": "saved_predictions",
+      "prediction_path": "artifacts/finetuned_esm_kmer_mlp/species/validation_predictions.csv",
+      "model_path": "artifacts/finetuned_esm_kmer_mlp/species/model.pt",
+      "preprocessing_path": "artifacts/finetuned_esm_kmer_mlp/species/preprocessing.joblib"
+    }
+  },
+  "allowed_ensemble_sizes": [
+    2,
+    3,
+    4
+  ],
+  "weighting": "equal",
+  "number_of_candidate_models": 6,
+  "number_of_ensembles": 50,
+  "selection_rule": [
+    "minimum_validation_mae",
+    "minimum_validation_rmse",
+    "maximum_validation_spearman",
+    "minimum_number_of_members",
+    "ensemble_id"
+  ],
+  "selected_primary_ensemble": "E043",
+  "ensembles": [
+    {
+      "ensemble_id": "E001",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.5
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E002",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.5
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E003",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.5
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E004",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E005",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E006",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.5
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E007",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.5
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E008",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E009",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E010",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.5
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E011",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E012",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E013",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E014",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E015",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.5
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E016",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E017",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E018",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E019",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E020",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E021",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E022",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E023",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E024",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E025",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E026",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E027",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E028",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E029",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E030",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E031",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E032",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E033",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E034",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E035",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.3333333333333333
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E036",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E037",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E038",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E039",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E040",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E041",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E042",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E043",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E044",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E045",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "rf_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E046",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E047",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E048",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E049",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "xgb_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "ensemble_id": "E050",
+      "model_type": "equal_weight_ensemble",
+      "context": "species",
+      "members": [
+        {
+          "name": "frozen_esm_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "frozen_esm_kmer_mlp_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_end_to_end_species",
+          "weight": 0.25
+        },
+        {
+          "name": "finetuned_esm_kmer_mlp_species",
+          "weight": 0.25
+        }
+      ]
+    }
+  ]
+}
