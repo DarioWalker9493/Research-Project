@@ -3,9 +3,9 @@
 #SBATCH --gres=gpu:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=2
-#SBATCH --mem=32G
-#SBATCH --time=00:20:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=64G
+#SBATCH --time=00:30:00
 #SBATCH --job-name=af3_infer_ibu
 #SBATCH --output=logs/alphafold3/%x_%j.out
 #SBATCH --error=logs/alphafold3/%x_%j.err
@@ -18,8 +18,7 @@ PROJECT_DIR="/data/users/dwalker/Research-Project"
 AF3_ROOT="/data/users/dwalker/alphafold3"
 CONTAINER="${AF3_ROOT}/container/alphafold3.sif"
 
-DATA_DIR="${AF3_ROOT}/output/dbaasps_14475"
-DATA_JSON="${DATA_DIR}/dbaasps_14475_data.json"
+DATA_JSON="${AF3_ROOT}/output/dbaasps_14475/dbaasps_14475_data.json"
 OUTPUT_ROOT="${AF3_ROOT}/inference_benchmark"
 OUTPUT_DIR="${OUTPUT_ROOT}/${SLURM_JOB_ID}"
 
@@ -37,7 +36,7 @@ if [[ ! -f "$DATA_JSON" ]]; then
 fi
 
 echo "============================================================"
-echo "AlphaFold 3 inference-only benchmark - IBU"
+echo "AlphaFold 3 inference-only benchmark — IBU RTX 2080 Ti"
 echo "============================================================"
 echo "Date:       $(date)"
 echo "Host:       $(hostname)"
@@ -47,21 +46,24 @@ echo "Output:     ${OUTPUT_DIR}"
 echo "CPUs:       ${SLURM_CPUS_PER_TASK}"
 echo "GPU:"
 nvidia-smi \
-    --query-gpu=name,memory.total,driver_version \
+    --query-gpu=name,memory.total,compute_cap \
     --format=csv,noheader
 echo "============================================================"
 echo
 
-# Required for NVIDIA GPUs with compute capability 7.x,
-# including the RTX 2080 Ti.
-export XLA_FLAGS="--xla_disable_hlo_passes=custom-kernel-fusion-rewriter"
-export APPTAINERENV_XLA_FLAGS="$XLA_FLAGS"
+# Required for CUDA compute capability 7.x.
+export APPTAINERENV_XLA_FLAGS="--xla_disable_hlo_passes=custom-kernel-fusion-rewriter"
+
+# Enable unified memory because the RTX 2080 Ti only has ~11 GB VRAM.
+export APPTAINERENV_XLA_PYTHON_CLIENT_PREALLOCATE="false"
+export APPTAINERENV_TF_FORCE_UNIFIED_MEMORY="true"
+export APPTAINERENV_XLA_CLIENT_MEM_FRACTION="3.2"
 
 START_TIME=$(date +%s)
 
 apptainer exec \
     --nv \
-    --bind "${DATA_DIR}:/root/af_input" \
+    --bind "${AF3_ROOT}/output/dbaasps_14475:/root/af_input" \
     --bind "${OUTPUT_DIR}:/root/af_output" \
     --bind "${AF3_ROOT}/model_parameters:/root/models" \
     --bind "${AF3_ROOT}/jax_cache:/root/jax_cache" \
@@ -71,6 +73,7 @@ apptainer exec \
         --model_dir=/root/models \
         --output_dir=/root/af_output \
         --jax_compilation_cache_dir=/root/jax_cache \
+        --flash_attention_implementation=xla \
         --norun_data_pipeline \
         --run_inference
 
