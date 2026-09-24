@@ -5,10 +5,10 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=32G
-#SBATCH --time=00:30:00
+#SBATCH --time=00:20:00
 #SBATCH --job-name=af3_infer_ibu
-#SBATCH --output=logs/alphafold3/af3_infer_ibu_%j.out
-#SBATCH --error=logs/alphafold3/af3_infer_ibu_%j.err
+#SBATCH --output=logs/alphafold3/%x_%j.out
+#SBATCH --error=logs/alphafold3/%x_%j.err
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=dario.walker@students.unibe.ch
 
@@ -20,7 +20,6 @@ CONTAINER="${AF3_ROOT}/container/alphafold3.sif"
 
 DATA_DIR="${AF3_ROOT}/output/dbaasps_14475"
 DATA_JSON="${DATA_DIR}/dbaasps_14475_data.json"
-
 OUTPUT_ROOT="${AF3_ROOT}/inference_benchmark"
 OUTPUT_DIR="${OUTPUT_ROOT}/${SLURM_JOB_ID}"
 
@@ -53,8 +52,10 @@ nvidia-smi \
 echo "============================================================"
 echo
 
-# Required workaround for NVIDIA compute capability 7.x GPUs
+# Required for NVIDIA GPUs with compute capability 7.x,
+# including the RTX 2080 Ti.
 export XLA_FLAGS="--xla_disable_hlo_passes=custom-kernel-fusion-rewriter"
+export APPTAINERENV_XLA_FLAGS="$XLA_FLAGS"
 
 START_TIME=$(date +%s)
 
@@ -70,7 +71,6 @@ apptainer exec \
         --model_dir=/root/models \
         --output_dir=/root/af_output \
         --jax_compilation_cache_dir=/root/jax_cache \
-        --flash_attention_implementation=xla \
         --norun_data_pipeline \
         --run_inference
 
