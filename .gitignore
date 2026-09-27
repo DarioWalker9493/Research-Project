@@ -116,3 +116,7 @@ logs/hybrid/*.err
 # Slurm job logs
 logs/**/*.out
 logs/**/*.err
+
+# QM benchmark: copied AlphaFold 3 inputs/structures
+src/qm/xTB_DFT_test/inputs/
+src/qm/xTB_DFT_test/structures/
