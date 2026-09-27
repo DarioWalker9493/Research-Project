@@ -120,3 +120,8 @@ logs/**/*.err
 # QM benchmark: copied AlphaFold 3 inputs/structures
 src/qm/xTB_DFT_test/inputs/
 src/qm/xTB_DFT_test/structures/
+
+# QM benchmark generated structures/calculations
+src/qm/xTB_DFT_test/prepared/
+src/qm/xTB_DFT_test/xtb/
+src/qm/xTB_DFT_test/dft/
