@@ -5,7 +5,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=5-00:00:00
 #SBATCH --array=0-148%2
@@ -26,14 +26,16 @@ AF3_ROOT="/data/users/dwalker/alphafold3"
 
 CONTAINER="${AF3_ROOT}/container/alphafold3.sif"
 MODEL_DIR="${AF3_ROOT}/model_parameters"
+DB_DIR="${AF3_ROOT}/databases"
 
-# Full-MSA JSON batches copied from UBELIX
+# Raw JSON batches copied from UBELIX.
+# MSA/data pipeline will be run on IBU before inference.
 INPUT_ROOT="${AF3_ROOT}/input/full_msa_batches"
 
-# Keep IBU results separate from UBELIX results
+# Keep IBU results separate from UBELIX results.
 OUTPUT_ROOT="${AF3_ROOT}/output/full_msa_batches_reverse"
 
-# Separate JAX cache for RTX 2080 Ti
+# Separate JAX cache for RTX 2080 Ti.
 JAX_CACHE="${AF3_ROOT}/jax_cache_2080ti"
 
 
@@ -44,6 +46,9 @@ JAX_CACHE="${AF3_ROOT}/jax_cache_2080ti"
 # Array task 1   -> batch_0147
 # ...
 # Array task 148 -> batch_0000
+#
+# %2 means at most two array tasks run simultaneously.
+# Each task requests exactly one GPU.
 # ============================================================
 
 MAX_BATCH=148
@@ -70,7 +75,7 @@ mkdir -p \
 
 
 # ============================================================
-# Validate files
+# Validate files/directories
 # ============================================================
 
 if [[ ! -d "${BATCH_INPUT_DIR}" ]]; then
@@ -88,6 +93,12 @@ fi
 if [[ ! -d "${MODEL_DIR}" ]]; then
     echo "ERROR: model directory not found:"
     echo "  ${MODEL_DIR}"
+    exit 1
+fi
+
+if [[ ! -d "${DB_DIR}" ]]; then
+    echo "ERROR: database directory not found:"
+    echo "  ${DB_DIR}"
     exit 1
 fi
 
@@ -126,6 +137,7 @@ echo "Inputs:        ${EXPECTED}"
 echo "CPUs:          ${SLURM_CPUS_PER_TASK}"
 echo "Input dir:     ${BATCH_INPUT_DIR}"
 echo "Output dir:    ${BATCH_OUTPUT_DIR}"
+echo "Database dir:  ${DB_DIR}"
 echo
 echo "GPU:"
 
@@ -153,6 +165,7 @@ fi
 # Clean restart
 # ============================================================
 
+# A failed/requeued batch starts from a clean output directory.
 rm -rf "${BATCH_OUTPUT_DIR}"
 mkdir -p "${BATCH_OUTPUT_DIR}"
 
@@ -161,10 +174,12 @@ mkdir -p "${BATCH_OUTPUT_DIR}"
 # RTX 2080 Ti AlphaFold 3 configuration
 # ============================================================
 
-# RTX 2080 Ti = compute capability 7.x
+# RTX 2080 Ti = CUDA compute capability 7.x.
+# Disable custom-kernel fusion rewriter.
 export APPTAINERENV_XLA_FLAGS="--xla_disable_hlo_passes=custom-kernel-fusion-rewriter"
 
-# Allow GPU allocations to spill into host RAM when required.
+# RTX 2080 Ti has ~11 GB VRAM.
+# Allow allocations to spill into host RAM if necessary.
 export APPTAINERENV_XLA_PYTHON_CLIENT_PREALLOCATE="false"
 export APPTAINERENV_TF_FORCE_UNIFIED_MEMORY="true"
 export APPTAINERENV_XLA_CLIENT_MEM_FRACTION="3.2"
@@ -172,6 +187,14 @@ export APPTAINERENV_XLA_CLIENT_MEM_FRACTION="3.2"
 
 # ============================================================
 # Run AlphaFold 3
+#
+# IMPORTANT:
+# Unlike the previous IBU inference-only test, these input JSONs
+# do NOT already contain MSAs.
+#
+# Therefore:
+#   1. run data pipeline / MSA generation
+#   2. run inference
 # ============================================================
 
 START_TIME=$(date +%s)
@@ -182,15 +205,17 @@ apptainer exec \
     --bind "${BATCH_INPUT_DIR}:/root/af_input" \
     --bind "${BATCH_OUTPUT_DIR}:/root/af_output" \
     --bind "${MODEL_DIR}:/root/models" \
+    --bind "${DB_DIR}:/root/public_databases" \
     --bind "${JAX_CACHE}:/root/jax_cache" \
     "${CONTAINER}" \
     python /app/alphafold/run_alphafold.py \
         --input_dir=/root/af_input \
         --model_dir=/root/models \
+        --db_dir=/root/public_databases \
         --output_dir=/root/af_output \
         --jax_compilation_cache_dir=/root/jax_cache \
         --flash_attention_implementation=xla \
-        --norun_data_pipeline \
+        --run_data_pipeline \
         --run_inference
 
 
@@ -235,12 +260,9 @@ echo "  ${BATCH_NAME}"
 echo
 echo "Per-peptide walltime:"
 
-python - <<PY
-elapsed = ${ELAPSED}
-n = ${EXPECTED}
-print(f"{elapsed / n:.2f} seconds/peptide")
-PY
-
+awk -v elapsed="${ELAPSED}" -v n="${EXPECTED}" \
+    'BEGIN {printf "%.2f seconds/peptide\n", elapsed / n}'
+    
 echo
 echo "Finished:"
 echo "  $(date)"
