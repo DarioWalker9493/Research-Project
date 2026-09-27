@@ -1,0 +1,9 @@
+id,sequence,length,nominal_charge,panel
+dbaaspr_10112,DEDLDE,6,-5,chemistry
+dbaasps_10676,CKKKRC,6,4,chemistry
+dbaasps_16034,KLKLKL,6,3,chemistry_scaling
+dbaasps_20308,LLLLLW,6,0,chemistry
+dbaasps_10840,LKKLLKKL,8,4,scaling
+dbaasps_620,ALWKTLLKKV,10,3,scaling
+dbaasps_5723,KLLLKLLLKLLK,12,4,scaling
+dbaasps_6042,FKKLKKLFKKILKLK,15,8,scaling
