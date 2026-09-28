@@ -1,0 +1,9 @@
+! Native-GFN2-xTB ALPB(Water) TightOpt
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 4 1 input.xyz

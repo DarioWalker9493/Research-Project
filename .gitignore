@@ -125,3 +125,9 @@ src/qm/xTB_DFT_test/structures/
 src/qm/xTB_DFT_test/prepared/
 src/qm/xTB_DFT_test/xtb/
 src/qm/xTB_DFT_test/dft/
+
+# ORCA native xTB runtime/output files
+# Keep only reproducible ORCA input files
+src/qm/xTB_DFT_test/orca_native_xtb/**
+!src/qm/xTB_DFT_test/orca_native_xtb/**/
+!src/qm/xTB_DFT_test/orca_native_xtb/**/*.inp
