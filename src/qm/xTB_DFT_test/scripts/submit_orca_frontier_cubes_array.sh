@@ -146,7 +146,7 @@ fi
 # ============================================================
 
 read HOMO LUMO <<< "$(
-python - "${OUT}" <<'PY'
+/data/users/dwalker/conda-envs/research-project/bin/python - "${OUT}" <<'PY'
 import re
 import sys
 from pathlib import Path
