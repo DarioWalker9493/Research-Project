@@ -229,7 +229,7 @@ p_validation <- (
     p_species
 ) +
   plot_annotation(
-    title = "Validation performance",
+    title = "Test performance",
     theme = theme(
       plot.title = element_text(face = "bold", size = 18)
     )
@@ -243,7 +243,7 @@ print(p_validation)
 # ============================================================
 
 ggsave(
-  filename = "validation_performance_masterstyle.png",
+  filename = "test_performance_masterstyle.png",
   plot = p_validation,
   width = 18,
   height = 10,
@@ -252,7 +252,7 @@ ggsave(
 )
 
 ggsave(
-  filename = "validation_performance_masterstyle.pdf",
+  filename = "test_performance_masterstyle.pdf",
   plot = p_validation,
   width = 18,
   height = 10,
