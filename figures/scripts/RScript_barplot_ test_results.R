@@ -5,6 +5,7 @@ library(dplyr)
 library(patchwork)
 library(scales)
 library(grid)
+library(RColorBrewer)
 
 setwd("C:/Users/dario/Desktop/ResearchProject/Research-Project/figures")
 
@@ -102,34 +103,55 @@ d <- d %>%
 
 all_models <- sort(unique(d$model_base))
 
-master_palette <- c(
-  "#9C4F0F",  # brown
-  "#D8A86A",  # sand/orange
-  "#C9B458",  # mustard
-  "#B7C96B",  # light olive
-  "#93B45A",  # olive green
-  "#4FA000",  # green
-  "#7FB77E",  # muted green
-  "#5CB85C",  # fresh green
-  "#4DB6AC",  # teal
-  "#6FA8DC",  # soft blue
-  "#8E7CC3",  # violet
-  "#C27BA0",  # mauve
-  "#D66FD6",  # magenta pastel
-  "#E57373",  # muted red
-  "#B7B7B7",  # grey
-  "#CFCFCF"   # light grey
-)
+# ============================================================
+# Colour palette
+# Same palette logic as in master thesis
+# ============================================================
 
-# If there are more models than colours, extend palette
-if (length(all_models) > length(master_palette)) {
-  extra_cols <- hue_pal(h = c(0, 360), c = 60, l = 70)(length(all_models) - length(master_palette))
-  model_colours <- c(master_palette, extra_cols)
-} else {
-  model_colours <- master_palette[1:length(all_models)]
-}
+all_models <- sort(unique(d$model_base))
+
+# Generate Set3-based extended palette
+# Use at least 17 colours so the original palette modifications
+# can be reproduced exactly
+n_palette <- max(length(all_models), 17)
+
+extended_palette <- colorRampPalette(
+  brewer.pal(12, "Set3")
+)(n_palette)
+
+# Same modifications as in master thesis
+m <- extended_palette[17]
+extended_palette[17] <- "#8B4513"
+extended_palette[2] <- m
+extended_palette[15] <- "darkgreen"
+
+# Use required number of colours for current models
+model_colours <- extended_palette[
+  seq_along(all_models)
+]
+
 
 names(model_colours) <- all_models
+
+# 
+# extended_palette <- colorRampPalette(brewer.pal(12, "Set3"))(length(unique(DF$Material)))
+# #
+# m <- extended_palette[17]
+# extended_palette[17] <- "#8B4513"
+# extended_palette[2] <- m
+# extended_palette[15] <- "darkgreen"
+# #"#D3D3D3"
+
+# 
+# # If there are more models than colours, extend palette
+# if (length(all_models) > length(master_palette)) {
+#   extra_cols <- hue_pal(h = c(0, 360), c = 60, l = 70)(length(all_models) - length(master_palette))
+#   model_colours <- c(master_palette, extra_cols)
+# } else {
+#   model_colours <- master_palette[1:length(all_models)]
+# }
+# 
+# names(model_colours) <- all_models
 
 # Optional: force special colours for ensembles
 if ("ridge_stacking" %in% names(model_colours)) {
