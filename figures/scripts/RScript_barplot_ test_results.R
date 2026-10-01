@@ -1,490 +1,260 @@
-#R script to visualize test results
-rm(list=ls())
-library(ggplot2)
-
-metrics = read.csv("C:\\Users\\dario\\Desktop\\ResearchProject\\Research-Project\\figures\\data\\derived\\exact_sequence_test_metrics_long_for_R.csv", sep = ",", header = TRUE)
-d <- subset(metrics, result_type == "individual_model" |
-              model_id %in% c("E043", "ridge_stack_species"))
-
+rm(list = ls())
 
 library(ggplot2)
+library(dplyr)
+library(patchwork)
+library(scales)
+library(grid)
 
-# Bei Long-Format nur MAE auswählen
-if (all(c("metric", "value") %in% names(d))) {
-  d <- subset(d, tolower(metric) == "mae")
-  d$mae <- as.numeric(d$value)
+setwd("C:/Users/dario/Desktop/ResearchProject/Research-Project/figures/scripts")
+
+# ============================================================
+# Load data
+# ============================================================
+
+metrics <- read.csv(
+  "C:\\Users\\dario\\Desktop\\ResearchProject\\Research-Project\\figures\\data\\derived\\exact_sequence_test_metrics_long_for_R.csv",
+  sep = ",",
+  header = TRUE
+)
+
+# ============================================================
+# Settings
+# ============================================================
+
+metrics_keep <- c("mae", "rmse", "spearman", "r2")
+
+# ============================================================
+# Individual models
+# ============================================================
+
+individual <- metrics %>%
+  filter(
+    result_type == "individual_model",
+    context %in% c("none", "gram", "species"),
+    tolower(metric) %in% metrics_keep
+  )
+
+# ============================================================
+# Selected ensembles
+# only for species row
+# ============================================================
+
+selected_ensembles <- metrics %>%
+  filter(
+    model_id %in% c("E043", "ridge_stack_species"),
+    tolower(metric) %in% metrics_keep
+  ) %>%
+  mutate(context = "species")
+
+# ============================================================
+# Combine
+# ============================================================
+
+d <- bind_rows(individual, selected_ensembles)
+
+# ============================================================
+# Clean names
+# ============================================================
+
+d <- d %>%
+  mutate(
+    metric = tolower(metric),
+    
+    metric_label = case_when(
+      metric == "mae"      ~ "MAE",
+      metric == "rmse"     ~ "RMSE",
+      metric == "spearman" ~ "Spearman",
+      metric == "r2"       ~ "R²",
+      TRUE ~ metric
+    ),
+    
+    metric_label = factor(
+      metric_label,
+      levels = c("MAE", "RMSE", "Spearman", "R²")
+    ),
+    
+    model_base = gsub("_(none|gram|species)$", "", model_id),
+    
+    model_base = case_when(
+      model_id == "E043" ~ "selected_equal_weight",
+      model_id == "ridge_stack_species" ~ "ridge_stacking",
+      TRUE ~ model_base
+    ),
+    
+    model_label = gsub("_", " ", model_base),
+    
+    model_label = case_when(
+      model_base == "selected_equal_weight" ~ "Selected equal-weight",
+      model_base == "ridge_stacking" ~ "Ridge stacking",
+      model_base == "mean" ~ "Mean baseline",
+      TRUE ~ model_label
+    ),
+    
+    value = as.numeric(value)
+  )
+
+# ============================================================
+# Manual colour palette
+# Inspired by your master thesis plot:
+# muted brown / orange / olive / green / teal / blue / violet / pink
+# ============================================================
+
+all_models <- sort(unique(d$model_base))
+
+master_palette <- c(
+  "#9C4F0F",  # brown
+  "#D8A86A",  # sand/orange
+  "#C9B458",  # mustard
+  "#B7C96B",  # light olive
+  "#93B45A",  # olive green
+  "#4FA000",  # green
+  "#7FB77E",  # muted green
+  "#5CB85C",  # fresh green
+  "#4DB6AC",  # teal
+  "#6FA8DC",  # soft blue
+  "#8E7CC3",  # violet
+  "#C27BA0",  # mauve
+  "#D66FD6",  # magenta pastel
+  "#E57373",  # muted red
+  "#B7B7B7",  # grey
+  "#CFCFCF"   # light grey
+)
+
+# If there are more models than colours, extend palette
+if (length(all_models) > length(master_palette)) {
+  extra_cols <- hue_pal(h = c(0, 360), c = 60, l = 70)(length(all_models) - length(master_palette))
+  model_colours <- c(master_palette, extra_cols)
+} else {
+  model_colours <- master_palette[1:length(all_models)]
 }
 
-stopifnot("mae" %in% names(d), !anyDuplicated(d$model_id))
+names(model_colours) <- all_models
 
-# Farbgruppen
-d$group <- ifelse(
-  d$model_id == "mean_none", "Mean baseline",
-  ifelse(
-    d$model_id %in% c("E043", "ridge_stack_species"), "Ensemble",
-    ifelse(d$context == "none", "No context",
-           ifelse(d$context == "gram", "Gram", "Species"))
-  )
-)
-
-# Modellnamen
-d$label <- gsub("_", " ", d$model_id)
-d$label[d$model_id == "E043"] <- "E043 | equal-weight ensemble"
-d$label[d$model_id == "ridge_stack_species"] <- "Ridge stacking | species"
-
-# Aufsteigend nach MAE sortieren
-d <- d[order(d$mae), ]
-d$label <- factor(d$label, levels = d$label)
-
-colours <- c(
-  "No context"    = "#9CA3AF",
-  "Gram"          = "#56B4E9",
-  "Species"       = "#0072B2",
-  "Ensemble"      = "#D55E00",
-  "Mean baseline" = "#484848"
-)
-
-p <- ggplot(d, aes(x = label, y = mae, fill = group)) +
-  geom_col(width = 0.75) +
-  geom_text(
-    aes(label = sprintf("%.3f", mae)),
-    angle = 50,
-    hjust = 0,
-    vjust = -0.3,
-    size = 4.5
-  ) +
-  scale_fill_manual(values = colours, breaks = names(colours)) +
-  scale_y_continuous(
-    limits = c(0, max(d$mae, na.rm = TRUE) * 1.13),
-    expand = expansion(mult = c(0, 0))
-  ) +
-  labs(
-    title = "AMP activity prediction: test MAE",
-    subtitle = "Individual models, E043 and Ridge stacking ",
-    x = NULL,
-    y = expression("MAE on " * log[10] * "(MIC / [µg/mL])"),
-    fill = NULL
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "top",
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.title.y = element_text(size = 18),
-    legend.text = element_text(size = 16),
-    legend.key.size = grid::unit(0.8, "cm"),
-    axis.text.x = element_text(
-    angle = 90, hjust = 1, vjust = 0.5, size = 15
-    ),
-    plot.title = element_text(face = "bold", size = 25),
-    plot.margin = margin(15, 15, 15, 15)
-  )
-
-p <- p + theme(
-  axis.title.y = element_text(size = 18),
-  axis.text.y = element_text(size = 14),
-  axis.text.x = element_text(
-    size = 10,
-    angle = 45,
-    hjust = 1,
-    vjust = 1
-  ),
-  legend.text = element_text(size = 16),
-  legend.key.size = grid::unit(0.8, "cm")
-)
-
-print(p)
-
-
-print(p)
-
-# Speichern im aktuellen Arbeitsverzeichnis
-ggsave(
-  "../MAE_comparison.png", plot = p,
-  width = 20, height = 11, dpi = 300, bg = "white"
-)
-
-ggsave(
-  "../MAE_comparison.pdf", plot = p,
-  width = 20, height = 11, device = cairo_pdf
-)
-
-
-# 
-# # Select ensembles
-# e <- subset(
-#   metrics,
-#   result_type == "equal_weight_ensemble" |
-#     model_id == "ridge_stack_species"
-# )
-# 
-# # Long-format support
-# if (all(c("metric", "value") %in% names(e))) {
-#   e <- subset(e, tolower(metric) == "mae")
-#   e$mae <- as.numeric(e$value)
-# }
-# 
-# stopifnot("mae" %in% names(e), !anyDuplicated(e$model_id))
-# 
-# # Colours and labels
-# e$group <- ifelse(
-#   e$model_id == "E043", "E043",
-#   ifelse(e$model_id == "ridge_stack_species",
-#          "Ridge stacking", "Equal-weight ensemble")
-# )
-# 
-# e$label <- e$model_id
-# e$label[e$model_id == "ridge_stack_species"] <- "Ridge stacking"
-# 
-# # Sort by MAE
-# e <- e[order(e$mae), ]
-# e$label <- factor(e$label, levels = e$label)
-# 
-# p_ensembles <- ggplot(e, aes(x = label, y = mae, fill = group)) +
-#   geom_col(width = 0.75) +
-#   geom_text(
-#     aes(label = sprintf("%.3f", mae)),
-#     angle = 45,
-#     hjust = 0,
-#     vjust = -0.3,
-#     size = 3.5
-#   ) +
-#   scale_fill_manual(
-#     values = c(
-#       "Equal-weight ensemble" = "#9CA3AF",
-#       "E043" = "#D55E00",
-#       "Ridge stacking" = "#0072B2"
-#     ),
-#     breaks = c("Equal-weight ensemble", "E043", "Ridge stacking")
-#   ) +
-#   scale_y_continuous(
-#     limits = c(0, max(e$mae, na.rm = TRUE) * 1.15),
-#     expand = expansion(mult = c(0, 0))
-#   ) +
-#   labs(
-#     title = "AMP activity prediction: ensemble test MAE",
-#     subtitle = "50 equal-weight ensembles and Ridge stacking | Lower is better",
-#     x = NULL,
-#     y = expression("MAE on " * log[10] * "(MIC / [µg/mL])"),
-#     fill = NULL
-#   ) +
-#   theme_minimal(base_size = 12) +
-#   theme(
-#     legend.position = "top",
-#     legend.text = element_text(size = 16),
-#     legend.key.size = grid::unit(0.8, "cm"),
-#     panel.grid.major.x = element_blank(),
-#     panel.grid.minor = element_blank(),
-#     axis.title.y = element_text(size = 18),
-#     axis.text.y = element_text(size = 14),
-#     axis.text.x = element_text(
-#       angle = 45, hjust = 1, vjust = 1, size = 10
-#     ),
-#     plot.title = element_text(face = "bold", size = 18),
-#     plot.margin = margin(15, 25, 15, 15)
-#   )
-# 
-# print(p_ensembles)
-# 
-# ggsave(
-#   "../MAE_overview.png", plot = p_ensembles,
-#   width = 20, height = 10, dpi = 300, bg = "white"
-# )
-# 
-# ggsave(
-#   "../MAE_overview.pdf", plot = p_ensembles,
-#   width = 20, height = 10, device = cairo_pdf)
-#   
-#   
-#   
-#   
-#   
-  
-############################## 2nd plot with 50 ensempbles
-
-# Select ensembles
-e <- subset(
-  metrics,
-  result_type == "equal_weight_ensemble" |
-    model_id == "ridge_stack_species")
-
-# Long-format support
-if (all(c("metric", "value") %in% names(e))) {
-  e <- subset(e, tolower(metric) == "mae")
-  e$mae <- as.numeric(e$value)
+# Optional: force special colours for ensembles
+if ("ridge_stacking" %in% names(model_colours)) {
+  model_colours["ridge_stacking"] <- "#E754C6"
+}
+if ("selected_equal_weight" %in% names(model_colours)) {
+  model_colours["selected_equal_weight"] <- "#F06292"
+}
+if ("mean" %in% names(model_colours)) {
+  model_colours["mean"] <- "#9C6ADE"
 }
 
-stopifnot("mae" %in% names(e), !anyDuplicated(e$model_id))
+# ============================================================
+# Plot function for one context row
+# ============================================================
 
-# Colours and labels
-e$group <- ifelse(
-  e$model_id == "E043", "E043",
-  ifelse(e$model_id == "ridge_stack_species",
-         "Ridge stacking", "Equal-weight ensemble")
-)
-
-e$label <- e$model_id
-e$label[e$model_id == "ridge_stack_species"] <- "Ridge stacking"
-
-# Sort by MAE
-e <- e[order(e$mae), ]
-e$label <- factor(e$label, levels = e$label)
-
-p_ensembles <- ggplot(e, aes(x = label, y = mae, fill = group)) +
-  geom_col(width = 0.75) +
-  geom_text(
-    aes(label = sprintf("%.3f", mae)),
-    angle = 45,
-    hjust = 0,
-    vjust = -0.3,
-    size = 3.5
-  ) +
-  scale_fill_manual(
-    values = c(
-      "Equal-weight ensemble" = "#9CA3AF",
-      "E043" = "#D55E00",
-      "Ridge stacking" = "#0072B2"
-    ),
-    breaks = c("Equal-weight ensemble", "E043", "Ridge stacking")
-  ) +
-  scale_y_continuous(
-    limits = c(0, max(e$mae, na.rm = TRUE) * 1.15),
-    expand = expansion(mult = c(0, 0))
-  ) +
-  labs(
-    title = "AMP activity prediction: ensemble test MAE",
-    subtitle = "50 equal-weight ensembles and Ridge stacking | Lower is better",
-    x = NULL,
-    y = expression("MAE on " * log[10] * "(MIC / [µg/mL])"),
-    fill = NULL
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "top",
-    legend.text = element_text(size = 16),
-    legend.key.size = grid::unit(0.8, "cm"),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.title.y = element_text(size = 18),
-    axis.text.y = element_text(size = 14),
-    axis.text.x = element_text(
-      angle = 45, hjust = 1, vjust = 1, size = 10
-    ),
-    plot.title = element_text(face = "bold", size = 18),
-    plot.margin = margin(15, 25, 15, 15)
+make_context_plot <- function(data, context_name, row_title) {
+  
+  z <- data %>%
+    filter(context == context_name)
+  
+  model_order <- z %>%
+    distinct(model_base, model_label) %>%
+    arrange(model_label)
+  
+  z$model_base <- factor(
+    z$model_base,
+    levels = model_order$model_base
   )
-
-print(p_ensembles)
-
-ggsave(
-  "../MAE_ensembles.png", plot = p_ensembles,
-  width = 20, height = 10, dpi = 300, bg = "white"
-)
-
-ggsave(
-  "../MAE_ensembles.pdf", plot = p_ensembles,
-  width = 20, height = 10, device = cairo_pdf
-)
-
-
-###########print remaining metrics
-library(ggplot2)
-
-# Long- und Wide-Format unterstützen
-get_metric <- function(data, metric_name) {
-  if (all(c("metric", "value") %in% names(data))) {
-    out <- data[tolower(data$metric) == metric_name, ]
-    out$score <- as.numeric(out$value)
-  } else {
-    if (!metric_name %in% names(data)) {
-      stop(paste("Missing metric:", metric_name))
-    }
-    out <- data
-    out$score <- as.numeric(out[[metric_name]])
-  }
   
-  out <- out[is.finite(out$score), ]
-  
-  if (nrow(out) == 0) stop(paste("No values for:", metric_name))
-  stopifnot(!anyDuplicated(out$model_id))
-  
-  out
-}
-
-metric_settings <- list(
-  rmse = list(
-    title = "RMSE",
-    axis = "RMSE on log10(MIC / [µg/mL])",
-    higher = FALSE
-  ),
-  r2 = list(
-    title = "R²",
-    axis = "R²",
-    higher = TRUE
-  ),
-  spearman = list(
-    title = "Spearman",
-    axis = "Spearman rank correlation",
-    higher = TRUE
-  ),
-  error_factor = list(
-    title = "Error factor",
-    axis = "Error factor (10^MAE)",
-    higher = FALSE
-  ),
-  twofold_dilutions = list(
-    title = "Twofold dilutions",
-    axis = "MAE in twofold dilution steps",
-    higher = FALSE
-  )
-)
-
-make_metric_plot <- function(data, setting, ensembles = FALSE) {
-  
-  if (ensembles) {
-    z <- subset(
-      data,
-      result_type == "equal_weight_ensemble" |
-        model_id == "ridge_stack_species"
+  ggplot(
+    z,
+    aes(
+      x = model_base,
+      y = value,
+      fill = model_base
     )
-    
-    z$group <- ifelse(
-      z$model_id == "E043", "E043",
-      ifelse(z$model_id == "ridge_stack_species",
-             "Ridge stacking", "Equal-weight ensemble")
-    )
-    
-    z$label <- z$model_id
-    z$label[z$model_id == "ridge_stack_species"] <- "Ridge stacking"
-    
-    colours <- c(
-      "Equal-weight ensemble" = "#9CA3AF",
-      "E043" = "#D55E00",
-      "Ridge stacking" = "#0072B2"
-    )
-    
-    subtitle <- "50 equal-weight ensembles and Ridge stacking"
-    
-  } else {
-    z <- subset(
-      data,
-      result_type == "individual_model" |
-        model_id %in% c("E043", "ridge_stack_species")
-    )
-    
-    z$group <- ifelse(
-      z$model_id == "mean_none", "Mean baseline",
-      ifelse(
-        z$model_id %in% c("E043", "ridge_stack_species"), "Ensemble",
-        ifelse(z$context == "none", "No context",
-               ifelse(z$context == "gram", "Gram", "Species"))
-      )
-    )
-    
-    z$label <- gsub("_", " ", z$model_id)
-    z$label[z$model_id == "E043"] <- "E043 | equal-weight ensemble"
-    z$label[z$model_id == "ridge_stack_species"] <-
-      "Ridge stacking | species"
-    
-    colours <- c(
-      "No context" = "#9CA3AF",
-      "Gram" = "#56B4E9",
-      "Species" = "#0072B2",
-      "Ensemble" = "#D55E00",
-      "Mean baseline" = "#484848"
-    )
-    
-    subtitle <- "Individual models, E043 and Ridge stacking"
-  }
-  
-  # Best performance on the left
-  z <- z[order(z$score, decreasing = setting$higher), ]
-  z$label <- factor(z$label, levels = z$label)
-  
-  direction <- if (setting$higher) "Higher is better" else "Lower is better"
-  
-  ggplot(z, aes(x = label, y = score, fill = group)) +
-    geom_col(width = 0.75) +
-    geom_text(
-      aes(label = sprintf("%.3f", score)),
-      angle = 45,
-      hjust = 0,
-      vjust = -0.3,
-      size = 3.5
+  ) +
+    geom_col(width = 0.78) +
+    facet_wrap(
+      ~ metric_label,
+      nrow = 1,
+      scales = "free_y"
     ) +
-    scale_fill_manual(values = colours, breaks = names(colours)) +
-    scale_y_continuous(
-      # Keep zero visible and allow negative R² values
-      limits = c(
-        min(0, min(z$score)) -
-          ifelse(any(z$score < 0), 0.03 * max(abs(z$score)), 0),
-        max(z$score) + 0.15 * max(abs(z$score))
-      ),
-      expand = expansion(mult = c(0, 0))
+    scale_fill_manual(
+      values = model_colours,
+      breaks = model_order$model_base,
+      labels = model_order$model_label,
+      drop = TRUE
     ) +
     labs(
-      title = paste("AMP activity prediction: test", setting$title),
-      subtitle = paste(subtitle, direction, sep = " | "),
+      title = row_title,
       x = NULL,
-      y = setting$axis,
-      fill = NULL
+      y = NULL,
+      fill = "Model"
     ) +
-    theme_minimal(base_size = 12) +
+    theme_bw(base_size = 11) +
     theme(
-      legend.position = "top",
-      legend.text = element_text(size = 16),
-      legend.key.size = grid::unit(0.8, "cm"),
+      legend.position = "right",
+      legend.title = element_text(face = "bold", size = 10),
+      legend.text = element_text(size = 7),
+      legend.key.height = unit(0.35, "cm"),
+      legend.key.width  = unit(0.35, "cm"),
+      legend.spacing.y = unit(0.08, "cm"),
+      
+      strip.background = element_rect(fill = "grey90", colour = "grey30"),
+      strip.text = element_text(face = "bold", size = 11),
+      
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank(),
+      axis.text.y = element_text(size = 9),
+      
       panel.grid.major.x = element_blank(),
       panel.grid.minor = element_blank(),
-      axis.title.y = element_text(size = 18),
-      axis.text.y = element_text(size = 14),
-      axis.text.x = element_text(
-        angle = 45, hjust = 1, vjust = 1, size = 10
-      ),
-      plot.title = element_text(face = "bold", size = 18),
-      plot.margin = margin(15, 25, 15, 15)
+      
+      plot.title = element_text(face = "bold", size = 13, hjust = 0),
+      
+      plot.margin = margin(5, 8, 5, 5)
     )
 }
 
-# Relative to getwd(): figures/scripts -> figures
-output_dir <- ".."
-plots <- list()
+# ============================================================
+# Make rows
+# ============================================================
 
-for (metric_name in names(metric_settings)) {
-  
-  metric_data <- get_metric(metrics, metric_name)
-  
-  for (ensemble_plot in c(FALSE, TRUE)) {
-    
-    plot_type <- if (ensemble_plot) "ensembles" else "comparison"
-    plot_name <- paste(metric_name, plot_type, sep = "_")
-    
-    p <- make_metric_plot(
-      metric_data,
-      metric_settings[[metric_name]],
-      ensembles = ensemble_plot
-    )
-    
-    plots[[plot_name]] <- p
-    
-    plot_height <- if (ensemble_plot) 10 else 11
-    
-    ggsave(
-      file.path(output_dir, paste0(plot_name, ".png")),
-      plot = p,
-      width = 20, height = plot_height,
-      dpi = 300, bg = "white"
-    )
-    
-    ggsave(
-      file.path(output_dir, paste0(plot_name, ".pdf")),
-      plot = p,
-      width = 20, height = plot_height,
-      device = cairo_pdf
-    )
-  }
-}
+p_none <- make_context_plot(d, "none", "No context")
+p_gram <- make_context_plot(d, "gram", "Gram")
+p_species <- make_context_plot(d, "species", "Species")
 
-# Einzelne Plots anzeigen
-print(plots[["rmse_comparison"]])
-print(plots[["r2_ensembles"]])
+# ============================================================
+# Combine
+# ============================================================
+
+p_validation <- (
+  p_none /
+    p_gram /
+    p_species
+) +
+  plot_annotation(
+    title = "Validation performance",
+    theme = theme(
+      plot.title = element_text(face = "bold", size = 18)
+    )
+  )
+
+print(p_validation)
+
+# ============================================================
+# Save
+# Important: make output wider so legend is not cut off
+# ============================================================
+
+ggsave(
+  filename = "validation_performance_masterstyle.png",
+  plot = p_validation,
+  width = 18,
+  height = 10,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "validation_performance_masterstyle.pdf",
+  plot = p_validation,
+  width = 18,
+  height = 10,
+  bg = "white"
+)
