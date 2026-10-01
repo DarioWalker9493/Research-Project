@@ -6,7 +6,7 @@ library(patchwork)
 library(scales)
 library(grid)
 
-setwd("C:/Users/dario/Desktop/ResearchProject/Research-Project/figures/scripts")
+setwd("C:/Users/dario/Desktop/ResearchProject/Research-Project/figures")
 
 # ============================================================
 # Load data
