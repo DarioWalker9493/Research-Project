@@ -131,3 +131,5 @@ src/qm/xTB_DFT_test/dft/
 src/qm/xTB_DFT_test/orca_native_xtb/**
 !src/qm/xTB_DFT_test/orca_native_xtb/**/
 !src/qm/xTB_DFT_test/orca_native_xtb/**/*.inp
+# QM production outputs
+data/qm/
