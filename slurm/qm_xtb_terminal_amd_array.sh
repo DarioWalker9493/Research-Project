@@ -42,7 +42,7 @@ task_id = int(sys.argv[2])
 
 with open(manifest, newline="") as f:
     for row in csv.DictReader(f):
-        if int(row["terminal_task_id"]) == task_id:
+        if int(row["n_acyl_task_id"]) == task_id:
             print("\t".join([
                 row["peptide_id"],
                 row["sequence"],
@@ -53,7 +53,7 @@ with open(manifest, newline="") as f:
             break
     else:
         raise SystemExit(
-            f"No manifest row for terminal_task_id={task_id}"
+            f"No manifest row for n_acyl_task_id={task_id}"
         )
 PY
 )
@@ -219,7 +219,7 @@ awk -v start="${START_TIME}" -v end="${END_TIME}" \
 )
 
 cat > runtime.txt <<EOF
-terminal_task_id=${SLURM_ARRAY_TASK_ID}
+n_acyl_task_id=${SLURM_ARRAY_TASK_ID}
 id=${ID}
 sequence=${SEQUENCE}
 length=${LENGTH}
