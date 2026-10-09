@@ -133,3 +133,12 @@ src/qm/xTB_DFT_test/orca_native_xtb/**
 !src/qm/xTB_DFT_test/orca_native_xtb/**/*.inp
 # QM production outputs
 data/qm/
+
+# Generated QM/DFT array specifications
+src/qm/xTB_DFT_production/manifests/dft_array_specs/
+
+# Temporary Slurm recovery/job lists
+logs/qm/recovery/
+
+# Local script backups
+*.before_tmp_cleanup
