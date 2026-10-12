@@ -1,7 +1,7 @@
 # Supplementary Materials and Methods
 ## Species-Aware Antimicrobial Peptide Modelling
 
-**Document version:** 0.2 — 12 October 2026  
+**Document version:** 0.3 — 12 October 2026  
 **Scope:** Retrospective record of implemented methods and results, with ongoing work clearly marked.  
 **Primary analysis:** Species-aware regression of antimicrobial minimum inhibitory concentrations (MICs).  
 **Status labels:** **Completed** = processing or analysis finished; **In progress** = jobs or method development underway; **Planned** = not yet implemented/validated; **Verification pending** = a specific value requires confirmation from executable code, raw output or Slurm accounting.
@@ -55,7 +55,11 @@ The AF3 structural QC scripts import `Bio.PDB.MMCIF2Dict` from **Biopython**. Th
 
 The project documents `uv sync` and `uv run --frozen python <script.py>` as supported reproducible execution routes. Certain Slurm scripts instead invoke the dedicated Conda Python executable directly. The paper's reproducibility record will identify the **actual** execution route for each analysis.
 
-## S1.3. Provenance and storage
+## S1.3. Molecular visualization software
+
+**UCSF ChimeraX** and **Avogadro** were used for molecular visualization/inspection. Their scientific role and the uncertainty about any manual structure modifications are recorded in Section S8.2. Exact versions and figure-processing provenance remain to be obtained from the applications' version information.
+
+## S1.4. Provenance and storage
 
 Git tracks source code, Slurm submission scripts, configuration, README/SETUP documentation and dependency lockfiles. Raw DBAASP files, processed training data, AF3 structures, electronic-structure outputs, embeddings, checkpoints, and most generated reports are intentionally excluded by `.gitignore`. These items are retained on research storage; they are **not reproduced merely by cloning the repository**. The project will archive a release-specific processing manifest, data checksums, software snapshots and applicable run identifiers when a dataset and manuscript version are frozen.
 
@@ -311,36 +315,117 @@ The established equal-weight species-aware ensemble `E043` combines four models:
 
 ---
 
-# S8. Quantum-chemical molecular preparation and calculations
+# S8. Molecular visualization, quantum-chemical preparation and electronic-structure calculations
 
-## S8.1. Code organization and computational status
+## S8.1. Software, implementation and workflow status
 
-The quantum chemistry workflow has both benchmarking and production code:
+The molecular-modelling component uses graphical molecular-structure inspection alongside automated, script-based preparation and quantum-chemical calculation. The software includes **UCSF ChimeraX** and **Avogadro** for visualization and inspection and **xTB** and **ORCA** for semiempirical and higher-level electronic-structure workflows. **RDKit** is being incorporated into the chemically explicit graph-preparation strategy. Each package serves a different purpose; graphical display of a plausible molecule is not evidence that its bonding, protonation or computational geometry is correct.
 
-- `src/qm/xTB_DFT_test/` — initial feasibility tests, example peptides and diagnostic scripts.
-- `src/qm/xTB_DFT_production/scripts/` — manifest construction, chemically explicit preparation and result extraction.
-- `src/qm/xTB_DFT_production/manifests/` — exact-backbone and terminal-modification cohort inventories and DFT tier assignments.
-- `slurm/qm_*` and `slurm/xtb_*` — submission, array and recovery scripts.
+| Component | Project evidence / source | Status as of 12 October 2026 |
+|---|---|---|
+| Graphical molecular inspection | UCSF ChimeraX and Avogadro, as used in the research workflow | Used; exact software versions and any editing operations require capture |
+| QM feasibility/diagnostic calculations | `src/qm/xTB_DFT_test/` | Initial experiments conducted; not automatically part of the validated production dataset |
+| Production molecule preparation | `src/qm/xTB_DFT_production/scripts/` | Implemented for separate unmodified and terminal-modification categories |
+| Cohort preparation and resource assignment | `src/qm/xTB_DFT_production/manifests/` and `build_dft_tiers.py` | Inventories and tier assignments available |
+| Stand-alone / ORCA-integrated xTB workflows | `slurm/qm_xtb_*`, `slurm/qm_xtb_orca_native_*` and relevant QM scripts | Production underway; individual peptide outcomes not yet validated |
+| DFT geometry optimization | `slurm/qm_dft_r2scan3c_opt_array.sh` | Workflow configured; exact execution and calculation coverage require output audit |
+| Frontier orbital / cube-file tests | `src/qm/xTB_DFT_test/scripts/submit_orca_frontier_cubes*.sh` and `submit_xtb_frontier_cubes*.sh` | Exploratory scripts exist; do not imply validated orbital-feature availability |
+| Vibrational modelling | Planned frequency/normal-mode analysis | Not yet established as completed |
 
-Production preparation scripts include `prepare_one_peptide.py`, `prepare_one_terminal_amd.py`, `prepare_one_terminal_act_amd.py` and `prepare_one_terminal_n_acyl.py`. Distinct peptide categories were created to reflect different terminal modification patterns rather than assuming a single universal terminus representation.
+The computational results will be traceable to the peptide identifier, original chemical annotation, generated input structure, executed input, software version, machine/job identifier, and quality-control outcome.
 
-The active IBU `xtb_orca` array demonstrates that quantum-chemical calculations are **in progress**. Task-level Slurm completion alone is insufficient to establish valid convergence, correct protonation, bond connectivity, absence of structural fragmentation or availability of post-processing descriptors. Timeout and out-of-memory cases will require a targeted failure classification and recovery procedure.
+## S8.2. Molecular visualization and interactive inspection
 
-## S8.2. xTB and ORCA-derived quantities
+**UCSF ChimeraX** was used for three-dimensional visualization and inspection of peptide structures, including structures derived from the AF3 workflow. **Avogadro** was used for molecular visualization/inspection in the quantum-chemical preparation workflow. The exact extent of any manual structure editing, bond-order adjustment, or hydrogen placement within these programs remains to be documented from the actual procedure; **no systematic manual optimization or editing is claimed here without verification**.
 
-A planned/ongoing semiempirical workflow optimizes starting structures and supports extraction of quantities such as atomic coordinates, partial charges, bond-order descriptors, molecular dipoles and, where available, other electronic properties.
+These graphical applications were used as research inspection tools rather than a replacement for automated validation of residue identities, covalent connectivity, charge, stereochemistry, geometric integrity and chemical convergence. When producing figures for publication, figure source files, camera settings (if relevant), the rendered structure identifier and the software version should be archived. An image alone does not define a reproducible molecular structure.
 
-**The exact Hamiltonian (e.g. whether GFN2-xTB was used), solvent model, charge, spin multiplicity, optimization criteria, starting geometry generation, temperature settings, convergence thresholds and software versions are not certified from the available provenance.** They must be established from the actual ORCA/xTB inputs and outputs before a definitive scientific methods claim.
+**Version and citation verification pending:** UCSF ChimeraX version/build and Avogadro version/build, operating system, key plugins and any actual manual modifications prior to quantum-chemical calculation.
 
-`src/qm/xTB_DFT_production/scripts/collect_xtb_results.py` and `extract_xtb_atomic_features.py` provide collection and feature-extraction utilities. The validity of an atomic GNN requires the chemically correct atom/bond graph in addition to any optimized XYZ coordinates; an XYZ file alone does not unambiguously specify molecular connectivity and bond order.
+## S8.3. Initial structures, molecular chemistry and preparation categories
 
-## S8.3. Density-functional theory and vibrations
+AF3 predictions were provided as structural starting points. A backbone-only AF3 model of a terminally modified peptide does **not** contain the complete terminal chemistry of the experimentally tested peptide. Preparing a QM input therefore requires reconciling the sequence and DBAASP chemical metadata with explicit molecular connectivity, atom types, hydrogen positions, protonation states, overall charge, spin multiplicity and stereochemical assignments before interpreting the calculation as modelling that experimental peptide.
 
-The project contains a DFT array script named `slurm/qm_dft_r2scan3c_opt_array.sh` and a tier-assignment script (`build_dft_tiers.py`). These indicate an **r²SCAN-3c geometry-optimization workflow configuration**, but do not by themselves establish how many DFT jobs have completed successfully or certify their exact input parameters.
+Separate production pathways were established for chemically defined peptide categories instead of applying one common preparation to all structures:
 
-The eventual orbital and vibrational representations will be developed from **validated** electronic-structure outputs. HOMO/LUMO energies, atom-resolved orbital features and vibrational normal modes have distinct information content, units and failure modes; features will be documented separately and assessed for leakage or nonphysical missingness.
+| Preparation cohort | Relevant files |
+|---|---|
+| Chemically simpler, MSA-free exact structures | `msa_free_exact_manifest.csv`, `prepare_one_peptide.py`, `slurm/qm_prepare_msa_free_exact_array.sh` |
+| C-terminally amidated peptides (`AMD`) | `terminal_amd_only_manifest.csv`, `prepare_one_terminal_amd.py`, `slurm/qm_prepare_terminal_amd_array.sh` |
+| N-terminal acetylation with C-terminal amidation (`ACT`/`AMD`) | `terminal_act_amd_manifest.csv`, `prepare_one_terminal_act_amd.py`, `slurm/qm_prepare_terminal_act_amd_array.sh` |
+| N-terminal acylation variants | `terminal_n_acyl_manifest.csv`, `prepare_one_terminal_n_acyl.py`, `slurm/qm_prepare_terminal_n_acyl_array.sh` |
+| Rare and nonstandard terminal chemistry | `terminal_rare_manifest.csv` and `terminal_remaining_exotic_manifest.csv` | 
 
-**Verification pending:** ORCA and xTB versions; DFT functional/basis and correction settings in executed `.inp` files; charge/multiplicity and solvent; convergence tolerances; use of frequency calculations; imaginary-frequency checks; extraction script output schema; and successful DFT coverage.
+Additional manifests include `msa_free_input_metadata.csv`, `msa_free_manifest_enriched.csv`, `msa_free_terminal_modified_manifest.csv`, and `terminal_modification_inventory.csv`. These support the accounting of which peptide chemistry is considered explicitly represented and which remains outside the supported preparation protocol. File names describe workflow intent; they do **not** establish the scientific correctness of all generated geometries or the count of successfully prepared peptides.
+
+The actual preparation procedures, including atom mapping from mmCIF to QM coordinates, hydrogen placement, template chemistry, use of external utilities, structure sanitization, generated charge/multiplicity and preparatory optimization, will be documented from `prepare_one_*.py` and representative saved inputs. Geometry must not be compared atom-by-atom across programs without checking atom order and chemical equivalence. A plain XYZ file is insufficient by itself to recover unique bond orders and stereochemistry.
+
+## S8.4. Semiempirical quantum chemistry: xTB and ORCA-native xTB
+
+The project includes both **stand-alone xTB workflows** and scripts that target **ORCA-native xTB** execution. The latter are represented by `slurm/qm_xtb_orca_native_crash_recovery_array.sh` and `slurm/qm_xtb_orca_native_recovery_test.sh`; the existence of recovery scripts reflects practical robustness work rather than a claim that all original computations converged. Production xTB-related script families also distinguish exact and chemically modified input cohorts (`slurm/qm_xtb_msa_free_exact_array.sh`, `slurm/qm_xtb_terminal_amd_array.sh`, `slurm/qm_xtb_terminal_act_amd_array.sh`, `slurm/qm_xtb_terminal_n_acyl_array.sh`).
+
+The semiempirical calculations are intended to provide optimized atomistic geometries and, where present in successfully parsed output, electronic/charge descriptors and molecular properties. **xTB is not a conventional DFT calculation using an externally selected Gaussian orbital basis set**, and its parameterization must not be described as if it used the DFT `def2-mTZVPP` basis. The exact model implemented in each script (e.g. a specific GFN-xTB Hamiltonian), solvent setting, optimization algorithm, charge, spin state, temperature and numerical tolerances will be confirmed from actual input/output files; they are not inferred from the prefix `xtb`.
+
+The last available IBU Slurm snapshot documented the running array `19516671` (`xtb_orca`, partition `pibu_el8`) with **eight allocated CPU cores per task** and a mixture of completed, timed-out, out-of-memory and still-running array elements. Slurm state `COMPLETED` does not prove successful geometry optimization, intact molecular chemistry or successfully extracted descriptors. A final peptide-level audit must therefore examine both chemical output validity and available downstream features.
+
+Relevant implemented collection and descriptor utilities are `src/qm/xTB_DFT_production/scripts/collect_xtb_results.py` and `src/qm/xTB_DFT_production/scripts/extract_xtb_atomic_features.py`. Their precise output columns, units, missingness and definitions will be frozen for GNN feature construction after running a verified result-collection pass.
+
+## S8.5. Density-functional theory: r²SCAN-3c workflow
+
+A dedicated DFT optimization array is represented by **`slurm/qm_dft_r2scan3c_opt_array.sh`**, with supporting launch/tier-assignment workflows `slurm/qm_launch_dft_group.sh` and `src/qm/xTB_DFT_production/scripts/build_dft_tiers.py`. The name indicates that an **r²SCAN-3c geometry optimization** method has been selected for that branch, but successful peptide-level DFT results and all runtime settings must still be verified using the actual executed ORCA inputs and outputs.
+
+**Definition of the method, independent of whether a given job ran successfully:** r²SCAN-3c is a composite density-functional method combining the r²SCAN meta-generalized-gradient approximation with a **modified def2-mTZVPP triple-zeta orbital basis**, **D4 dispersion correction**, and **geometrical counterpoise correction (gCP)**. These components are bundled in ORCA's `r2SCAN-3c` keyword; the basis is part of the composite method and must **not** be confused with an independently selected `def2-TZVP` or `def2-TZVPP` basis. The precise ORCA program version and any additional input keywords remain unverified.
+
+**Method references:** Grimme S, Hansen A, Ehlert S, Mewes J-M. *r²SCAN-3c: A “Swiss army knife” composite electronic-structure method.* *J Chem Phys.* 2021;154:064103. doi: **10.1063/5.0040021**. ORCA manual, composite methods: https://orca-manual.mpi-muelheim.mpg.de/contents/modelchemistries/3cmethods.html (the consulted manual describes the standard composite formulation; the actual ORCA release used must be reported independently).
+
+At publication time, each confirmed DFT protocol must record the executed ORCA input and output, r²SCAN-3c keyword(s), **charge and spin multiplicity**, initial geometry, any solvation model and its solvent parameters, SCF settings/thresholds, optimization convergence parameters, number of CPU cores, memory requested, walltime, and any changes made for rescue attempts. No solvation model or grid/SCF setting is asserted in this draft without a verified `.inp` or `.out` file. Converged optimization is distinct from successful electronic energy evaluation and from demonstration of a vibrational minimum.
+
+## S8.6. Frontier orbitals, electronic descriptors and cube representations
+
+Test scripts exist for **ORCA frontier-orbital cube-file generation** and for **xTB frontier-orbital visualization / postprocessing**, including exploratory calls to **Multiwfn**. These are evidence of method exploration, not evidence that orbitals and orbital densities have been calculated for the full structural cohort.
+
+Potential outputs include HOMO/LUMO energies, energy gaps, orbital coefficients or derived spatial features, atomic partial charges, and molecular dipole moments where available. HOMO and LUMO energies are **whole-molecule** quantities. To construct an orbital-aware atomic GNN, a reproducible atom- or spatially-resolved feature extraction must be defined (e.g. a clearly specified orbital population or grid-derived quantity), with the representation method, numerical grid and orbital identities controlled across peptides.
+
+**Verification pending:** Actual cube-production method and software version; whether files were generated by ORCA or standalone xTB/Multiwfn; orbital normalization, spin convention, energy units, grid spacing/extent, feature-extraction algorithm and the number of successful samples.
+
+## S8.7. Vibrational analysis
+
+A separate vibration-based molecular representation is planned. Harmonic vibrational analysis, when completed, could provide normal-mode frequencies and displacement eigenvectors, together with IR intensities where computed. Normal modes require consistent atom mappings, units and treatment of translational/rotational degrees of freedom. Mode ordering cannot be assumed to correspond across chemically distinct peptides. Negative/imaginary frequencies may signal non-minimum stationary points or numerical artefacts, and must be investigated before their use as features.
+
+**No production vibrational-frequency dataset or frequency-analysis protocol is reported as completed as of this document version.** Geometry-optimization scripts alone do not establish that analytic or numerical frequencies were calculated.
+
+## S8.8. Calculation status, failure analysis and structural quality assurance
+
+Quantum-chemical results will be evaluated at several levels rather than classified solely by scheduler exit codes:
+
+1. **Input integrity:** source structure and peptide ID, molecular composition, chemically supported connectivity, protonation/charge, spin state, and consistency of prepared molecular coordinates.
+2. **Execution:** whether the assigned calculation started and reached normal software termination within Slurm resource limits.
+3. **Numerical convergence:** method-specific SCF/optimization convergence, warning messages, stability and acceptable final geometry.
+4. **Chemical integrity:** unexpected fragmentation, bond breaks, stereochemical changes, atom count/order inconsistencies, unexplained close contacts or unrealistic distances.
+5. **Feature completeness:** presence, validity and units of all descriptors required by a specific downstream GNN.
+6. **Provenance:** exact program/input, output file, checkpoint, Slurm array ID, retry status and log location.
+
+Timeout and memory-related failures are computational failure categories and must not be conflated with chemical non-convergence. The final analysis will distinguish initial success, successful retried calculations and permanently unavailable features. Quantum-chemical model comparisons will use matched peptide–species MIC observations when computational coverage differs from the AF3-GNN cohort.
+
+## S8.9. Method-parameter register to complete from original input files
+
+| Parameter | Currently supported information | Verification source |
+|---|---|---|
+| Visualization software | UCSF ChimeraX; Avogadro | App version/build and figure provenance |
+| Quantum-chemical executables | Stand-alone xTB and ORCA-oriented scripts; ORCA-native xTB recovery | Job command / `.inp` / program banner |
+| Semiempirical Hamiltonian | xTB branch implemented; specific GFN method **not verified** | Actual xTB command or ORCA keyword/output |
+| xTB orbital basis | Conventional independent DFT Gaussian basis **not applicable** | xTB Hamiltonian documentation |
+| DFT model chemistry | r²SCAN-3c workflow script present | Executed ORCA `.inp` and `.out` |
+| r²SCAN-3c composite basis | **def2-mTZVPP**, intrinsic to standard r²SCAN-3c | Official ORCA composite-method manual |
+| r²SCAN-3c corrections | **D4** dispersion and **gCP**, intrinsic to standard method | ORCA manual and actual run banner |
+| Solvent and environment | **Not established** for actual production inputs | `.inp`, `.out`, preparation scripts |
+| Total charge / multiplicity | **Must be verified per peptide** | Generated molecule/input and original chemistry |
+| SCF/optimization thresholds | **Not established** | `.inp`/`.out` and run scripts |
+| DFT/frequency/orbital success counts | **Not yet audited** | Output parsers and peptide-level status manifest |
+| xTB success counts | **Not yet audited** | Input/output QC and collector results |
+| Hardware allocation for QM | IBU `pibu_el8` 8 CPUs per task for array `19516671` | Slurm `sacct`, batch scripts and node logs |
+
+**Interpretation:** This section captures the state of the methods as implemented or proposed by **12 October 2026**. Exact program versions, method switches, convergence settings and final success numbers must be incorporated from source inputs and execution logs before it can serve as the final quantitative-chemistry methods record.
 
 ---
 
@@ -391,6 +476,7 @@ The reproducibility package should include:
 | AF3 version, settings, selected prediction sample and model parameters | AF3 input JSON, run scripts, AF3 stdout/metadata |
 | Actual GPU model **per AF3/ESM job** | Slurm job logs or compute-node `nvidia-smi`, not a generic hardware listing |
 | Biopython/mmCIF parsing version | Production Python environment used for QC |
+| Avogadro and ChimeraX version and visualization/editing history | Application version reports and project notes |
 | xTB/ORCA charge, multiplicity, solvent, Hamiltonian and convergence | Executed inputs, outputs and error logs |
 | DFT/frequency settings, converged results and model coverage | Original ORCA inputs and validated outputs |
 | Final homology clusters and holdout assignment | Clustered sequence FASTA, clustering command and split artifact |
