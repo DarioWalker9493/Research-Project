@@ -54,7 +54,7 @@ The long-term objective is a multimodal model combining peptide sequence, pathog
                                                                  │
                                       species-aware quantitative MIC prediction
                                                                  │
-                                                    Intepretation, redesign, MD analysis
+                                                    Interpretation, redesign, MD analysis
 ```
 
 The GNN and quantum-chemistry branches both depend on the predicted three-dimensional peptide structure. They therefore share AlphaFold 3 structure prediction as a common upstream step rather than representing completely independent branches.
@@ -245,93 +245,310 @@ Frozen model-selection definitions are stored under:
 
 ## Structural Modelling
 
-AlphaFold 3 is used to generate structural representations for the unique peptide sequences.
+AlphaFold 3 structure generation and initial structural
+quality control have been completed for 10,105 peptides.
 
-The structure manifest currently separates peptides into:
+### Initial structural dataset
 
-| Structural group | Sequences | AF3 strategy |
+The initial structure manifest contained 10,354 unique
+canonical peptide sequences.
+
+| Structural group | Peptides | AF3 strategy |
 |---|---:|---|
-| Simple backbone, unmodified | 3,692 | MSA-free |
-| Simple backbone, terminally modified | 4,931 | MSA-free backbone approximation |
+| Unmodified backbone | 3,692 | MSA-free |
+| Terminally modified backbone | 4,931 | MSA-free approximation |
 | Disulfide-containing | 1,482 | Full MSA |
 | Other structural complexity | 249 | Special review |
+| **Total** | **10,354** | |
 
-Total: **10,354 unique sequences**
+The 249 special-review peptides were not included in
+the main AlphaFold 3 inference workflow.
 
-Terminal modifications remain explicitly represented in the tabular dataset even when the AlphaFold structure corresponds only to the canonical peptide backbone.
+### Additional chemical exclusions
 
-Disulfide-containing peptides are processed separately using the normal AlphaFold 3 data pipeline with sequence, MSA, and template information.
+Inspection of the original DBAASP intrachain-bond
+annotations identified 76 disulfide-containing peptides
+with additional non-disulfide covalent linkages.
 
-Structure-processing utilities are located under:
+These additional linkages included N-to-C-terminal
+cyclization, lactam, lanthionine and methyl-lanthionine
+connections.
 
-```text
-src/structure/
-├── compare_af3_samples.py
-├── prepare_af3_msa_free_batches.py
-└── prepare_af3_full_msa_batches.py
-```
+The 76 peptides were excluded from the primary
+chemically restricted structure-modelling cohort.
+
+Consequently:
+
+| Selection stage | Peptides |
+|---|---:|
+| Initial structure manifest | 10,354 |
+| AlphaFold 3 predictions completed | 10,105 |
+| After additional chemical exclusions | 10,029 |
+
+The excluded peptides remain available in the original
+dataset and structure-prediction outputs.
+
+### AlphaFold 3 quality control
+
+Structure quality control comprised three components:
+
+1. Output completeness and confidence assessment.
+2. Sequence consistency and backbone geometry.
+3. Disulfide topology assessment using DBAASP annotations.
+
+All 10,105 predicted peptides passed the implemented
+confidence-file quality-control procedure.
+
+The geometry screening included backbone completeness,
+consecutive CA distances, peptide C-N distances and
+cysteine SG-SG distances.
+
+For disulfide-containing peptides, annotated cysteine
+bond partners were additionally compared with predicted
+SG-SG distances.
+
+The final structure-screening classification was:
+
+| Status | Peptides |
+|---|---:|
+| SCREEN_PASS | 9,576 |
+| REVIEW | 453 |
+| OUT_OF_SCOPE | 325 |
+| **Total** | **10,354** |
+
+### Final AF3-GNN screening cohort
+
+The 9,576 SCREEN_PASS peptides comprise:
+
+| Structural group | Peptides |
+|---|---:|
+| Unmodified backbone | 3,600 |
+| Terminally modified backbone | 4,803 |
+| Disulfide-containing | 1,173 |
+| **Total** | **9,576** |
+
+SCREEN_PASS indicates that a structure satisfied the
+implemented computational geometry and topology
+screening criteria.
+
+It does not establish experimental structural accuracy.
+
+For terminally modified peptides, the AlphaFold 3
+structures approximate the amino-acid backbone.
+The terminal chemical groups are not explicitly
+represented at the atomic level.
+
+These modifications will initially be supplied
+as additional features to the AF3-GNN.
+
+### Structure-processing scripts
+
+The corresponding workflow is implemented under:
+
+`src/structure/`
+
+Principal quality-control scripts:
+
+- `check_af3_outputs.py`
+- `check_af3_quality.py`
+- `check_af3_geometry.py`
+- `check_af3_disulfides.py`
+- `build_af3_final_qc_manifest.py`
+
+The final screening manifest is:
+
+`artifacts/alphafold3/af3_final_qc_manifest.csv`
+
+The corresponding summary is:
+
+`artifacts/alphafold3/af3_final_qc_summary.txt`
+
+The structural screening dataset will subsequently be
+joined with the experimental peptide-species MIC data.
+
+Structure-specific exclusions do not automatically
+remove experimental observations from sequence models.
 
 ---
 
-## Planned Structure-GNN Branch
+## Structure-GNN Branch
 
-Predicted peptide structures will be converted into graph representations.
+The project will investigate graph neural networks
+using complementary molecular representations.
 
-Potential node information includes:
+Rather than immediately combining all available
+structural and quantum-chemical features, individual
+representations will first be evaluated separately.
 
-- amino-acid identity
-- residue or atomic coordinates
-- local geometric information
-- physicochemical descriptors
-- potentially quantum-chemical descriptors
+This allows assessment of the predictive contribution
+of each information source.
 
-Potential edge information includes:
+### Stage 1: AlphaFold 3 GNN
 
-- covalent connectivity
-- spatial neighbours
-- inter-residue distances
-- contact information
-- disulfide connectivity
+The initial model will use residue-level
+three-dimensional graphs derived from AlphaFold 3.
 
-The structure-aware model will be benchmarked against the existing sequence-based models.
+Candidate graph features include:
 
-Candidate geometric or equivariant architectures include:
+- Amino-acid identities.
+- Residue coordinates.
+- Sequence connectivity.
+- Spatial neighbours.
+- Continuous inter-residue distances.
+- Disulfide connectivity.
+- Terminal modification annotations.
+- Species-specific target context.
 
-- EGNN
-- PaiNN
-- GVP-style networks
-- related SE(3)-aware message-passing architectures
+The initial target is quantitative MIC regression
+using the existing log10(MIC in micrograms/mL)
+response variable.
 
-Development will be located under:
+Terminal modifications will initially be represented
+through additional model features rather than
+chemically explicit atomic coordinates.
+
+### Stage 2: Chemically explicit atomic GNN
+
+RDKit-based molecular graph construction will be
+investigated to represent complete molecular
+connectivity.
+
+This includes terminal modifications, chemical
+bond types, atomic features and stereochemical
+information where available.
+
+### Stage 3: xTB-GNN
+
+xTB-derived molecular geometries will be used
+to construct a separate structure-based GNN.
+
+The AF3-GNN and xTB-GNN will first be compared
+as independent modelling approaches.
+
+### Stage 4: Orbital GNN
+
+Electronic structure information from available
+quantum-chemical calculations will be investigated.
+
+Candidate features include molecular orbital
+energies and spatially resolved orbital descriptors.
+
+### Stage 5: Vibrational GNN
+
+A separate graph representation will investigate
+vibrational information, including normal-mode
+frequencies and atomic displacement features.
+
+### Stage 6: Multimodal modelling
+
+Subsequent models will investigate combining:
+
+- Sequence and ESM-2 representations.
+- AlphaFold 3 structural embeddings.
+- Chemically explicit atomic representations.
+- xTB-derived geometries.
+- Electronic and orbital information.
+- Vibrational information.
+- Bacterial species context.
+
+### Evaluation strategy
+
+Initial GNN development will use controlled
+training and validation assignments.
+
+A final homology-aware evaluation protocol will
+be established for comparative assessment.
+
+All model classes will ultimately be retrained
+and evaluated under a shared protocol.
+
+When computational coverage differs, matched
+peptide and peptide-species subsets will be
+used for direct model comparisons.
+
+Development is located under:
 
 `src/gnn/`
 
 ---
 
-## Planned Quantum-Chemistry Branch
+## Quantum-Chemistry Branch
 
-The quantum-chemistry branch uses predicted three-dimensional peptide structures as molecular geometries for electronic-structure calculations.
+Quantum-chemical structure preparation and calculations
+are in progress using the available HPC infrastructure.
 
-Semi-empirical calculations such as **xTB** are planned.
+The overall workflow includes molecular preparation,
+semi-empirical geometry optimization and higher-level
+electronic-structure calculations.
 
-Candidate quantities include:
+### Molecular preparation
 
-- atomic partial charges
-- molecular dipole moments
-- orbital-related descriptors
-- electrostatic properties
-- global electronic descriptors
-- local residue- or atom-level electronic information
+Molecular structures are prepared from peptide
+sequence and chemical annotation information.
 
-Quantum-chemical information can later be incorporated either as:
+Chemically explicit preparation is particularly
+important for terminally modified peptides because
+the original AlphaFold 3 backbone predictions do
+not explicitly contain the terminal modifications.
 
-- global peptide-level features,
-- node and edge attributes for structure-aware models, or
-- a separate learned representation fused with sequence and GNN outputs.
+Bond connectivity, protonation and molecular
+charge must be checked when constructing
+quantum-chemical input structures.
 
-Development will be located under:
+### xTB calculations
+
+xTB is used to investigate optimized molecular
+geometries and available electronic descriptors.
+
+Candidate outputs include:
+
+- Optimized atomic coordinates.
+- Atomic partial charges.
+- Molecular dipole moments.
+- Bond-order descriptors.
+- Orbital-related quantities.
+- Other available electronic properties.
+
+Calculation success and structural validity
+will be assessed separately.
+
+A successful Slurm termination is not sufficient
+evidence that the molecular calculation produced
+a chemically valid result.
+
+### DFT calculations
+
+Higher-level electronic-structure calculations
+are being developed and executed in stages.
+
+Their eventual use in machine learning will
+depend on computational completion, quality
+control and feature availability.
+
+### Orbital and vibrational information
+
+Electronic orbital information and vibrational
+descriptors will be investigated as separate
+molecular representations.
+
+The corresponding models will be compared against
+the AF3 and xTB geometry-based GNNs.
+
+### Computational workflows
+
+Relevant scripts and configurations are located in:
 
 `src/qm/`
+
+`slurm/`
+
+Calculation-specific parameters, successful
+calculations and resulting model coverage will
+be documented in the supplementary methods.
+
+No final xTB or DFT dataset size is reported
+until the associated quality-control procedures
+have been completed.
 
 ---
 
@@ -475,16 +692,47 @@ Additional evaluation using sequence-similarity or homology-aware splits is plan
 | MIC standardisation | Complete |
 | Species / Gram annotation | Complete |
 | Exact-sequence split | Complete |
-| Classical baselines | Complete |
-| Frozen ESM benchmark | Complete |
-| Fine-tuned ESM benchmark | Complete |
+| Classical ML baselines | Complete |
+| Frozen ESM-2 benchmark | Complete |
+| Fine-tuned ESM-2 benchmark | Complete |
 | Hybrid ESM / k-mer models | Complete |
 | Validation ensemble selection | Frozen |
-| Exact-sequence final evaluation | In progress |
-| AlphaFold 3 structure generation | In progress |
-| Structure-GNN | Planned |
-| Quantum-chemistry branch | Planned |
+| Exact-sequence benchmark | Existing results available |
+| AlphaFold 3 structure generation | Complete |
+| AlphaFold 3 confidence QC | Complete |
+| AlphaFold 3 geometry QC | Complete |
+| Disulfide topology QC | Complete |
+| AF3 final screening manifest | Complete |
+| Basic AF3-GNN | Next development stage |
+| RDKit atomic GNN | Planned |
+| xTB calculations | In progress |
+| DFT workflow | In progress |
+| xTB-GNN | Planned |
+| Orbital GNN | Planned |
+| Vibrational GNN | Planned |
 | Multimodal fusion | Planned |
-| AMP redesign | Planned |
+| Final homology-aware evaluation | Planned |
+| AMP redesign and prioritisation | Planned |
 | Molecular dynamics | Planned |
-| Pareto optimazion | Planned |
+| Multi-objective Pareto optimization | Planned |
+
+---
+
+---
+
+## Supplementary Materials and Methods
+
+Detailed documentation of data acquisition, MIC processing,
+chemical annotation, AlphaFold 3 inference, structural
+quality control and subsequent modelling procedures
+is maintained in:
+
+[Supplementary Materials and Methods](docs/MATERIALS_AND_METHODS.md)
+
+The document is intended to provide reproducible
+methodological details and serve as the foundation
+for future supplementary material accompanying
+a scientific publication.
+
+Methods are added as the corresponding computational
+procedures are implemented and validated.
