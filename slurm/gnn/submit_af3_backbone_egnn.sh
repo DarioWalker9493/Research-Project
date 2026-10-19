@@ -10,6 +10,8 @@
 #SBATCH --time=03:00:00
 #SBATCH --output=logs/gnn/af3_backbone_egnn_%j.out
 #SBATCH --error=logs/gnn/af3_backbone_egnn_%j.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=dario.walker@students.unibe.ch
 
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Please sbatch from Research-Project root}"
@@ -34,10 +36,28 @@ case "$MODE" in
         --output "artifacts/gnn/af3_backbone/egnn/pilot_${GRAPH_MODE}"
     done
     ;;
+  full_bond_only|full_spatial)
+    GRAPH_MODE="${MODE#full_}"
+
+    "$PYTHON" -u src/gnn/training/train_backbone_egnn.py \
+      --device cuda \
+      --graph-mode "$GRAPH_MODE" \
+      --epochs 100 \
+      --patience 12 \
+      --batch-size 32 \
+      --width 128 \
+      --layers 3 \
+      --dropout 0.15 \
+      --coord-step 0.25 \
+      --lr 0.001 \
+      --weight-decay 0.0001 \
+      --seeds 42 123 456 789 2026 \
+      --output "artifacts/gnn/af3_backbone/egnn/${GRAPH_MODE}_v1"
+    ;;
   *)
-    echo 'Only pilot is enabled until pilot QC passes. Usage: sbatch slurm/gnn/submit_af3_backbone_egnn.sh pilot' >&2
+    echo 'Usage: sbatch submit_af3_backbone_egnn.sh pilot|full_bond_only|full_spatial' >&2
     exit 2
     ;;
 esac
 
-echo '===== AF3 BACKBONE EGNN PILOT COMPLETED ====='
+echo "===== AF3 BACKBONE EGNN ${MODE} COMPLETED ====="
