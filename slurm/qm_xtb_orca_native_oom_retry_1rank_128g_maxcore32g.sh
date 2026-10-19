@@ -39,7 +39,8 @@ NPROCS="${SLURM_NTASKS:?Submit this script through sbatch}"
 case "$NPROCS" in
     1) MAXCORE_MB=32000 ;;
     2) MAXCORE_MB=24000 ;;
-    *) echo "ERROR: Only 1 or 2 MPI ranks supported (got $NPROCS)" >&2; exit 2 ;;
+    4) MAXCORE_MB=40000 ;;
+    *) echo "ERROR: Only 1, 2 or 4 MPI ranks supported (got $NPROCS)" >&2; exit 2 ;;
 esac
 
 export PATH="${MPI_DIR}/bin:${PATH}"
@@ -151,7 +152,7 @@ charge=${CHARGE}
 method=ORCA Native-GFN2-xTB ALPB(Water) L-Opt LooseOpt
 mpi_ranks=${NPROCS}
 maxcore_mb_per_rank=${MAXCORE_MB}
-requested_memory=128G
+requested_memory_mb=${SLURM_MEM_PER_NODE:-unknown}
 starting_geometry=last_complete_frame_of_previous_trajectory
 previous_run=${PREVIOUS_RUN}
 slurm_job_id=${SLURM_JOB_ID}
