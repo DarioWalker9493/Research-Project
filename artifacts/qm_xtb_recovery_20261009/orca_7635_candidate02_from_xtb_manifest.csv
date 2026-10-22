@@ -1,0 +1,2 @@
+array_index,recovery_id,group,source_task_id,peptide_id,charge,natoms,convergence_category,restart_xyz,restart_sha256,output_dir
+0,dbaasps_7635_candidate_02,amd_conformer_recovery,candidate_02,dbaasps_7635,1,182,xtb_conformer_salvage,/data/users/dwalker/Research-Project/data/qm/msa_free/conformer_recovery/dbaasps_7635/xtb_gfn2_alpb_v1/candidate_02/xtbopt.xyz,04af93e2ad697efcf30d4413b4178915679f62bbfe09bf66fc156bd4bb8563d0,/data/users/dwalker/Research-Project/data/qm/msa_free/conformer_recovery/dbaasps_7635/orca_native_gfn2_alpb_v1/candidate_02
