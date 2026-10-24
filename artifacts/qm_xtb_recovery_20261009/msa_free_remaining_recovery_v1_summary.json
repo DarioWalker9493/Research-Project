@@ -1,0 +1,26 @@
+{
+  "total_msa_free": 8623,
+  "original_xtb_success": 7572,
+  "prior_orca_success": 862,
+  "new_amd_success": 48,
+  "historical_missing": 189,
+  "current_missing": 141,
+  "historical_group_counts": {
+    "n_acyl": 8,
+    "unmodified": 42,
+    "amd_only": 76,
+    "exotic": 57,
+    "act_amd": 6
+  },
+  "remaining_group_counts": {
+    "n_acyl": 8,
+    "unmodified": 42,
+    "amd_only": 28,
+    "exotic": 57,
+    "act_amd": 6
+  },
+  "pending_orca_11074_job": "20393941",
+  "pending_job_counted_as_success": false,
+  "manifest_sha256": "4173faa14eb1e29a1460e1223466e7d258eba1f494d9d941c1efc260542d941f",
+  "note": "Coverage is based on validated success markers. Geometry subtypes remain to be annotated; no new geometric analysis was performed."
+}
