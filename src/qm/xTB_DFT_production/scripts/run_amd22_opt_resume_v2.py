@@ -105,12 +105,25 @@ def run(index):
     stage = outdir / "optimization"
     stage.mkdir()
 
+    opt_level = os.environ.get(
+        "AMD_RECOVERY_OPT_LEVEL", "tight"
+    )
+    if opt_level not in ("tight", "loose"):
+        raise ValueError("Invalid optimization level")
+
+    scc_iterations = (
+        2000 if opt_level == "loose" else 1000
+    )
+    geom_cycles = (
+        5000 if opt_level == "loose" else 3000
+    )
+
     input_xyz = stage / "input.xyz"
     shutil.copyfile(candidate, input_xyz)
 
     (stage / "xcontrol").write_text(
         "$scc\n"
-        " maxiterations=1000\n"
+        f" maxiterations={scc_iterations}\n"
         " broydamp=0.2\n"
         "$end\n"
     )
@@ -127,8 +140,9 @@ def run(index):
         "--etemp", "300",
         "--input", "xcontrol",
         "--parallel", str(threads),
-        "--opt", "tight",
-        "--cycles", "3000",
+        "--opt", opt_level,
+        "--iterations", str(scc_iterations),
+        "--cycles", str(geom_cycles),
     ]
 
     env = os.environ.copy()
@@ -168,7 +182,7 @@ def run(index):
                 env=env,
                 stdout=so,
                 stderr=se,
-                timeout=20 * 3600,
+                timeout=(23 * 3600 + 30 * 60) if opt_level == "loose" else 20 * 3600,
                 check=False,
             )
 
