@@ -82,7 +82,11 @@ def axes_for(row, top):
             (atom(first, "C6"), atom(first, "C7")),
         ]
 
-    # Targeted extended search for previously failed peptides.
+    # Targeted N-terminal backbone repair.
+    # Previous search failed because the N-acyl/ACT carbonyl
+    # collided with backbone or side-chain atoms near residue 1.
+    # All five axes are rotatable single bonds; no amide
+    # C-N bond is rotated.
     if row["peptide_id"] in {
         "dbaasps_14326",
         "dbaasps_14340",
@@ -90,16 +94,29 @@ def axes_for(row, top):
         "dbaasps_516",
     }:
         return [
+            # Phi of residue 1: reorient backbone relative to cap.
             (
-                atom(residues[k], "CA"),
-                atom(residues[k], "C")
-            )
-            for k in (n-5, n-4, n-3, n-2)
-        ] + [
+                atom(residues[0], "N"),
+                atom(residues[0], "CA")
+            ),
+            # Psi of residue 1: move residue 2 away from AO.
+            (
+                atom(residues[0], "CA"),
+                atom(residues[0], "C")
+            ),
+            # Distal backbone flexibility.
+            (
+                atom(residues[n-3], "CA"),
+                atom(residues[n-3], "C")
+            ),
+            (
+                atom(residues[n-2], "CA"),
+                atom(residues[n-2], "C")
+            ),
             (
                 atom(residues[n-1], "N"),
                 atom(residues[n-1], "CA")
-            )
+            ),
         ]
 
     # Open compact head-to-tail geometries at the C terminus.
