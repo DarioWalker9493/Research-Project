@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "manifest_sha256": "4173faa14eb1e29a1460e1223466e7d258eba1f494d9d941c1efc260542d941f",
+  "af3_sha256": "d0ccea69251026c7ca32775d366c193b8b515f0dfa7128b5a13c54adced00541",
+  "tasks": [
+    {
+      "peptide_id": "dbaasps_11277",
+      "group": "amd_only",
+      "charge": 11,
+      "atoms": 454,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_11277/xtblast.xyz",
+      "source_sha256": "4b2d9a12515d4b15ecd12677c0739ff98d1e2a46661bc4f4047d21b41f99ac6d",
+      "original_sha256": "d34155a67cf8373e9f2dbdbe923be54b64a28c8adf36a7dda63ddfb0285830b6"
+    },
+    {
+      "peptide_id": "dbaasps_11278",
+      "group": "amd_only",
+      "charge": 11,
+      "atoms": 453,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_11278/xtblast.xyz",
+      "source_sha256": "428251ad80945e34a0ceb53c4c9ded474c1033be5e21437b7a7fb5f52729e6d2",
+      "original_sha256": "5b7852bd36d192d2a7e312e4381f95a0127d5beadda6e69d013f61edcab25402"
+    },
+    {
+      "peptide_id": "dbaasps_11282",
+      "group": "amd_only",
+      "charge": 12,
+      "atoms": 443,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_11282/xtblast.xyz",
+      "source_sha256": "932250c9d9d881658c23c9dab69d5f4a6cefba86892da10c6e94212e2b374ded",
+      "original_sha256": "d1e6ee24bdd30e2bd0786f2bc87ccc8628f3f6b723982832e9260b1dfe48b121"
+    },
+    {
+      "peptide_id": "dbaasps_1414",
+      "group": "amd_only",
+      "charge": 10,
+      "atoms": 468,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_1414/xtblast.xyz",
+      "source_sha256": "6da737a570c03b60d4a99a9b3ed3b107c698932666d87cf0447c967f258a2293",
+      "original_sha256": "cd6447935a629ec0749311a31d4faf30122ae158bef67472b7188efc7171a08c"
+    },
+    {
+      "peptide_id": "dbaasps_14325",
+      "group": "n_acyl",
+      "charge": 3,
+      "atoms": 182,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/msa_free_terminal_clash_repair_v1/dbaasps_14325/candidate_01/repaired_input.xyz",
+      "source_sha256": "449e5be90c8f70a86fe26d865fd19cbe847398f518af4a5537fc141e5c531e97",
+      "original_sha256": "74e9325251095a2fd57df48e60454313a00da430b1ad3f91cb76715ef0bf0eb1"
+    },
+    {
+      "peptide_id": "dbaasps_15957",
+      "group": "amd_only",
+      "charge": 13,
+      "atoms": 463,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_15957/xtblast.xyz",
+      "source_sha256": "94f65878314406cfe32e125a144acc65c9d61572d41d8ec664cf65b09867ced3",
+      "original_sha256": "b6e65fa03a5ca74be1dfdf981200983dd48a965f4f9538978b5ebd5d85258976"
+    },
+    {
+      "peptide_id": "dbaasps_16356",
+      "group": "act_amd",
+      "charge": 3,
+      "atoms": 153,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/msa_free_terminal_clash_repair_v1/dbaasps_16356/candidate_01/repaired_input.xyz",
+      "source_sha256": "ba6021d0f0bef62b7d099477452c62c64e2f913b0d0e580475218b87c245f111",
+      "original_sha256": "6e5a19df8cf910bbf8a06207009e7cd71a412a7ed14a713d3fa404b43a545027"
+    },
+    {
+      "peptide_id": "dbaasps_16429",
+      "group": "amd_only",
+      "charge": 10,
+      "atoms": 386,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_16429/xtblast.xyz",
+      "source_sha256": "b5b67cf1de4b30ef7bf35955d9de21795cb9fba7e8ddfa6d5166b78baeb0617a",
+      "original_sha256": "7a5a6fae26fd6bce0079fd9485603672001b746a133efea2fb5173b3bcff87cf"
+    },
+    {
+      "peptide_id": "dbaasps_16432",
+      "group": "amd_only",
+      "charge": 10,
+      "atoms": 386,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_16432/xtblast.xyz",
+      "source_sha256": "27d5effbe117b35454918321122f92a0871591f82718a5a9e5ba3166ed28e370",
+      "original_sha256": "770f9c708be806a29e387462bb73f12647332382efd2ce55fd3e5451938f5779"
+    },
+    {
+      "peptide_id": "dbaasps_16486",
+      "group": "amd_only",
+      "charge": 10,
+      "atoms": 422,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_16486/xtblast.xyz",
+      "source_sha256": "853d1fc6f9af50709a1312b8ee8ee508ffb63df98fadf7a96ec977d9acc21196",
+      "original_sha256": "fc612c021bc3832f9b035a094d74917fb0c0d726917db4460394366fb2afdaef"
+    },
+    {
+      "peptide_id": "dbaasps_16488",
+      "group": "amd_only",
+      "charge": 12,
+      "atoms": 435,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_16488/xtblast.xyz",
+      "source_sha256": "2f90b4a07345aec852b20d0095a81a15dfa2299bcef3eee56368f9a857951af7",
+      "original_sha256": "83865e992b1f905ab9a611a3538e680878199dba3f3b93e07b909e2c14e057cc"
+    },
+    {
+      "peptide_id": "dbaasps_17436",
+      "group": "n_acyl",
+      "charge": 4,
+      "atoms": 211,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/msa_free_terminal_clash_repair_v1/dbaasps_17436/candidate_01/repaired_input.xyz",
+      "source_sha256": "1c2f1f97db064eb04b93e02d437d7720ab8a153b860f5915ef6cf6c38490049f",
+      "original_sha256": "7ff6f1518c1e33069a66944b94c8b1a21f14e6a46c8161f4ca2026648082c26b"
+    },
+    {
+      "peptide_id": "dbaasps_17934",
+      "group": "amd_only",
+      "charge": 11,
+      "atoms": 415,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_17934/xtblast.xyz",
+      "source_sha256": "7270a70e192681a3db5a9d54e4be759ed4f2c6bad91d27625a7cd6a934386ad0",
+      "original_sha256": "7d51fe32683535fd92237d6ef6d80b1eccf4343172afc3d7969308d9ab353390"
+    },
+    {
+      "peptide_id": "dbaasps_19867",
+      "group": "amd_only",
+      "charge": 10,
+      "atoms": 413,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_19867/xtblast.xyz",
+      "source_sha256": "ee862ef7907836228bd6252b4e15d663123996ef6e2c7daf408705c77ab26d24",
+      "original_sha256": "0a506dca5eb07f844ae4d28541e43e2c7730b5672a2ed21924785e863a7ef3fa"
+    },
+    {
+      "peptide_id": "dbaasps_19985",
+      "group": "amd_only",
+      "charge": 9,
+      "atoms": 434,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_19985/xtblast.xyz",
+      "source_sha256": "93f3947bde53bdb07fd83aeec7373d29099667da8d634e5fb7954278b8292c3e",
+      "original_sha256": "cad8318a88f201425d98e57324da4fca8acbce7615494a9fb3c09d3be91bb341"
+    },
+    {
+      "peptide_id": "dbaasps_21918",
+      "group": "amd_only",
+      "charge": 7,
+      "atoms": 471,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_21918/xtblast.xyz",
+      "source_sha256": "06fa61351e0f033d632b944c527440204d018e0f6554d138dbb243f495407e9e",
+      "original_sha256": "56b80487af3127e4c0200a475759e12324dab5d59d2deaaf9fdf5ddd6fc9d620"
+    },
+    {
+      "peptide_id": "dbaasps_24338",
+      "group": "amd_only",
+      "charge": 18,
+      "atoms": 450,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb/gfn2_alpb_water/dbaasps_24338/xtblast.xyz",
+      "source_sha256": "b718957710679a4ff70e6f534c1894d95de1c8361987731d53037b5d278c3d04",
+      "original_sha256": "3c2fdf319c88bc6dc933d93aa48850ce7358ed7332697f4768fec50431371b9e"
+    },
+    {
+      "peptide_id": "dbaasps_512",
+      "group": "act_amd",
+      "charge": 3,
+      "atoms": 149,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/msa_free_terminal_clash_repair_v1/dbaasps_512/candidate_01/repaired_input.xyz",
+      "source_sha256": "b99f2e9da3d6b8438b7ce7532184ae351a6e4d7eef089f912f19b99290cdd1b0",
+      "original_sha256": "0a356e60e2fbc3e6ef2b9b0123bb49ac06bb042f63c55895c21208c53cab815f"
+    },
+    {
+      "peptide_id": "dbaasps_518",
+      "group": "act_amd",
+      "charge": 3,
+      "atoms": 149,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/msa_free_terminal_clash_repair_v1/dbaasps_518/candidate_01/repaired_input.xyz",
+      "source_sha256": "de9efa20932d3b8953c2cd8f75f4f361f2a0d5711c22d3727d6cab1444da2dc8",
+      "original_sha256": "8a3901f31b21639ec266e7d83b89857ae22a32f56fbeac9959541eebae68d09f"
+    },
+    {
+      "peptide_id": "dbaasps_5197",
+      "group": "act_amd",
+      "charge": 3,
+      "atoms": 145,
+      "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/msa_free_terminal_clash_repair_v1/dbaasps_5197/candidate_01/repaired_input.xyz",
+      "source_sha256": "37fc0a269d76c61edb0415385d8ef3be6ef5db64cc6bb0cd395836f6657c2664",
+      "original_sha256": "b30920a2fe028e1e2c5e51862bab30b4e94282bcd70a0239e28ccb946a06c46e"
+    }
+  ]
+}
