@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "total_exotic": 57,
+  "gnn_included": 43,
+  "gnn_excluded": 14,
+  "terminal_patterns": 23,
+  "gnn_split_counts": {
+    "train": 33,
+    "validation": 4,
+    "test": 6
+  },
+  "excluded_ids": [
+    "dbaasps_12471",
+    "dbaasps_12475",
+    "dbaasps_12478",
+    "dbaasps_12479",
+    "dbaasps_12480",
+    "dbaasps_21352",
+    "dbaasps_21388",
+    "dbaasps_21389",
+    "dbaasps_21391",
+    "dbaasps_21394",
+    "dbaasps_23449",
+    "dbaasps_6162",
+    "dbaasps_7790",
+    "dbaasps_7791"
+  ],
+  "source_sha256": {
+    "exotic": "d1b04f34f2212a50cc8756c7414289b8ab9d91d5b0c38cad5cde2e5acb189be6",
+    "recovery": "4173faa14eb1e29a1460e1223466e7d258eba1f494d9d941c1efc260542d941f",
+    "inventory": "85d660df27ead5ee351cd57422c23f279331de8d15f9a66f8c966ff583f265d7",
+    "gnn": "d7c7032ceb72b1f51c37c2ea50e5171be3a52935e175a4a9c712de1a99c81988",
+    "labels": "86325c4225452b041db9ec8cb672df22febc61ad73b350f3a9f5bb4e57c0f5eb"
+  },
+  "runner_sha256": "f03f83ce00d22df4e3572abb5fd5f594bda2f8c8b3d2d55dfa5c814efe93cb89",
+  "cohort_sha256": "747b71f59a15cb0cff0493027813b612cd5555a7eda3350d0a2a243a737e632a",
+  "groups_sha256": "af5ca97cac55418195394e6c7d8fd02d767166b05cb8f01dc777df96dfde7d34",
+  "status": "CHEMISTRY_DEFINITION_PENDING",
+  "notes": [
+    "Terminal codes are retained verbatim.",
+    "No charge, connectivity or protonation is inferred.",
+    "No xTB job has been launched by this audit.",
+    "The 14 excluded IDs are not part of this QM cohort.",
+    "Validation/test splits must remain unchanged."
+  ]
+}
