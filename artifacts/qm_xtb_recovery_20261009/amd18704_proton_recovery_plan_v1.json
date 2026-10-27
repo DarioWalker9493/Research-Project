@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "runner_sha256": "4d73dd249491360665dadf4d0d93a7ff078549ee54dad5d29ddbfe6775068ec5",
+  "task": {
+    "peptide_id": "dbaasps_18704",
+    "charge": 10,
+    "atom_count": 415,
+    "source": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/amd9_non_scc_recovery_v1/dbaasps_18704/preopt_gfnff/xtbopt.xyz",
+    "source_sha256": "73452b5f5bb34b2fa42f006bde6f0586537655bfdf1e7071429b4bf07352f178",
+    "original_sha256": "2a9fa417182719a1f6a9ed593223d4aabb5a9beb30402d43d17c06d30a4a02c7",
+    "historical_sha256": "a56b576a73090b23d51f99a7948692df8f4123d43e715d3c3a6cd20cf1e6ab55",
+    "previous_sha256": "616e5aa5f1361e719d714f8520ad051dd163990a462a12a43c50bf6fcba4d7de",
+    "manifest_sha256": "4173faa14eb1e29a1460e1223466e7d258eba1f494d9d941c1efc260542d941f",
+    "chemistry_qc_code_sha256": "b950d039aec89556e8e446319ed33724c06f65fba35df8e1f00a0a9560b4fb41",
+    "source_chemistry_qc": {
+      "atoms": 415,
+      "terminal_nc_angstrom": "16.0291",
+      "amide_c_n_angstrom": "1.3564",
+      "amide_n_h1_angstrom": "0.9913",
+      "amide_n_h2_angstrom": "1.0020",
+      "amide_n_first_n_angstrom": "16.4333",
+      "amide_n_heavy_clearance_angstrom": "2.2692",
+      "cys15_s_h_angstrom": 1.350162,
+      "max_bond_change_angstrom": 0.21408,
+      "sole_exception": "CYS15 SG-HG upper limit 1.360 A"
+    }
+  },
+  "constrained_bonds": [
+    [
+      320,
+      321,
+      1.03
+    ],
+    [
+      362,
+      363,
+      1.03
+    ]
+  ],
+  "final_must_be_unconstrained": true
+}
