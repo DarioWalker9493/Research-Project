@@ -1,0 +1,35 @@
+{
+  "generated_utc": "2026-10-31T17:04:37.074544+00:00",
+  "historical_189": 189,
+  "msa_free_141_snapshot": 141,
+  "historical_AMD_48": 48,
+  "historical_AMD_48_verified": 0,
+  "AMD48_candidate_attempt_records": 52,
+  "historical_msa_group_counts": {
+    "exotic": 57,
+    "unmodified": 42,
+    "amd_only": 76,
+    "n_acyl": 8,
+    "act_amd": 6
+  },
+  "original_ORCA_manifest": 864,
+  "original_ORCA_completed_frames": 603,
+  "original_ORCA_timeout_frames": 255,
+  "original_ORCA_other": [
+    "dbaaspr_11074",
+    "dbaaspr_964",
+    "dbaasps_21078",
+    "dbaasps_6755",
+    "dbaasps_7635",
+    "dbaasps_9302"
+  ],
+  "ORCA_original_audit_records": 864,
+  "ORCA_live_sacct_tasks": 864,
+  "ORCA_live_sacct_error": "",
+  "ORCA_255_eventual_retry_completion_markers": 255,
+  "ORCA_255_unresolved_retry_markers": [],
+  "historical_189_intersection_ORCA_864": 2,
+  "union_unique_recovery_related_peptides": 1051,
+  "issues": 48,
+  "interpretation": "Completion markers establish recorded runner success, not independent chemistry-QC acceptance."
+}
