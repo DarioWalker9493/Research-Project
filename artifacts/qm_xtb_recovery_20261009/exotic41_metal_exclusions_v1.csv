@@ -1,0 +1,3 @@
+peptide_id,metal,modification,reason
+dbaasps_17344,Ru,RuC(O),EXCLUDED_FROM_METAL_FREE_ATOMIC_QM
+dbaasps_19265,Zn,PcC(O)Zn,EXCLUDED_FROM_METAL_FREE_ATOMIC_QM
