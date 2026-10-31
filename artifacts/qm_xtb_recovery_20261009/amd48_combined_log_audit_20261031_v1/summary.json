@@ -1,0 +1,9 @@
+{
+  "peptides_checked": 48,
+  "audit_pass": 48,
+  "audit_review": 0,
+  "normal_termination_stdout": 0,
+  "normal_termination_stderr": 48,
+  "all_48_verified": true,
+  "note": "Both stdout and stderr inspected; no QM jobs executed."
+}
