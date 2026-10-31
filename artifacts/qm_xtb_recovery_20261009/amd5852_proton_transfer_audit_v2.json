@@ -1,0 +1,52 @@
+{
+  "accepted_as_original_protonation": false,
+  "atoms": 437,
+  "ca_chirality_centers": 19,
+  "charge": 13,
+  "classification": "CONVERGED_PROTON_TRANSFER_GEOMETRY_QC_PASS",
+  "final_sha256": "36e414209f202cb18262a34581a684f96ad2a6961c71bc45e42b52154270a381",
+  "final_unconstrained": true,
+  "final_xyz": "/data/users/dwalker/Research-Project/data/qm/msa_free/xtb_recovery/amd2_final_fire_recovery_v1/dbaasps_5852/job_20695177/unconstrained_fire/xtbopt.xyz",
+  "heavy_clashes": [],
+  "job_id": "20695177",
+  "limitations": "Geometric QC only. The altered protonation state has not been independently validated by higher-level electronic-structure methods. Original-topology atomistic GNNs must not silently use this changed bonding pattern.",
+  "method": "GFN2-xTB ALPB(water) FIRE",
+  "multiplicity": 1,
+  "numerical_convergence": true,
+  "original_chemistry_qc": "REVIEW",
+  "original_topology_unchanged": false,
+  "other_bond_outliers": [],
+  "other_bonds_checked": 446,
+  "other_hydrogen_flags": [],
+  "peptide_id": "dbaasps_5852",
+  "proton_transfer": {
+    "acceptor": "LYS14 O287",
+    "donor": "LYS18 N358",
+    "final_CO_A": 1.290802835929466,
+    "final_NH_A": 1.7083521742394032,
+    "final_NO_A": 2.6606656724480215,
+    "final_OH_A": 0.9958513955864141,
+    "hydrogen": "H359",
+    "initial_CO_A": 1.2372842148663654,
+    "initial_NH_A": 1.052119977511966,
+    "initial_OH_A": 1.5434726727727828
+  },
+  "source_sha256": "8ac83a2f184bc160c15bed6fbdc9dd97ca6677cc83cf75bb96a85de33d4e4ef5",
+  "terminal_amidation": {
+    "amide_c_n_angstrom": "1.3471",
+    "amide_n_first_n_angstrom": "15.2649",
+    "amide_n_h1_angstrom": "1.0115",
+    "amide_n_h2_angstrom": "1.0211",
+    "amide_n_heavy_clearance_angstrom": "2.2546",
+    "atoms": 437,
+    "terminal_nc_angstrom": "15.6266"
+  },
+  "topology_mapping_exception": {
+    "atom": "GLY21 H429",
+    "corrected_in_memory_only": true,
+    "final_NH_A": 1.0487221106001514,
+    "initial_NH_A": 1.042097214789809,
+    "parent": "GLY21 N428",
+    "reason": "Missing bond in original topology"
+  }
+}
