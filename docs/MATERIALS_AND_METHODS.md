@@ -1,8 +1,9 @@
 # Supplementary Materials and Methods
 ## Species-Aware Antimicrobial Peptide Modelling
 
-**Document version:** 0.3 — 12 October 2026  
+**Document version:** 0.4 — 31 October 2026
 **Scope:** Retrospective record of implemented methods and results, with ongoing work clearly marked.  
+**Evidence chronology:** The QM recovery audit in Sections S8.4.1–S8.4.7 reflects 31 October 2026. Sections explicitly dated 12 October retain their historical snapshot status.
 **Primary analysis:** Species-aware regression of antimicrobial minimum inhibitory concentrations (MICs).  
 **Status labels:** **Completed** = processing or analysis finished; **In progress** = jobs or method development underway; **Planned** = not yet implemented/validated; **Verification pending** = a specific value requires confirmation from executable code, raw output or Slurm accounting.
 
@@ -366,9 +367,286 @@ The project includes both **stand-alone xTB workflows** and scripts that target 
 
 The semiempirical calculations are intended to provide optimized atomistic geometries and, where present in successfully parsed output, electronic/charge descriptors and molecular properties. **xTB is not a conventional DFT calculation using an externally selected Gaussian orbital basis set**, and its parameterization must not be described as if it used the DFT `def2-mTZVPP` basis. The exact model implemented in each script (e.g. a specific GFN-xTB Hamiltonian), solvent setting, optimization algorithm, charge, spin state, temperature and numerical tolerances will be confirmed from actual input/output files; they are not inferred from the prefix `xtb`.
 
-The last available IBU Slurm snapshot documented the running array `19516671` (`xtb_orca`, partition `pibu_el8`) with **eight allocated CPU cores per task** and a mixture of completed, timed-out, out-of-memory and still-running array elements. Slurm state `COMPLETED` does not prove successful geometry optimization, intact molecular chemistry or successfully extracted descriptors. A final peptide-level audit must therefore examine both chemical output validity and available downstream features.
+An earlier IBU Slurm snapshot documented the running array `19516671` (`xtb_orca`, partition `pibu_el8`) with **eight allocated CPU cores per task** and a mixture of completed, timed-out, out-of-memory and still-running array elements. Slurm state `COMPLETED` does not prove successful geometry optimization, intact molecular chemistry or successfully extracted descriptors. A final peptide-level audit must therefore examine both chemical output validity and available downstream features.
 
 Relevant implemented collection and descriptor utilities are `src/qm/xTB_DFT_production/scripts/collect_xtb_results.py` and `src/qm/xTB_DFT_production/scripts/extract_xtb_atomic_features.py`. Their precise output columns, units, missingness and definitions will be frozen for GNN feature construction after running a verified result-collection pass.
+
+### S8.4.1. Recovery cohort accounting and evidence cutoff
+
+**Evidence cutoff: 31 October 2026.** The following recovery accounting
+updates the earlier 12 October workflow snapshot in Section S8.4. It
+describes historical input populations, computational recovery attempts,
+available output records and independently audited geometries. These
+quantities are not interchangeable.
+
+The MSA-free structural branch comprised 8,623 peptides. In the
+historical xTB production accounting, 7,572 had passed the initial
+workflow, 862 were recorded as successful through a previous
+ORCA-based recovery route, and 189 constituted the historical
+missing/recovery population. These categories sum to 8,623 but do
+not establish independent final chemistry QC for every peptide.
+
+The historical 189-peptide population comprised 42 unmodified,
+76 C-terminally amidated (AMD-only), six N-terminally acetylated
+and C-terminally amidated (ACT/AMD), eight N-acylated and 57
+chemically exotic peptides.
+
+Forty-eight AMD structures were subsequently selected through
+the linear-conformer recovery workflow: 47 selected AMD cases plus
+the earlier pilot peptide `dbaasps_11379`. Subtraction from the
+historical cohort yielded a 141-peptide recovery snapshot. The
+number 141 is **not** a current count of unresolved peptide
+chemistry, because additional recovery and QC work occurred later.
+
+Separately, the original ORCA-native crash-recovery manifest
+contained 864 peptide tasks. Two peptide identifiers occurred in
+both the historical MSA-free 189 and original ORCA 864 cohorts.
+The combined, deduplicated recovery-evidence population therefore
+contains 189 + 864 - 2 = **1,051 unique peptide identifiers**.
+
+The frozen peptide-level register is
+`docs/supplements/qm_recovery_20261031/RECOVERY_PEPTIDE_REGISTER_1051.csv`.
+
+### S8.4.2. Original ORCA-native GFN2-xTB recovery
+
+The original ORCA-native recovery workflow used the
+`Native-GFN2-xTB` Hamiltonian with `ALPB(Water)` implicit
+solvation and the `L-Opt LooseOpt` geometry-optimization
+settings. The archived submission script specifies
+`MaxIter 1800`, eight MPI ranks, 64 GiB requested memory,
+a 24-hour walltime and the IBU `pibu_el8` partition.
+The executed input used peptide-specific total charge
+and singlet multiplicity. Per-job deviations and later
+retry settings must be obtained from the corresponding
+input and Slurm records rather than extrapolated from
+this initial configuration.
+
+The 864 original Slurm array tasks were reconciled against
+their scheduler accounting records. Their original terminal
+states comprised:
+
+| Original Slurm state | Tasks |
+|---|---:|
+| `COMPLETED` | 603 |
+| `TIMEOUT` | 255 |
+| `FAILED` | 5 |
+| `OUT_OF_MEMORY` | 1 |
+| **Total** | **864** |
+
+The 255 originally timed-out cases were followed through
+subsequent recovery families. A later completion marker
+was located for each of the 255 cases. The six original
+non-timeout failures were separately retained in the
+recovery history.
+
+Crucially, a Slurm `COMPLETED` state or a later runner
+completion marker establishes an execution-level observation;
+it does **not** independently establish convergence,
+intact covalent chemistry, correct protonation, stereochemical
+integrity or suitability for atomistic GNN features.
+
+The original task-to-peptide and retry reconciliation is
+recorded in
+`artifacts/qm_xtb_recovery_20261009/final_recovery_reconciliation_20261031_v1/ORCA864_original_and_retry_evidence.csv`.
+
+### S8.4.3. Recovery of selected amidated-peptide conformers
+
+For the historical AMD recovery branch, an alternative
+linear-conformer preparation strategy was developed using
+OpenMM-based preparatory structures and subsequent
+semiempirical geometry optimization.
+
+The selected AMD candidates were optimized using
+stand-alone **GFN2-xTB with ALPB(water)** and the
+`--opt tight` optimization setting. Candidate selection
+and fallback decisions were recorded separately from the
+final selected-structure audits.
+
+The archived history contains **52 candidate-attempt
+records** across 48 peptide identifiers, including the
+earlier pilot. All 52 attempts were recorded as successful
+by their respective runner reports. These records are
+not 52 distinct final peptide structures.
+
+An independent verification of the **48 selected final
+geometries** checked the archived runner QC, selected
+candidate identity, optimization/convergence markers,
+normal software termination and final XYZ SHA256 values.
+
+The original independent audit falsely classified the 48
+structures as `AUDIT_REVIEW` because the search for the
+normal xTB termination message inspected stdout only.
+The actual message occurred in stderr for all 48 selected
+runs. Rechecking both streams corrected the result to
+**48/48 PASS**, with zero remaining audit-review cases.
+No new QM calculations were executed to obtain this correction.
+
+The authoritative corrected records are
+`artifacts/qm_xtb_recovery_20261009/amd48_combined_log_audit_20261031_v1/`
+and
+`docs/supplements/qm_recovery_20261031/AMD48_AUDIT_PROVENANCE_NOTE.md`.
+
+The historical 0/48 audit output remains preserved
+for traceability, but it is superseded for AMD48
+verification status by the corrected 48/48 audit.
+
+### S8.4.4. Additional recovery strategies
+
+More difficult peptides were investigated through several
+distinct recovery strategies, selected according to the
+failure mode and available starting structure. The recorded
+methods include GFN2-xTB, lower-level GFN1/GFN0-xTB or
+GFN-FF preliminary treatments, electronic-restart attempts,
+constrained geometry preparation, and FIRE or L-BFGS
+optimization pathways.
+
+The use of constraints and staged optimization was intended
+to obtain numerically tractable starting structures while
+monitoring molecular integrity. Constrained intermediates
+were not automatically accepted as final unconstrained
+geometries. Similarly, convergence under a lower-level
+method was not substituted for convergence under GFN2-xTB.
+
+These recovery algorithms were not applied uniformly to all
+1,051 peptides. The actual computational sequence for each
+peptide must be determined from its stored input, output,
+execution log and reported stage history. The project
+preserves source and recovery stages separately so that
+a fallback calculation cannot silently replace the
+identity or provenance of the initial input.
+
+### S8.4.5. Numerical, geometric and chemical quality control
+
+Recovery evidence was evaluated at several distinct levels:
+
+1. **Execution evidence:** presence of input, output, logs,
+   runner status and recorded Slurm state.
+2. **Numerical evidence:** software termination,
+   geometry-optimization convergence and method-specific
+   failure markers.
+3. **File identity:** peptide identifier, selected candidate,
+   atom identity/order and SHA256 checksums.
+4. **Chemical geometry:** covalent-bond integrity,
+   unexpected fragmentation, close contacts, terminal
+   amidation and local geometric outliers.
+5. **Stereochemical and protonation integrity:** checks
+   of chemically relevant local chirality, hydrogen
+   attachment and unexplained proton transfer.
+
+One AMD-specific topology-QC implementation applied
+bond-length screening intervals of 0.68–1.35 Angstrom
+for bonds involving hydrogen and 0.92–1.95 Angstrom
+for heavy-atom bonds. It additionally rejected a maximum
+bond-length change exceeding 0.45 Angstrom relative to
+the reference geometry. These are **protocol-specific
+operational screening thresholds**, not universal
+equilibrium bond-length definitions or experimental
+structure-validation criteria.
+
+Exceptional recovery cases were subjected to additional
+targeted audits. A geometry that changed its protonation
+topology cannot be labelled an unchanged-chemistry PASS
+merely because its optimization converged and its resulting
+bonds are geometrically plausible.
+
+Electronic convergence, structural-geometry QC and
+independent validation of a molecular protonation state
+are distinct claims. None of the numerical or geometric
+screens by itself demonstrates a thermodynamic minimum
+or experimental conformational accuracy.
+
+### S8.4.6. Independent exceptional-case audits
+
+**Peptide `dbaasps_18704`.** A targeted, staged recovery
+culminated in an unconstrained GFN2-xTB FIRE geometry.
+The final structure contains 415 atoms with total charge
++10. The independent technical examination supported
+the terminal molecular geometry and relevant
+hydrogen/bond-retention checks. Its evidence class is
+`TECHNICAL_QC_PASS_WITH_TRANSCRIPT`, rather than
+membership in the independently audited AMD48 selection.
+
+**Peptide `dbaasps_5852`.** The final unconstrained
+GFN2-xTB/ALPB(water) FIRE optimization converged
+numerically for a 437-atom, charge +13 structure.
+Independent geometry examination identified a genuine
+proton transfer from LYS18 N358-H359 to LYS14 O287.
+The donor N-H distance increased from approximately
+1.052 to 1.708 Angstrom, whereas the acceptor O-H
+distance decreased from approximately 1.543 to
+0.996 Angstrom.
+
+The source topology additionally lacked the GLY21
+N428-H429 bond. This omission was corrected **in
+memory for audit purposes only**, without modifying
+the archived input, optimized coordinates or source
+topology files. The independent audit found no other
+flagged covalent-bond failures under its applicable
+screen, and the classification was
+`CONVERGED_PROTON_TRANSFER_GEOMETRY_QC_PASS`.
+
+This classification does **not** assert recovery of
+the original protonation pattern. The transferred
+protonation state has not been independently validated
+by a higher-level electronic-structure comparison or
+experiment. It must not be silently incorporated as
+an unchanged-topology atomic graph.
+
+The corresponding exception audit is archived as
+`artifacts/qm_xtb_recovery_20261009/amd5852_proton_transfer_audit_v2.json`.
+
+### S8.4.7. Complete recovery ledger and reporting limitations
+
+The final retrospective inventory reconciles the original
+864 ORCA-recovery members with the historical 189
+MSA-free recovery members into 1,051 unique peptide IDs.
+The reconstruction indexed 922 file-backed computation
+stage records, 71 archived result reports and seven
+independent case-audit records.
+
+The frozen supplement applies the following mutually
+exclusive evidence classifications:
+
+| Evidence classification | Peptides |
+|---|---:|
+| Manifest/history only; execution not established in exported inventory | 65 |
+| ORCA runner completion without independent chemical QC | 860 |
+| Independent geometry/chemistry screen PASS | 1 |
+| Selected AMD GFN2 audit PASS with logs and SHA256 | 48 |
+| Execution stages found; final chemistry QC unverified | 71 |
+| Independent technical QC PASS | 4 |
+| Technical QC PASS with transcript | 1 |
+| Converged proton-transfer geometry QC PASS | 1 |
+| **Total** | **1,051** |
+
+These are **evidence classifications**, not eight
+experimental structure-accuracy categories. In
+particular, the 860 runner-completion cases must
+not be presented as 860 independently validated
+chemical geometries.
+
+The full recovery provenance was assembled through
+`src/qm/xTB_DFT_production/scripts/build_qm_full_recovery_ledger_v2.py`,
+`reconcile_amp_qm_final_evidence_v1.py`, and
+`build_qm_recovery_supplement_20261031.py`.
+The peptide-level supplementary outputs are stored
+under `docs/supplements/qm_recovery_20261031/`.
+
+The retrospective inventory is limited by incomplete
+retention or export of some original execution logs.
+Absence from the indexed stage inventory is not
+proof that a calculation was never attempted.
+Historical snapshots, independently checked final
+results, and unverified completion markers are
+therefore retained as separate evidence categories.
+
+For downstream GNN construction, availability must
+be assessed at the peptide level using the exact
+selected geometry and its chemistry-QC status.
+Availability of a recovery history alone does not
+establish the availability of validated quantum
+descriptors, DFT results, vibrational modes or
+a chemically correct atomic graph.
 
 ## S8.5. Density-functional theory: r²SCAN-3c workflow
 
@@ -413,19 +691,19 @@ Timeout and memory-related failures are computational failure categories and mus
 |---|---|---|
 | Visualization software | UCSF ChimeraX; Avogadro | App version/build and figure provenance |
 | Quantum-chemical executables | Stand-alone xTB and ORCA-oriented scripts; ORCA-native xTB recovery | Job command / `.inp` / program banner |
-| Semiempirical Hamiltonian | xTB branch implemented; specific GFN method **not verified** | Actual xTB command or ORCA keyword/output |
+| Semiempirical Hamiltonian | GFN2-xTB verified for the audited AMD and ORCA recovery workflows; other branches require input-level verification | Actual xTB command or ORCA keyword/output |
 | xTB orbital basis | Conventional independent DFT Gaussian basis **not applicable** | xTB Hamiltonian documentation |
 | DFT model chemistry | r²SCAN-3c workflow script present | Executed ORCA `.inp` and `.out` |
 | r²SCAN-3c composite basis | **def2-mTZVPP**, intrinsic to standard r²SCAN-3c | Official ORCA composite-method manual |
 | r²SCAN-3c corrections | **D4** dispersion and **gCP**, intrinsic to standard method | ORCA manual and actual run banner |
-| Solvent and environment | **Not established** for actual production inputs | `.inp`, `.out`, preparation scripts |
+| Solvent and environment | ALPB(water) confirmed for documented GFN2 recovery branches; other branches require verification | `.inp`, `.out`, preparation scripts |
 | Total charge / multiplicity | **Must be verified per peptide** | Generated molecule/input and original chemistry |
-| SCF/optimization thresholds | **Not established** | `.inp`/`.out` and run scripts |
+| SCF/optimization thresholds | Selected AMD: `--opt tight`; original ORCA recovery: `L-Opt LooseOpt`, `MaxIter 1800`; other settings require verification | `.inp`/`.out` and run scripts |
 | DFT/frequency/orbital success counts | **Not yet audited** | Output parsers and peptide-level status manifest |
-| xTB success counts | **Not yet audited** | Input/output QC and collector results |
+| xTB success counts | 48 selected AMD structures independently audited as PASS; ORCA864 execution reconciled but not comprehensively chemistry-QC verified | Input/output QC and collector results |
 | Hardware allocation for QM | IBU `pibu_el8` 8 CPUs per task for array `19516671` | Slurm `sacct`, batch scripts and node logs |
 
-**Interpretation:** This section captures the state of the methods as implemented or proposed by **12 October 2026**. Exact program versions, method switches, convergence settings and final success numbers must be incorporated from source inputs and execution logs before it can serve as the final quantitative-chemistry methods record.
+**Interpretation:** This parameter register combines the original 12 October workflow snapshot with the independently audited recovery evidence frozen on **31 October 2026**. Exact program versions, method switches, convergence settings and final success numbers must be incorporated from source inputs and execution logs before it can serve as the final quantitative-chemistry methods record.
 
 ---
 
