@@ -1,0 +1,2 @@
+peptide_id,decision,reason
+dbaasps_22999,EXCLUDE_QM,SIDECHAIN_PTM_LYS16_EPSILON_MYRISTOYLATION
