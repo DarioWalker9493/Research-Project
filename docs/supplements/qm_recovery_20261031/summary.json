@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-31",
+  "original_ORCA": 864,
+  "historical_MSA_free": 189,
+  "overlap": 2,
+  "union": 1051,
+  "AMD_selected_independently_verified": 48,
+  "AMD_recorded_candidate_attempts": 52,
+  "file_backed_stage_records": 922,
+  "archived_result_reports": 71,
+  "independent_case_audit_records": 7,
+  "classification_counts": {
+    "MANIFEST_ONLY_OR_HISTORY_NOT_EXPORTED": 65,
+    "ORCA_RUNNER_COMPLETION_NO_INDEPENDENT_CHEMISTRY_QC": 860,
+    "INDEPENDENT_GEOMETRY_CHEMISTRY_SCREEN_PASS": 1,
+    "SELECTED_GFN2_CHEMISTRY_QC_PASS_INDEPENDENT_LOG_AND_SHA_AUDIT": 48,
+    "STAGES_FOUND_FINAL_QC_UNVERIFIED": 71,
+    "INDEPENDENT_TECHNICAL_QC_PASS": 4,
+    "TECHNICAL_QC_PASS_WITH_TRANSCRIPT": 1,
+    "CONVERGED_PROTON_TRANSFER_GEOMETRY_QC_PASS": 1
+  },
+  "limitations": [
+    "Not every peptide has surviving execution logs.",
+    "Completion markers do not imply chemical QC.",
+    "The historical remaining-141 cohort is a snapshot.",
+    "A recovered proton-transfer geometry is not an unchanged-topology result."
+  ]
+}
