@@ -1,0 +1,10 @@
+task_id,peptide_id,candidate,independent_qc_status,qc_detail,xtb_release
+82,DBAASPR_1521,candidate_01,REVIEW,ValueError: Restrained force convergence mismatch,NO
+82,DBAASPR_1521,candidate_02,REVIEW,ValueError: Restrained force convergence mismatch,NO
+82,DBAASPR_1521,candidate_03,REVIEW,ValueError: Restrained force convergence mismatch,NO
+658,DBAASPS_17218,candidate_01,REVIEW,ValueError: Restrained force convergence mismatch,NO
+658,DBAASPS_17218,candidate_02,REVIEW,ValueError: Restrained force convergence mismatch,NO
+658,DBAASPS_17218,candidate_03,REVIEW,ValueError: Restrained force convergence mismatch,NO
+912,DBAASPS_3857,candidate_01,REVIEW,ValueError: Restrained force convergence mismatch,NO
+912,DBAASPS_3857,candidate_02,REVIEW,ValueError: Restrained force convergence mismatch,NO
+912,DBAASPS_3857,candidate_03,REVIEW,ValueError: Restrained force convergence mismatch,NO
