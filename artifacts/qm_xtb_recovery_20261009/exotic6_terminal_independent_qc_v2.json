@@ -1,0 +1,140 @@
+{
+  "version": 2,
+  "status": "EXOTIC6_PREOPTIMIZATION_ALLOWED_WITH_REVIEW_NOT_QM",
+  "passed": 5,
+  "preoptimization_reviewed": 1,
+  "preoptimization_eligible": 6,
+  "total": 6,
+  "preparation_script_sha256": "655c2544579028ca57366c8e7985441977edbe48b62830876a15860b1bd59255",
+  "qc_script_sha256": "f5ab3ea5ee733088578619919d04beef7579a93c7d0492b62f4515852d3198eb",
+  "results": [
+    {
+      "peptide_id": "dbaasps_12462",
+      "status": "INDEPENDENT_PREP_QC_PASS_NOT_QM",
+      "sequence": "RWRW",
+      "n_terminus": "NONE",
+      "c_terminus": "OBzl",
+      "formal_charge": 3,
+      "atom_count": 113,
+      "heavy_bond_count": 62,
+      "hydrogen_count": 55,
+      "ca_stereocenters_checked": 4,
+      "minimum_nonbonded_heavy_A": 2.158,
+      "benzyl_ring_plane_rms_A": 0.0,
+      "prep_report_sha256": "a37a46d67dea5be8fbf43c9cf3502c864bf8c1af5e2c2ba416be3392b1682e91",
+      "geometry_reviews": [],
+      "recovery": {
+        "rotation_degrees": 100,
+        "original_clash_count": 4,
+        "final_min_cap_heavy_A": 2.1582,
+        "rotation_audit_sha256": "8372e45bf2615ee6d0c77c88ab358a38dbf2eadc810bc2dbbf6a3a1be98b1b54"
+      }
+    },
+    {
+      "peptide_id": "dbaasps_12464",
+      "status": "INDEPENDENT_PREP_QC_PASS_NOT_QM",
+      "sequence": "WRWR",
+      "n_terminus": "NONE",
+      "c_terminus": "OMe",
+      "formal_charge": 3,
+      "atom_count": 103,
+      "heavy_bond_count": 55,
+      "hydrogen_count": 51,
+      "ca_stereocenters_checked": 4,
+      "minimum_nonbonded_heavy_A": 2.511,
+      "benzyl_ring_plane_rms_A": null,
+      "prep_report_sha256": "546e819d651d4f97ead2597248cdfc359b18b4ecee4c4e755a20566f1dd49a05",
+      "geometry_reviews": [],
+      "recovery": null
+    },
+    {
+      "peptide_id": "dbaasps_12465",
+      "status": "INDEPENDENT_PREP_QC_PASS_NOT_QM",
+      "sequence": "WWR",
+      "n_terminus": "NONE",
+      "c_terminus": "OMe",
+      "formal_charge": 2,
+      "atom_count": 79,
+      "heavy_bond_count": 44,
+      "hydrogen_count": 38,
+      "ca_stereocenters_checked": 3,
+      "minimum_nonbonded_heavy_A": 2.573,
+      "benzyl_ring_plane_rms_A": null,
+      "prep_report_sha256": "43a7d7d9a42cc7fb7bbb6dc29de2f425b738a2ea10b2bfd509fbcc1ad5a9f875",
+      "geometry_reviews": [],
+      "recovery": null
+    },
+    {
+      "peptide_id": "dbaasps_13733",
+      "status": "INDEPENDENT_PREP_QC_PASS_NOT_QM",
+      "sequence": "KWKSFIKKLTTAVKKVLTTGLPALIS",
+      "n_terminus": "NONE",
+      "c_terminus": "OMe",
+      "formal_charge": 7,
+      "atom_count": 448,
+      "heavy_bond_count": 207,
+      "hydrogen_count": 244,
+      "ca_stereocenters_checked": 25,
+      "minimum_nonbonded_heavy_A": 2.556,
+      "benzyl_ring_plane_rms_A": null,
+      "prep_report_sha256": "1d1a466485defe540ad63668e5171a9e80f9c931905a00a08ef559387dc07fad",
+      "geometry_reviews": [],
+      "recovery": null
+    },
+    {
+      "peptide_id": "dbaasps_18183",
+      "status": "INDEPENDENT_PREP_QC_PASS_NOT_QM",
+      "sequence": "KKLIKKILKIL",
+      "n_terminus": "NONE",
+      "c_terminus": "NME",
+      "formal_charge": 6,
+      "atom_count": 232,
+      "heavy_bond_count": 94,
+      "hydrogen_count": 137,
+      "ca_stereocenters_checked": 11,
+      "minimum_nonbonded_heavy_A": 1.996,
+      "benzyl_ring_plane_rms_A": null,
+      "prep_report_sha256": "1bdacb673e3d851d88227f5426d75e5ec72529bda1bd48436b422b5f2eaab0a7",
+      "geometry_reviews": [],
+      "recovery": null
+    },
+    {
+      "peptide_id": "dbaasps_3344",
+      "status": "PREOPTIMIZATION_GEOMETRY_REVIEW_ALLOWED",
+      "sequence": "LRALLRALLRAL",
+      "n_terminus": "ACT",
+      "c_terminus": "NME",
+      "formal_charge": 3,
+      "atom_count": 228,
+      "heavy_bond_count": 100,
+      "hydrogen_count": 127,
+      "ca_stereocenters_checked": 12,
+      "minimum_nonbonded_heavy_A": 1.606,
+      "benzyl_ring_plane_rms_A": null,
+      "prep_report_sha256": "7b5f8e0c175d478c40776bec5634b4c4176db9bfc1d96040b967aa1ad81ee848",
+      "geometry_reviews": [
+        {
+          "atom_indices_0based": [
+            2,
+            17
+          ],
+          "atom_names": [
+            "AO",
+            "CD1"
+          ],
+          "distance_A": 1.605724,
+          "classification": "PREOPTIMIZATION_GEOMETRY_REVIEW"
+        }
+      ],
+      "recovery": null
+    }
+  ],
+  "limitations": [
+    "Starting geometries only",
+    "No xTB or DFT",
+    "Topology does not encode bond orders",
+    "Formal protonation is provisional",
+    "No conformer search or minimization",
+    "dbaasps_3344 contact is accepted only for preoptimization, not final chemistry release"
+  ]
+}
