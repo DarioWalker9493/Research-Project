@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "peptide_id": "dbaasps_12462",
+  "method": "C-OX_axis_rigid_rotation",
+  "original_runner_sha256": "655c2544579028ca57366c8e7985441977edbe48b62830876a15860b1bd59255",
+  "recovery_runner_sha256": "35df1d9234db9681a5341e2458945c483a24d91bba720e5035b1d48755d260b8",
+  "source_af3_sha256": "910c91f6e122c61ff4ac55ff03495dcb6bd46c6385e9351693991ea42d48f2c2",
+  "original_geometry": {
+    "status": "CLASH_CONFIRMED",
+    "original_qc_exception": "Added heavy-atom clash: 77-106 = 1.184 A",
+    "minimum_nonbonded_heavy_A": 1.108442,
+    "severe_clashes": [
+      {
+        "atom1_index_1based": 85,
+        "atom1_name": "CD1",
+        "atom1_residue": "TRP",
+        "atom1_residue_index_1based": 4,
+        "atom2_index_1based": 104,
+        "atom2_name": "R4",
+        "atom2_residue": "TRP",
+        "atom2_residue_index_1based": 4,
+        "distance_A": 1.108442
+      },
+      {
+        "atom1_index_1based": 77,
+        "atom1_name": "CA",
+        "atom1_residue": "TRP",
+        "atom1_residue_index_1based": 4,
+        "atom2_index_1based": 106,
+        "atom2_name": "R6",
+        "atom2_residue": "TRP",
+        "atom2_residue_index_1based": 4,
+        "distance_A": 1.184417
+      },
+      {
+        "atom1_index_1based": 85,
+        "atom1_name": "CD1",
+        "atom1_residue": "TRP",
+        "atom1_residue_index_1based": 4,
+        "atom2_index_1based": 103,
+        "atom2_name": "R3",
+        "atom2_residue": "TRP",
+        "atom2_residue_index_1based": 4,
+        "distance_A": 1.470128
+      },
+      {
+        "atom1_index_1based": 81,
+        "atom1_name": "CB",
+        "atom1_residue": "TRP",
+        "atom1_residue_index_1based": 4,
+        "atom2_index_1based": 106,
+        "atom2_name": "R6",
+        "atom2_residue": "TRP",
+        "atom2_residue_index_1based": 4,
+        "distance_A": 1.487409
+      }
+    ]
+  },
+  "screen": {
+    "start_degrees": 0,
+    "stop_exclusive_degrees": 360,
+    "step_degrees": 10,
+    "clash_threshold_A": 1.65,
+    "evaluated_angles": [
+      {
+        "angle_degrees": 0,
+        "minimum_nonbonded_heavy_A": 1.108442,
+        "severe_clash_count": 4
+      },
+      {
+        "angle_degrees": 10,
+        "minimum_nonbonded_heavy_A": 0.464832,
+        "severe_clash_count": 9
+      },
+      {
+        "angle_degrees": 20,
+        "minimum_nonbonded_heavy_A": 0.666654,
+        "severe_clash_count": 10
+      },
+      {
+        "angle_degrees": 30,
+        "minimum_nonbonded_heavy_A": 0.480248,
+        "severe_clash_count": 12
+      },
+      {
+        "angle_degrees": 40,
+        "minimum_nonbonded_heavy_A": 0.417557,
+        "severe_clash_count": 8
+      },
+      {
+        "angle_degrees": 50,
+        "minimum_nonbonded_heavy_A": 0.656421,
+        "severe_clash_count": 7
+      },
+      {
+        "angle_degrees": 60,
+        "minimum_nonbonded_heavy_A": 0.996218,
+        "severe_clash_count": 4
+      },
+      {
+        "angle_degrees": 70,
+        "minimum_nonbonded_heavy_A": 1.357193,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 80,
+        "minimum_nonbonded_heavy_A": 1.718618,
+        "severe_clash_count": 0
+      },
+      {
+        "angle_degrees": 90,
+        "minimum_nonbonded_heavy_A": 2.072123,
+        "severe_clash_count": 0
+      },
+      {
+        "angle_degrees": 100,
+        "minimum_nonbonded_heavy_A": 2.158192,
+        "severe_clash_count": 0
+      },
+      {
+        "angle_degrees": 110,
+        "minimum_nonbonded_heavy_A": 2.032819,
+        "severe_clash_count": 0
+      },
+      {
+        "angle_degrees": 120,
+        "minimum_nonbonded_heavy_A": 1.834865,
+        "severe_clash_count": 0
+      },
+      {
+        "angle_degrees": 130,
+        "minimum_nonbonded_heavy_A": 1.635462,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 140,
+        "minimum_nonbonded_heavy_A": 1.441316,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 150,
+        "minimum_nonbonded_heavy_A": 1.262082,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 160,
+        "minimum_nonbonded_heavy_A": 1.111681,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 170,
+        "minimum_nonbonded_heavy_A": 1.008559,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 180,
+        "minimum_nonbonded_heavy_A": 0.971373,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 190,
+        "minimum_nonbonded_heavy_A": 1.008559,
+        "severe_clash_count": 2
+      },
+      {
+        "angle_degrees": 200,
+        "minimum_nonbonded_heavy_A": 1.111681,
+        "severe_clash_count": 2
+      },
+      {
+        "angle_degrees": 210,
+        "minimum_nonbonded_heavy_A": 1.262082,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 220,
+        "minimum_nonbonded_heavy_A": 1.340609,
+        "severe_clash_count": 2
+      },
+      {
+        "angle_degrees": 230,
+        "minimum_nonbonded_heavy_A": 0.819783,
+        "severe_clash_count": 4
+      },
+      {
+        "angle_degrees": 240,
+        "minimum_nonbonded_heavy_A": 0.317038,
+        "severe_clash_count": 7
+      },
+      {
+        "angle_degrees": 250,
+        "minimum_nonbonded_heavy_A": 0.316233,
+        "severe_clash_count": 7
+      },
+      {
+        "angle_degrees": 260,
+        "minimum_nonbonded_heavy_A": 0.717184,
+        "severe_clash_count": 7
+      },
+      {
+        "angle_degrees": 270,
+        "minimum_nonbonded_heavy_A": 0.825932,
+        "severe_clash_count": 9
+      },
+      {
+        "angle_degrees": 280,
+        "minimum_nonbonded_heavy_A": 0.975402,
+        "severe_clash_count": 10
+      },
+      {
+        "angle_degrees": 290,
+        "minimum_nonbonded_heavy_A": 0.690719,
+        "severe_clash_count": 8
+      },
+      {
+        "angle_degrees": 300,
+        "minimum_nonbonded_heavy_A": 0.856664,
+        "severe_clash_count": 4
+      },
+      {
+        "angle_degrees": 310,
+        "minimum_nonbonded_heavy_A": 1.309178,
+        "severe_clash_count": 2
+      },
+      {
+        "angle_degrees": 320,
+        "minimum_nonbonded_heavy_A": 1.840526,
+        "severe_clash_count": 0
+      },
+      {
+        "angle_degrees": 330,
+        "minimum_nonbonded_heavy_A": 1.705546,
+        "severe_clash_count": 0
+      },
+      {
+        "angle_degrees": 340,
+        "minimum_nonbonded_heavy_A": 1.511614,
+        "severe_clash_count": 1
+      },
+      {
+        "angle_degrees": 350,
+        "minimum_nonbonded_heavy_A": 1.333351,
+        "severe_clash_count": 1
+      }
+    ],
+    "qc_rejected_candidates": []
+  },
+  "selection": {
+    "angle_degrees": 100,
+    "criterion": "Zero severe heavy-atom clashes, maximize minimum heavy-atom distance, then pass original preparation QC",
+    "minimum_nonbonded_heavy_A": 2.158192,
+    "severe_clash_count": 0,
+    "original_preparation_qc": "PASS"
+  },
+  "limitations": [
+    "Geometric correction only",
+    "No xTB or DFT optimization",
+    "No energetic conformer ranking",
+    "Final independent chemistry QC still required"
+  ]
+}
