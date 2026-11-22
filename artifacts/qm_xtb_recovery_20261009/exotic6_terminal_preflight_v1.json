@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "cohort_sha256": "747b71f59a15cb0cff0493027813b612cd5555a7eda3350d0a2a243a737e632a",
+  "runner_sha256": "8bb6b70feb19f06929d5e4c77b95fe1fb75e814de801835800b97a52aadc3eb4",
+  "peptides": [
+    {
+      "peptide_id": "dbaasps_12462",
+      "sequence": "RWRW",
+      "gnn_split": "train",
+      "n_terminus": "NONE",
+      "c_terminus": "OBzl",
+      "provisional_charge": 3,
+      "af3_cif": "/data/users/dwalker/alphafold3/output/msa_free_batches/batch_0019/dbaasps_12462/dbaasps_12462_model.cif",
+      "af3_sha256": "910c91f6e122c61ff4ac55ff03495dcb6bd46c6385e9351693991ea42d48f2c2",
+      "geometry": {
+        "residues": 4,
+        "first_residue": "ARG",
+        "last_residue": "TRP",
+        "first_N_CA_angstrom": 1.44863,
+        "last_CA_C_angstrom": 1.49519,
+        "last_C_O_angstrom": 1.22043,
+        "terminal_OXT_present": true,
+        "min_sequential_CA_angstrom": 3.67493,
+        "max_sequential_CA_angstrom": 3.80087
+      },
+      "status": "BACKBONE_PREFLIGHT_PASS",
+      "chemistry_release": "PENDING"
+    },
+    {
+      "peptide_id": "dbaasps_12464",
+      "sequence": "WRWR",
+      "gnn_split": "train",
+      "n_terminus": "NONE",
+      "c_terminus": "OMe",
+      "provisional_charge": 3,
+      "af3_cif": "/data/users/dwalker/alphafold3/output/msa_free_batches/batch_0019/dbaasps_12464/dbaasps_12464_model.cif",
+      "af3_sha256": "e886b6a4f39c656ea772cd0572c334edccffa9f31cc973b38e747aa2acd993b1",
+      "geometry": {
+        "residues": 4,
+        "first_residue": "TRP",
+        "last_residue": "ARG",
+        "first_N_CA_angstrom": 1.47797,
+        "last_CA_C_angstrom": 1.5161,
+        "last_C_O_angstrom": 1.25967,
+        "terminal_OXT_present": true,
+        "min_sequential_CA_angstrom": 3.73992,
+        "max_sequential_CA_angstrom": 3.78449
+      },
+      "status": "BACKBONE_PREFLIGHT_PASS",
+      "chemistry_release": "PENDING"
+    },
+    {
+      "peptide_id": "dbaasps_12465",
+      "sequence": "WWR",
+      "gnn_split": "train",
+      "n_terminus": "NONE",
+      "c_terminus": "OMe",
+      "provisional_charge": 2,
+      "af3_cif": "/data/users/dwalker/alphafold3/output/msa_free_batches/batch_0019/dbaasps_12465/dbaasps_12465_model.cif",
+      "af3_sha256": "3e81013bb4132c290e3a8f1579121185933e41937ac1a8e1c8a53a713c354027",
+      "geometry": {
+        "residues": 3,
+        "first_residue": "TRP",
+        "last_residue": "ARG",
+        "first_N_CA_angstrom": 1.46915,
+        "last_CA_C_angstrom": 1.53249,
+        "last_C_O_angstrom": 1.25774,
+        "terminal_OXT_present": true,
+        "min_sequential_CA_angstrom": 3.79585,
+        "max_sequential_CA_angstrom": 3.84689
+      },
+      "status": "BACKBONE_PREFLIGHT_PASS",
+      "chemistry_release": "PENDING"
+    },
+    {
+      "peptide_id": "dbaasps_13733",
+      "sequence": "KWKSFIKKLTTAVKKVLTTGLPALIS",
+      "gnn_split": "test",
+      "n_terminus": "NONE",
+      "c_terminus": "OMe",
+      "provisional_charge": 7,
+      "af3_cif": "/data/users/dwalker/alphafold3/output/msa_free_batches/batch_0025/dbaasps_13733/dbaasps_13733_model.cif",
+      "af3_sha256": "13faf7c1c91f0a63e66dcb1f92f0d85535fb9261e2c25ea532e5fdfdf5a0fa0b",
+      "geometry": {
+        "residues": 26,
+        "first_residue": "LYS",
+        "last_residue": "SER",
+        "first_N_CA_angstrom": 1.47073,
+        "last_CA_C_angstrom": 1.53149,
+        "last_C_O_angstrom": 1.22937,
+        "terminal_OXT_present": true,
+        "min_sequential_CA_angstrom": 3.78947,
+        "max_sequential_CA_angstrom": 3.84836
+      },
+      "status": "BACKBONE_PREFLIGHT_PASS",
+      "chemistry_release": "PENDING"
+    },
+    {
+      "peptide_id": "dbaasps_18183",
+      "sequence": "KKLIKKILKIL",
+      "gnn_split": "train",
+      "n_terminus": "NONE",
+      "c_terminus": "NME",
+      "provisional_charge": 6,
+      "af3_cif": "/data/users/dwalker/alphafold3/output/msa_free_batches/batch_0041/dbaasps_18183/dbaasps_18183_model.cif",
+      "af3_sha256": "e25865183c7d921e57bc71eb44c24618dd3e174dc99a32236678822f1b3eeb10",
+      "geometry": {
+        "residues": 11,
+        "first_residue": "LYS",
+        "last_residue": "LEU",
+        "first_N_CA_angstrom": 1.466,
+        "last_CA_C_angstrom": 1.51959,
+        "last_C_O_angstrom": 1.247,
+        "terminal_OXT_present": true,
+        "min_sequential_CA_angstrom": 3.76716,
+        "max_sequential_CA_angstrom": 3.80282
+      },
+      "status": "BACKBONE_PREFLIGHT_PASS",
+      "chemistry_release": "PENDING"
+    },
+    {
+      "peptide_id": "dbaasps_3344",
+      "sequence": "LRALLRALLRAL",
+      "gnn_split": "train",
+      "n_terminus": "ACT",
+      "c_terminus": "NME",
+      "provisional_charge": 3,
+      "af3_cif": "/data/users/dwalker/alphafold3/output/msa_free_batches/batch_0067/dbaasps_3344/dbaasps_3344_model.cif",
+      "af3_sha256": "a3f950b10c46b8689e96bcbc8da008de06afbe419a99a0501cadfcb02b823aa1",
+      "geometry": {
+        "residues": 12,
+        "first_residue": "LEU",
+        "last_residue": "LEU",
+        "first_N_CA_angstrom": 1.4711,
+        "last_CA_C_angstrom": 1.52896,
+        "last_C_O_angstrom": 1.2421,
+        "terminal_OXT_present": true,
+        "min_sequential_CA_angstrom": 3.78586,
+        "max_sequential_CA_angstrom": 3.80627
+      },
+      "status": "BACKBONE_PREFLIGHT_PASS",
+      "chemistry_release": "PENDING"
+    }
+  ]
+}
