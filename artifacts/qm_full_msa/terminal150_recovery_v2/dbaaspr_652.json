@@ -1,0 +1,31 @@
+{
+  "v1_pilot_audit_sha256": "ffa73dd3e3e2fc72dcc597f9eeb9b5a5f5e4a9ffa068497a194db14be51f7262",
+  "peptide_id": "DBAASPR_652",
+  "task_id": 27,
+  "status": "CANDIDATE_SCREEN_PASS_NOT_XTB_RELEASED",
+  "original_xyz_sha256": "ce1bab2a42de3aaca4f26031456ed4b032fc8c27e6542866386bbd25391adbf2",
+  "original_independent_qc_report_sha256": "3c30f1e45044552cf1bde85dd5c4a96d2aecac6d21cee81bfdb87043a0fc4180",
+  "original_source_af3_sha256": "da5241d2b0af5d75542c38a3b07b233f0b942c19c6a1796fe7cf43bd6cae6224",
+  "original_min_heavy_A": 1.2818,
+  "available_acyclic_torsion_axes": 4,
+  "attempts": [
+    {
+      "number": 1,
+      "torsions": [
+        [
+          "11:CA-C:C",
+          -60
+        ]
+      ],
+      "ca_rmsd_vs_af3_A": 0.6334,
+      "max_ca_displacement_A": 1.8029,
+      "min_heavy_A": 2.7286,
+      "severe_contacts": 0,
+      "status": "CANDIDATE_SCREEN_PASS_NOT_XTB_RELEASED"
+    }
+  ],
+  "original_data_modified": false,
+  "xtb_release": "NO",
+  "selected_attempt": 1,
+  "recovered_xyz_sha256": "f91acfba2eb41811c737b1271617dea436ea9f4c91af09355793d64ecca2e07e"
+}

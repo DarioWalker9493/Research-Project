@@ -1,0 +1,57 @@
+{
+  "v1_pilot_audit_sha256": null,
+  "peptide_id": "DBAASPS_17312",
+  "task_id": 64,
+  "status": "CANDIDATE_SCREEN_PASS_NOT_XTB_RELEASED",
+  "original_xyz_sha256": "5c34720d6bc63af97949d3e4933d1d96e8198db0fd1b53a05eb75e92783e551c",
+  "original_independent_qc_report_sha256": "3c30f1e45044552cf1bde85dd5c4a96d2aecac6d21cee81bfdb87043a0fc4180",
+  "original_source_af3_sha256": "fe5171529441dcc9b8c0d3b518ef6405a20430ae236273d5149ebf44551e51a8",
+  "original_min_heavy_A": 0.3825,
+  "available_acyclic_torsion_axes": 8,
+  "attempts": [
+    {
+      "number": 1,
+      "torsions": [
+        [
+          "18:N-CA:C",
+          -60
+        ]
+      ],
+      "ca_rmsd_vs_af3_A": 2.0471,
+      "max_ca_displacement_A": 7.59,
+      "status": "REVIEW",
+      "reason": "ValueError: Excessive CA deformation: rms=2.05, max=7.59 A"
+    },
+    {
+      "number": 2,
+      "torsions": [
+        [
+          "18:N-CA:C",
+          60
+        ]
+      ],
+      "ca_rmsd_vs_af3_A": 1.7985,
+      "max_ca_displacement_A": 6.5454,
+      "status": "REVIEW",
+      "reason": "ValueError: Excessive CA deformation: rms=1.80, max=6.55 A"
+    },
+    {
+      "number": 3,
+      "torsions": [
+        [
+          "18:CA-C:C",
+          -60
+        ]
+      ],
+      "ca_rmsd_vs_af3_A": 1.0647,
+      "max_ca_displacement_A": 3.6261,
+      "min_heavy_A": 2.7308,
+      "severe_contacts": 0,
+      "status": "CANDIDATE_SCREEN_PASS_NOT_XTB_RELEASED"
+    }
+  ],
+  "original_data_modified": false,
+  "xtb_release": "NO",
+  "selected_attempt": 3,
+  "recovered_xyz_sha256": "b99cdd33112758c5fb3885d111e55d7605db8ae226b163aaab1c315e90187abc"
+}
