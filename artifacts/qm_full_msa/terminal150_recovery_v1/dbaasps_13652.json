@@ -1,0 +1,61 @@
+{
+  "peptide_id": "DBAASPS_13652",
+  "task_id": 44,
+  "status": "RECOVERY_REVIEW",
+  "original_xyz_sha256": "311c62022aae8375f595fb2541f829e14fb4d0dbdf6a5168aa08df37e6b83af9",
+  "original_independent_qc_report_sha256": "3c30f1e45044552cf1bde85dd5c4a96d2aecac6d21cee81bfdb87043a0fc4180",
+  "original_source_af3_sha256": "760c7f402e6172fa3df4359f0cf570e317d60c4238ca63fff96a901afa9513ef",
+  "original_min_heavy_A": 1.5712,
+  "available_acyclic_torsion_axes": 2,
+  "attempts": [
+    {
+      "number": 1,
+      "torsions": [
+        [
+          "1:CA-C:N",
+          -60
+        ]
+      ],
+      "ca_rmsd_vs_af3_A": 0.5208,
+      "max_ca_displacement_A": 0.9209,
+      "status": "REVIEW",
+      "reason": "AttributeError: 'numpy.ndarray' object has no attribute 'x'"
+    },
+    {
+      "number": 2,
+      "torsions": [
+        [
+          "1:CA-C:N",
+          60
+        ]
+      ],
+      "ca_rmsd_vs_af3_A": 0.5297,
+      "max_ca_displacement_A": 0.9613,
+      "status": "REVIEW",
+      "reason": "AttributeError: 'numpy.ndarray' object has no attribute 'x'"
+    },
+    {
+      "number": 3,
+      "torsions": [
+        [
+          "2:N-CA:N",
+          -60
+        ]
+      ],
+      "ca_rmsd_vs_af3_A": 0.5667,
+      "max_ca_displacement_A": 1.1488,
+      "status": "REVIEW",
+      "reason": "AttributeError: 'numpy.ndarray' object has no attribute 'x'"
+    },
+    {
+      "number": 4,
+      "torsions": [],
+      "ca_rmsd_vs_af3_A": 0.5045,
+      "max_ca_displacement_A": 1.0159,
+      "status": "REVIEW",
+      "reason": "AttributeError: 'numpy.ndarray' object has no attribute 'x'"
+    }
+  ],
+  "original_data_modified": false,
+  "xtb_release": "NO"
+}
