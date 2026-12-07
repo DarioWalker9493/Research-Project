@@ -1,0 +1,36 @@
+{
+  "audit_version": "opened_cycle_audit_v1",
+  "original_nc_threshold_angstrom": 1.6,
+  "minimum_prepared_nc_angstrom": 2.3,
+  "borderline_nc_upper_angstrom": 2.0,
+  "production_success": 9618,
+  "recovery_evidence_records": 224,
+  "unique_targeted_peptides": 159,
+  "excluded_msa_free": 72,
+  "excluded_full_msa": 34,
+  "total_excluded": 106,
+  "manual_review": 0,
+  "chemistry_qc_population": 9512,
+  "screen_pass_qc_population": 9319,
+  "retained_borderline_peptides": [
+    "DBAASPS_12823",
+    "DBAASPS_19677",
+    "DBAASPS_19683"
+  ],
+  "global_audit_summary_sha256": "dc419960f0386ece630e0a2aac4298f39f169d9e58df70b6c9ed7920441bcf58",
+  "global_peptide_manifest_sha256": "108c17d6af7d5338b8962c2b598cc7276411e8356f10ce60334efd05611d626f",
+  "global_production_evidence_sha256": "e85e3ff3c627852e9670ae61824c95aa8723799b2677202859030bc487e34187",
+  "af3_manifest_sha256": "d0ccea69251026c7ca32775d366c193b8b515f0dfa7128b5a13c54adced00541",
+  "audit_script_sha256": "9931b825e278b10ba9ab328c01a13c99311a628aa41f32c51d4f210122d064d6",
+  "final_chemistry_release": false,
+  "dft_release": false,
+  "limitations": [
+    "Short terminal distance is a geometric screening criterion.",
+    "Only identified documented opening recovery routes are evaluated.",
+    "Absence of opening evidence is not independent structural QC.",
+    "Historical AF3 hashes are not available for all MSA-free cases.",
+    "Prepared terminal distances are explicitly measured for Full-MSA."
+  ],
+  "previous_audit_matches": true,
+  "previous_audit_differences": {}
+}
