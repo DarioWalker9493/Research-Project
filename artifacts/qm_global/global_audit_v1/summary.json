@@ -1,0 +1,153 @@
+{
+  "audit_version": "global_audit_v1",
+  "generated_utc": "2026-12-07T23:10:27.258043+00:00",
+  "original_dataset": 10354,
+  "screen_pass": 9576,
+  "qm_production_population": 9784,
+  "msa_free_population": 8623,
+  "msa_free_historical_success": 8482,
+  "msa_free_additional_success": 101,
+  "msa_free_success": 8583,
+  "msa_free_remaining": 40,
+  "historical_output_locations_found": 8482,
+  "historical_output_locations_pending": 0,
+  "full_msa_candidates": 1225,
+  "full_msa_successful_candidates": 1099,
+  "full_msa_remaining_candidates": 126,
+  "full_msa_unique_peptides": 1161,
+  "full_msa_success": 1035,
+  "full_msa_remaining": 126,
+  "total_documented_success": 9618,
+  "total_production_remaining": 166,
+  "production_success_rate_percent": 98.3034,
+  "screen_pass_with_success": 9425,
+  "screen_pass_without_success": 151,
+  "screen_pass_coverage_percent": 98.4231,
+  "success_outside_screen_pass": 193,
+  "screen_pass_not_in_qm_production": 12,
+  "screen_pass_in_production_without_success": 139,
+  "screen_pass_group_breakdown": {
+    "disulfide": {
+      "total": 1173,
+      "production_remaining": 126,
+      "success": 1035,
+      "not_in_qm_production": 12
+    },
+    "simple_backbone_terminal_modified": {
+      "total": 4803,
+      "success": 4792,
+      "production_remaining": 11
+    },
+    "simple_backbone_unmodified": {
+      "total": 3600,
+      "success": 3598,
+      "production_remaining": 2
+    }
+  },
+  "full_msa_version_summary": [
+    {
+      "version": "xtb/gfn2_alpb_water_candidates_v1",
+      "successful_cases": 12,
+      "successful_peptides": 10,
+      "new_successful_cases": 12
+    },
+    {
+      "version": "orca_native/gfn2_alpb_water_candidates_v1",
+      "successful_cases": 320,
+      "successful_peptides": 289,
+      "new_successful_cases": 313
+    },
+    {
+      "version": "orca_native/gfn2_alpb_water_recovery_v1",
+      "successful_cases": 626,
+      "successful_peptides": 603,
+      "new_successful_cases": 622
+    },
+    {
+      "version": "orca_native/gfn2_alpb_water_recovery_v2",
+      "successful_cases": 72,
+      "successful_peptides": 72,
+      "new_successful_cases": 72
+    },
+    {
+      "version": "orca_native/gfn2_alpb_water_scf_recovery_v3",
+      "successful_cases": 0,
+      "successful_peptides": 0,
+      "new_successful_cases": 0
+    },
+    {
+      "version": "orca_native/gfn2_alpb_water_geometry_recovery_v4",
+      "successful_cases": 2,
+      "successful_peptides": 2,
+      "new_successful_cases": 2
+    },
+    {
+      "version": "xtb/gfn2_alpb_water_scf_recovery_v5",
+      "successful_cases": 0,
+      "successful_peptides": 0,
+      "new_successful_cases": 0
+    },
+    {
+      "version": "orca_native/gfn2_alpb_water_recovery_v6_1",
+      "successful_cases": 11,
+      "successful_peptides": 11,
+      "new_successful_cases": 11
+    },
+    {
+      "version": "orca_native/gfn2_alpb_water_recovery_v6_2",
+      "successful_cases": 1,
+      "successful_peptides": 1,
+      "new_successful_cases": 1
+    },
+    {
+      "version": "xtb/gfn0_gfn2_recovery_v6_3",
+      "successful_cases": 0,
+      "successful_peptides": 0,
+      "new_successful_cases": 0
+    },
+    {
+      "version": "xtb/gfnff_gfn2_recovery_v6_4",
+      "successful_cases": 0,
+      "successful_peptides": 0,
+      "new_successful_cases": 0
+    },
+    {
+      "version": "orca_native/gfnff_native_gfn2_recovery_v7_1",
+      "successful_cases": 0,
+      "successful_peptides": 0,
+      "new_successful_cases": 0
+    },
+    {
+      "version": "orca_native/gfnff_fire_orca_looseopt_v7_1_1",
+      "successful_cases": 23,
+      "successful_peptides": 23,
+      "new_successful_cases": 23
+    },
+    {
+      "version": "orca_native/gfn2_looseopt_recovery_v7_2",
+      "successful_cases": 43,
+      "successful_peptides": 43,
+      "new_successful_cases": 43
+    }
+  ],
+  "evidence_records": 18193,
+  "evidence_gaps": 2,
+  "af3_manifest_sha256": "d0ccea69251026c7ca32775d366c193b8b515f0dfa7128b5a13c54adced00541",
+  "historical_manifest_sha256": "4173faa14eb1e29a1460e1223466e7d258eba1f494d9d941c1efc260542d941f",
+  "full_msa_manifest_sha256": "74a1e99b4ea8204eed7093d2976fc265052480fa3f436887e21c9658fc592570",
+  "audit_script_sha256": "397d3085926bd4213ea828655d7aea9587207b350864e7af2d0f6f389ea00df3",
+  "final_chemistry_release": false,
+  "opened_cycle_exclusions_reconciled": false,
+  "final_conformer_selection": false,
+  "dft_release": false,
+  "limitations": [
+    "Historical production success is reconstructed from the frozen historical inventory.",
+    "Historical completion markers do not independently establish chemistry QC.",
+    "Located historical output paths are not final selected geometries.",
+    "Special cases with changed protonation require separate review.",
+    "Artificially opened cycles have not yet been excluded.",
+    "No QM source files were modified."
+  ],
+  "production_snapshot_matches": true,
+  "production_snapshot_differences": {}
+}

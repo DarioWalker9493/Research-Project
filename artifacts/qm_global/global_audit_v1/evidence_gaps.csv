@@ -1,0 +1,3 @@
+peptide_id,source,reason,detail
+DBAASPR_11074,TARGETED_GFN2,INDEPENDENT_GEOMETRY_CHEMISTRY_SCREEN_PASS,data/qm/msa_free/xtb_orca_native/crash_recovery_retries_20261017/oom/dbaaspr_11074/retry_20674884_r4_mc24000/orca.xyz
+DBAASPS_5852,AMD5852_PROTON_TRANSFER,ORIGINAL_TOPOLOGY_CHANGED,
