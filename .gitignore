@@ -146,3 +146,9 @@ logs/qm/recovery/
 # Local AMD xTB recovery script backups
 src/qm/xTB_DFT_production/scripts/*.py.pre24h.bak
 src/qm/xTB_DFT_production/scripts/*.py.pre_loose_24h.bak
+
+# ============================================================================
+# Central research dataset (HPC storage)
+# ============================================================================
+
+/dataset/
