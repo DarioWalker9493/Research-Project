@@ -85,9 +85,125 @@ def load_task():
     return row
 
 
+def apply_recovery(row):
+
+    mode = os.environ.get("DFT_RECOVERY_MODE", "NONE")
+
+    if mode == "NONE":
+        return row
+
+    need(
+        mode == "S_TIMEOUT_V1",
+        f"Unknown recovery mode: {mode}",
+    )
+
+    manifest = MANIFEST.parent / "dft_s_recovery_v1.csv"
+
+    checksum = manifest.with_suffix(".sha256")
+
+    need(
+        checksum.read_text().split()
+        == [sha(manifest), manifest.name],
+        "Recovery manifest checksum mismatch",
+    )
+
+    with manifest.open(newline="") as f:
+
+        records = list(csv.DictReader(f))
+
+    need(
+        len(records) == 59,
+        "Recovery population mismatch",
+    )
+
+    matches = [
+        r for r in records
+        if r["task_id"] == row["task_id"]
+    ]
+
+    need(
+        len(matches) == 1,
+        "Task is not uniquely present in recovery manifest",
+    )
+
+    retry = matches[0]
+
+    need(
+        row["tier"] == "S",
+        "Recovery task outside S tier",
+    )
+
+    need(
+        retry["peptide_id"] == row["peptide_id"]
+        and retry["input_sha256"] == row["input_sha256"]
+        and retry["production_manifest_sha256"] == sha(MANIFEST),
+        "Recovery input provenance mismatch",
+    )
+
+    previous = ROOT / retry["previous_result"]
+
+    need(
+        sha(previous) == retry["previous_result_sha256"],
+        "Previous calculation result changed",
+    )
+
+    result = json.loads(previous.read_text())
+
+    need(
+        result["status"] == "DFT_SP_REVIEW"
+        and result["error"] == "INTERNAL_TIMEOUT"
+        and result["peptide_id"] == row["peptide_id"],
+        "Previous calculation not eligible for timeout recovery",
+    )
+
+    need(
+        (previous.parent / "_DFT_REVIEW").is_file(),
+        "Previous REVIEW marker missing",
+    )
+
+    need(
+        retry["restart_mode"] == "ORIGINAL_XTB_GEOMETRY",
+        "Unsupported recovery geometry source",
+    )
+
+    need(
+        retry["mpi_ranks"] == "16"
+        and retry["memory_gib"] == "64"
+        and retry["maxcore_mb"] == "3072"
+        and retry["walltime"] == "04:00:00",
+        "Unexpected S recovery resources",
+    )
+
+    effective = dict(row)
+
+    resource_keys = (
+        "mpi_ranks",
+        "memory_gib",
+        "maxcore_mb",
+        "walltime",
+    )
+
+    effective["original_production_resources"] = {
+        key: row[key] for key in resource_keys
+    }
+
+    for key in resource_keys:
+        effective[key] = retry[key]
+
+    effective.update({
+        "recovery_mode": mode,
+        "recovery_manifest_sha256": sha(manifest),
+        "previous_result": retry["previous_result"],
+        "previous_result_sha256": retry["previous_result_sha256"],
+        "restart_mode": retry["restart_mode"],
+    })
+
+    return effective
+
+
 def main():
 
-    row = load_task()
+    row = apply_recovery(load_task())
 
     pid = row["peptide_id"]
 
@@ -310,6 +426,23 @@ def main():
 
         if success:
             files.append("orca.gbw")
+
+        elif result.get("error") == "INTERNAL_TIMEOUT":
+
+            restart_gbw = work / "orca.gbw"
+
+            if (
+                restart_gbw.is_file()
+                and restart_gbw.stat().st_size > 0
+            ):
+                files.append("orca.gbw")
+
+                result["restart_gbw_status"] = (
+                    "UNVALIDATED_RESTART_CANDIDATE"
+                )
+
+            else:
+                result["restart_gbw_status"] = "NOT_AVAILABLE"
 
         hashes = {}
 
