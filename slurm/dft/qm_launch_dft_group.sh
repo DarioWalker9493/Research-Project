@@ -23,7 +23,7 @@ PROJECT="/data/users/dwalker/Research-Project"
 cd "${PROJECT}"
 
 ASSIGNMENTS="${PROJECT}/src/qm/xTB_DFT_production/manifests/dft_tier_assignments.csv"
-DFT_SCRIPT="${PROJECT}/slurm/qm_dft_r2scan3c_opt_array.sh"
+DFT_SCRIPT="${PROJECT}/slurm/dft/qm_dft_r2scan3c_opt_array.sh"
 XTB_ROOT="${PROJECT}/data/qm/msa_free/xtb/gfn2_alpb_water"
 
 mkdir -p logs/qm/production

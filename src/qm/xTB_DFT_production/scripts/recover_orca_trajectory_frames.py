@@ -11,7 +11,7 @@ Example CPU smoke tests (with separate output trees):
   python src/qm/xTB_DFT_production/scripts/recover_orca_trajectory_frames.py \
       --mode timeout --limit 2 --smoke
 
-Production, ideally via slurm/qm_orca_recover_trajectory_frames.sh:
+Production, ideally via slurm/xtb/qm_orca_recover_trajectory_frames.sh:
   python src/qm/xTB_DFT_production/scripts/recover_orca_trajectory_frames.py --mode completed
   python src/qm/xTB_DFT_production/scripts/recover_orca_trajectory_frames.py --mode timeout
 """

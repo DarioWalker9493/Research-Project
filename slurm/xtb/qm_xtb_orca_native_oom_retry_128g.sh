@@ -23,7 +23,7 @@ export PATH="${MPI_DIR}/bin:${PATH}"
 export LD_LIBRARY_PATH="${MPI_DIR}/lib:${LD_LIBRARY_PATH:-}"
 ORCA="${ORCA_DIR}/orca"
 
-RETRY_ID="${1:?Usage: sbatch slurm/qm_xtb_orca_native_oom_retry_128g.sh 16}"
+RETRY_ID="${1:?Usage: sbatch slurm/xtb/qm_xtb_orca_native_oom_retry_128g.sh 16}"
 if [[ ! "$RETRY_ID" =~ ^[0-9]+$ ]]; then
     echo "ERROR: Retry ID must be a nonnegative integer: ${RETRY_ID}" >&2
     exit 2
