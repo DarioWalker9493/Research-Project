@@ -648,15 +648,252 @@ establish the availability of validated quantum
 descriptors, DFT results, vibrational modes or
 a chemically correct atomic graph.
 
+### S8.4.8. Global production reconciliation and final chemistry QC
+
+The final semiempirical production inventory was reconciled across
+the original standalone xTB calculations, ORCA-native GFN2-xTB
+calculations and documented recovery workflows.
+
+The global inventory contained 9,618 peptides with documented
+production success. Calculation success was distinguished from
+eligibility for the final chemically validated structural dataset.
+
+A dedicated audit identified 106 peptides whose artificially closed
+AlphaFold 3 geometries had been opened during recovery. These peptides
+were excluded from the final quantum-chemical dataset to avoid
+introducing unsupported changes in molecular connectivity.
+
+The frozen chemistry-QC population comprised 9,512 peptides and
+9,533 candidate geometries. The global QC identified:
+
+| Peptide-level status | Count |
+|---|---:|
+| Has at least one passing candidate | 8,984 |
+| No passing candidate | 528 |
+| Total | 9,512 |
+
+Candidate-level QC comprised 8,969 direct QC passes, 36 inherited
+passes from independently audited exceptional cases, and 528
+candidates requiring review.
+
+The global QC evaluated convergence evidence, atom identity and
+ordering, reference connectivity, covalent bond integrity,
+terminal-group chemistry, hydrogen connectivity, stereochemistry,
+disulfide topology and nonlocal atomic clashes.
+
+The nonlocal heavy-atom clash threshold was 1.65 Å and the
+all-atom clash threshold was 0.55 Å, with topology-specific
+handling defined in the executable QC implementation.
+
+The complete decision criteria and individual results are
+maintained in:
+
+- `src/qm/xTB_DFT_production/scripts/global_qc.py`
+- `artifacts/qm_global/global_qc_v1/`
+- `artifacts/qm_global/opened_cycle_audit_v1/`
+
+### S8.4.9. Final conformer selection
+
+Eligibility for final release required both AF3 SCREEN_PASS
+status and at least one chemistry-QC-passing xTB geometry.
+
+This intersection contained 8,983 peptides. DBAASPS_24572 was
+withheld because the available chemical annotation did not
+unambiguously establish the stereochemistry of its rimantadine
+modification.
+
+Where only one passing candidate existed, that candidate was
+selected directly.
+
+Where multiple passing candidates existed, selection was based
+on the documented ORCA conformer decisions. For distinct
+conformers with comparable ORCA calculation protocols, the
+lower-energy candidate was selected. Where equivalent conformer
+alternatives differed by implementation, the documented ORCA
+candidate was preferred.
+
+Energies from incompatible calculation protocols were not used
+as interchangeable conformational ranking criteria.
+
+The final selected cohort comprised 8,982 unique peptides.
+
+### S8.4.10. Final xTB dataset release
+
+The final population was frozen as dataset version v1 on
+8 December 2026.
+
+| Sequential selection stage | Peptides remaining |
+|---|---:|
+| Original structural manifest | 10,354 |
+| AF3 SCREEN_PASS population | 9,576 |
+| After opened-cycle exclusions | 9,470 |
+| After exclusion of undocumented production success | 9,319 |
+| After exclusion of unestablished geometry convergence | 9,161 |
+| After exclusion of unsupported disulfide topology | 9,147 |
+| After remaining chemistry-QC exclusions | 8,983 |
+| After unresolved stereochemistry exclusion | 8,982 |
+
+All 8,982 selected geometries passed the final provenance audit.
+
+| Provenance classification | Count |
+|---|---:|
+| Direct standalone xTB log and parameter evidence | 7,174 |
+| Direct ORCA log and input evidence | 1,230 |
+| Reconciled historical completed trajectory frame | 578 |
+| Provenance review | 0 |
+| Total selected | 8,982 |
+
+For historical completed frames, convergence and execution
+evidence were reconciled with the recovered geometry and
+documented production records.
+
+The final geometry, available reference topology, relevant
+calculation outputs, QC records and provenance metadata were
+copied to `dataset/xtb/`. SHA256 checksums were generated and
+verified before release.
+
+The original production directories were retained unchanged.
+No further xTB recovery was performed for the frozen release.
+
+The release contains one selected geometry per peptide.
+A fully harmonized atom-level topology representation and
+electronic feature dataset remain separate downstream tasks.
+
+Primary reproducibility records:
+
+- `src/qm/xTB_DFT_production/scripts/export_final_dataset.py`
+- `artifacts/qm_global/final_xtb_release_v1/`
+- `dataset/xtb/manifest.csv`
+- `dataset/xtb/SHA256SUMS`
+
+The large dataset files are retained on HPC storage and excluded
+from Git. The release manifest and checksum inventories are
+version-controlled.
+
 ## S8.5. Density-functional theory: r²SCAN-3c workflow
 
-A dedicated DFT optimization array is represented by **`slurm/qm_dft_r2scan3c_opt_array.sh`**, with supporting launch/tier-assignment workflows `slurm/qm_launch_dft_group.sh` and `src/qm/xTB_DFT_production/scripts/build_dft_tiers.py`. The name indicates that an **r²SCAN-3c geometry optimization** method has been selected for that branch, but successful peptide-level DFT results and all runtime settings must still be verified using the actual executed ORCA inputs and outputs.
+The final xTB dataset was used as the molecular input population
+for a dedicated DFT single-point production workflow.
 
-**Definition of the method, independent of whether a given job ran successfully:** r²SCAN-3c is a composite density-functional method combining the r²SCAN meta-generalized-gradient approximation with a **modified def2-mTZVPP triple-zeta orbital basis**, **D4 dispersion correction**, and **geometrical counterpoise correction (gCP)**. These components are bundled in ORCA's `r2SCAN-3c` keyword; the basis is part of the composite method and must **not** be confused with an independently selected `def2-TZVP` or `def2-TZVPP` basis. The precise ORCA program version and any additional input keywords remain unverified.
+Earlier r²SCAN-3c optimization scripts and benchmark calculations
+were retained as development records. The production protocol
+does not perform additional geometry optimization.
 
-**Method references:** Grimme S, Hansen A, Ehlert S, Mewes J-M. *r²SCAN-3c: A “Swiss army knife” composite electronic-structure method.* *J Chem Phys.* 2021;154:064103. doi: **10.1063/5.0040021**. ORCA manual, composite methods: https://orca-manual.mpi-muelheim.mpg.de/contents/modelchemistries/3cmethods.html (the consulted manual describes the standard composite formulation; the actual ORCA release used must be reported independently).
+### S8.5.1. Electronic-structure method
 
-At publication time, each confirmed DFT protocol must record the executed ORCA input and output, r²SCAN-3c keyword(s), **charge and spin multiplicity**, initial geometry, any solvation model and its solvent parameters, SCF settings/thresholds, optimization convergence parameters, number of CPU cores, memory requested, walltime, and any changes made for rescue attempts. No solvation model or grid/SCF setting is asserted in this draft without a verified `.inp` or `.out` file. Converged optimization is distinct from successful electronic energy evaluation and from demonstration of a vibrational minimum.
+DFT production calculations use ORCA 6.1.1 and the composite
+r²SCAN-3c method with its modified def2-mTZVPP basis,
+D4 dispersion correction and geometrical counterpoise correction
+(gCP).
+
+A conductor-like polarizable continuum model, CPCM(Water),
+represents aqueous solvation.
+
+The production input keywords are:
+
+`! r2SCAN-3c TightSCF CPCM(Water) SP`
+
+The molecular charge and spin multiplicity are obtained from
+the validated xTB release manifest. No independent alteration
+of the molecular geometry or protonation state is introduced.
+
+The method is described in Grimme S, Hansen A, Ehlert S,
+Mewes J-M. J Chem Phys. 2021;154:064103.
+doi: 10.1063/5.0040021.
+
+### S8.5.2. Production manifest and computational resources
+
+The frozen DFT production manifest contains 8,982 peptides,
+with atom counts ranging from 24 to 2,016.
+
+Computational resources were assigned according to molecular
+atom count:
+
+| Tier | Atoms | Peptides | MPI ranks | RAM (GiB) | Walltime |
+|---|---:|---:|---:|---:|---:|
+| S | <=250 | 2,675 | 8 | 32 | 2 h |
+| M | 251–450 | 4,871 | 16 | 64 | 4 h |
+| L | 451–650 | 1,072 | 16 | 96 | 8 h |
+| XL | 651–1,000 | 334 | 16 | 128 | 12 h |
+| XXL | >1,000 | 30 | 16 | 200 | 24 h |
+| Total | | 8,982 | | | |
+
+These allocations define the initial production configuration;
+resource requirements of the larger tiers remain subject to
+evaluation.
+
+ORCA MaxCore was assigned using approximately 75% of the
+requested memory divided by the number of MPI ranks.
+
+Production calculations are executed on the IBU pibu_el8
+partition using job-specific local scratch storage. Relevant
+outputs are copied to the central dataset after calculation.
+
+### S8.5.3. Calculation acceptance and provenance
+
+Each production task verifies the DFT manifest checksum,
+parent xTB manifest checksum, molecular atom count and input
+geometry SHA256 checksum before calculation.
+
+The automated single-point acceptance criteria include:
+
+- Successful ORCA process termination.
+- Explicit SCF convergence evidence.
+- Normal ORCA termination.
+- Finite final single-point energy.
+- Nonempty GBW wavefunction file.
+- Unchanged input geometry checksum.
+- Verified output-copy checksums.
+
+An internal timeout is configured 15 minutes before the
+allocated production walltime to allow output preservation.
+
+Successful calculations receive a DFT_SP_PASS status and
+a `_DFT_COMPLETE` marker. Unsuccessful calculations retain
+available diagnostic records and receive a DFT_SP_REVIEW
+status when the runner completes its failure-handling procedure.
+
+Each calculation attempt is stored separately to preserve
+the original execution history.
+
+The automated production acceptance criteria do not constitute
+a complete electronic-feature validation or independent
+wavefunction stability assessment.
+
+### S8.5.4. Initial production status (8 December 2026)
+
+The first S-tier production array, Slurm job 21908315,
+comprised 2,675 calculations.
+
+The concurrency limit was initially 16 tasks and was increased
+to 100 tasks after an initial execution and storage review.
+
+At completion, Slurm reported:
+
+| Execution status | Count |
+|---|---:|
+| COMPLETED | 2,616 |
+| FAILED | 59 |
+| Total | 2,675 |
+
+The initial successful execution rate was 97.79%.
+
+Internal timeout was established for the inspected failed
+calculation DBAASPR_1565, which had already reached SCF
+convergence before termination. The complete failure
+classification and final output audit remain pending.
+
+The remaining resource tiers, recovery calculations and
+electronic descriptor extraction are not yet reported as
+completed.
+
+Primary reproducibility records:
+
+- `src/qm/xTB_DFT_production/scripts/prepare_dft_production.py`
+- `src/qm/xTB_DFT_production/scripts/run_dft_single_point.py`
+- `src/qm/xTB_DFT_production/manifests/dft_production_manifest.csv`
+- `slurm/qm_dft_single_point_array.sh`
+- `dataset/dft/outputs/`
 
 ## S8.6. Frontier orbitals, electronic descriptors and cube representations
 
@@ -693,14 +930,14 @@ Timeout and memory-related failures are computational failure categories and mus
 | Quantum-chemical executables | Stand-alone xTB and ORCA-oriented scripts; ORCA-native xTB recovery | Job command / `.inp` / program banner |
 | Semiempirical Hamiltonian | GFN2-xTB verified for the audited AMD and ORCA recovery workflows; other branches require input-level verification | Actual xTB command or ORCA keyword/output |
 | xTB orbital basis | Conventional independent DFT Gaussian basis **not applicable** | xTB Hamiltonian documentation |
-| DFT model chemistry | r²SCAN-3c workflow script present | Executed ORCA `.inp` and `.out` |
+| DFT model chemistry | r²SCAN-3c single-point production | Executed ORCA `.inp` and `.out` |
 | r²SCAN-3c composite basis | **def2-mTZVPP**, intrinsic to standard r²SCAN-3c | Official ORCA composite-method manual |
 | r²SCAN-3c corrections | **D4** dispersion and **gCP**, intrinsic to standard method | ORCA manual and actual run banner |
 | Solvent and environment | ALPB(water) confirmed for documented GFN2 recovery branches; other branches require verification | `.inp`, `.out`, preparation scripts |
 | Total charge / multiplicity | **Must be verified per peptide** | Generated molecule/input and original chemistry |
 | SCF/optimization thresholds | Selected AMD: `--opt tight`; original ORCA recovery: `L-Opt LooseOpt`, `MaxIter 1800`; other settings require verification | `.inp`/`.out` and run scripts |
-| DFT/frequency/orbital success counts | **Not yet audited** | Output parsers and peptide-level status manifest |
-| xTB success counts | 48 selected AMD structures independently audited as PASS; ORCA864 execution reconciled but not comprehensively chemistry-QC verified | Input/output QC and collector results |
+| DFT/frequency/orbital success counts | S-tier: 2,616 completed, 59 failed; final feature QC pending | Output parsers and peptide-level status manifest |
+| xTB success counts | Final release: 8,982 selected chemistry-QC- and provenance-passing peptides | Input/output QC and collector results |
 | Hardware allocation for QM | IBU `pibu_el8` 8 CPUs per task for array `19516671` | Slurm `sacct`, batch scripts and node logs |
 
 **Interpretation:** This parameter register combines the original 12 October workflow snapshot with the independently audited recovery evidence frozen on **31 October 2026**. Exact program versions, method switches, convergence settings and final success numbers must be incorporated from source inputs and execution logs before it can serve as the final quantitative-chemistry methods record.
@@ -778,3 +1015,11 @@ The reproducibility package should include:
 ---
 
 **Manuscript readiness note (12 October 2026).** The final AF3 production inventory, confidence screen, backbone geometry screen, DSB topology screen and associated cohort counts are complete and documented. The structure-modelling training label join, AF3-GNN training, full quantum-chemical success audit and final homology-aware evaluation are not yet complete. The provenance ledger identifies the outstanding **exact computational parameters** needed to upgrade this working document to a final publication-ready Supplementary Methods section.
+
+**Release update (8 December 2026).** Global xTB chemistry QC,
+final conformer selection and dataset v1 export are complete.
+The DFT single-point production manifest is frozen and the
+initial S-tier array has completed. Final electronic-feature
+validation, remaining DFT tiers and recovery calculations,
+harmonized graph construction and definitive model evaluation
+remain outstanding.
