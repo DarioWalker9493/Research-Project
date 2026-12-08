@@ -152,3 +152,5 @@ src/qm/xTB_DFT_production/scripts/*.py.pre_loose_24h.bak
 # ============================================================================
 
 /dataset/
+
+/archive/
