@@ -1,0 +1,282 @@
+{
+  "exotic": {
+    "exotic6_preoptimization_review": 1,
+    "exotic6_preparation_pass": 5,
+    "historical_gnn_cohort": 43,
+    "historical_selected_candidate_records": 36,
+    "historical_selected_unique_peptides": 35,
+    "metal_exclusions": 2,
+    "original_candidate_records": 36,
+    "original_exotic_population": 57,
+    "recovery_candidate_records": 5
+  },
+  "frozen_evidence_cutoff": "2026-12-08",
+  "full_msa": {
+    "candidate_history_rows": 4332,
+    "final_release_peptides": 988,
+    "original_population": 1482,
+    "preparation_population": 1172,
+    "production_candidates": 1225,
+    "production_evidence_rows": 1110,
+    "production_peptides": 1161,
+    "stages": [
+      {
+        "local_result_statuses": {
+          "NO_RESULT_JSON": 1183,
+          "STARTED": 17,
+          "XTB_CONVERGED_CHEMISTRY_QC_PENDING": 12,
+          "XTB_FAIL_OR_REVIEW": 13
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_xtb_candidate_manifest_v1.csv",
+        "manifest_rows": 1225,
+        "method": "Standalone GFN2-xTB, ALPB water, tight optimization",
+        "new_successful_candidates": 12,
+        "stage": "ORIGINAL_XTB",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 12,
+        "successful_peptides": 10
+      },
+      {
+        "local_result_statuses": {
+          "NO_RESULT_JSON": 14,
+          "ORCA_CONVERGED_CHEMISTRY_QC_PENDING": 320,
+          "ORCA_FAIL_OR_REVIEW": 9,
+          "STARTED": 882
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_xtb_candidate_manifest_v1.csv",
+        "manifest_rows": 1225,
+        "method": "ORCA Native-GFN2-xTB, ALPB water, TightOpt",
+        "new_successful_candidates": 313,
+        "stage": "ORIGINAL_ORCA",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 320,
+        "successful_peptides": 289
+      },
+      {
+        "local_result_statuses": {
+          "NO_RESULT_JSON": 14,
+          "ORCA_CONVERGED_CHEMISTRY_QC_PENDING": 626,
+          "ORCA_FAIL_OR_REVIEW": 79,
+          "STARTED": 177
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_native_recovery_v1.csv",
+        "manifest_rows": 896,
+        "method": "Restart from available optimized or trajectory geometry",
+        "new_successful_candidates": 622,
+        "stage": "V1",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 626,
+        "successful_peptides": 603
+      },
+      {
+        "local_result_statuses": {
+          "ORCA_CONVERGED_CHEMISTRY_QC_PENDING": 72,
+          "ORCA_FAIL_OR_REVIEW": 120
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_native_recovery_v2.csv",
+        "manifest_rows": 192,
+        "method": "Continuation of interrupted TightOpt jobs",
+        "new_successful_candidates": 72,
+        "stage": "V2",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 72,
+        "successful_peptides": 72
+      },
+      {
+        "local_result_statuses": {
+          "ORCA_FAIL_OR_REVIEW": 82,
+          "STARTED": 2
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_scf_recovery_v3.csv",
+        "manifest_rows": 84,
+        "method": "VerySlowConv, modified xTB mixer and extended SCF",
+        "new_successful_candidates": 0,
+        "stage": "V3",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 0,
+        "successful_peptides": 0
+      },
+      {
+        "local_result_statuses": {
+          "ORCA_CONVERGED_CHEMISTRY_QC_PENDING": 2,
+          "STARTED": 1
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_geometry_recovery_v4.csv",
+        "manifest_rows": 3,
+        "method": "Cartesian TightOpt recovery",
+        "new_successful_candidates": 2,
+        "stage": "V4",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 2,
+        "successful_peptides": 2
+      },
+      {
+        "local_result_statuses": {
+          "STARTED": 4,
+          "XTB_FAIL_OR_REVIEW": 80
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_xtb_scf_recovery_v5.csv",
+        "manifest_rows": 84,
+        "method": "Standalone GFN2-xTB SCF recovery",
+        "new_successful_candidates": 0,
+        "stage": "V5",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 0,
+        "successful_peptides": 0
+      },
+      {
+        "local_result_statuses": {
+          "ORCA_CONVERGED_CHEMISTRY_QC_PENDING": 11,
+          "ORCA_FAIL_OR_REVIEW": 61
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_recovery_v6_1.csv",
+        "manifest_rows": 72,
+        "method": "Targeted geometric restart",
+        "new_successful_candidates": 11,
+        "stage": "V6.1",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 11,
+        "successful_peptides": 11
+      },
+      {
+        "local_result_statuses": {
+          "ORCA_CONVERGED_CHEMISTRY_QC_PENDING": 1,
+          "ORCA_FAIL_OR_REVIEW": 46,
+          "STARTED": 2
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_recovery_v6_2.csv",
+        "manifest_rows": 49,
+        "method": "ORCA SCF warmstart and targeted recovery",
+        "new_successful_candidates": 1,
+        "stage": "V6.2",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 1,
+        "successful_peptides": 1
+      },
+      {
+        "local_result_statuses": {
+          "XTB_FAIL_OR_REVIEW": 84
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_xtb_gfn0_recovery_v6_3.csv",
+        "manifest_rows": 84,
+        "method": "GFN0 preoptimization followed by GFN2 recovery",
+        "new_successful_candidates": 0,
+        "stage": "V6.3",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 0,
+        "successful_peptides": 0
+      },
+      {
+        "local_result_statuses": {
+          "STARTED": 3,
+          "XTB_FAIL_OR_REVIEW": 81
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_xtb_gfnff_recovery_v6_4.csv",
+        "manifest_rows": 84,
+        "method": "GFN-FF preoptimization followed by GFN2 recovery",
+        "new_successful_candidates": 0,
+        "stage": "V6.4",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 0,
+        "successful_peptides": 0
+      },
+      {
+        "local_result_statuses": {
+          "NO_RESULT_JSON": 90,
+          "ORCA_FAIL_OR_REVIEW": 25,
+          "STARTED": 16
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_gfnff_recovery_v7_1.csv",
+        "manifest_rows": 131,
+        "method": "GFN-FF geometry, ORCA LooseOpt and TightOpt",
+        "new_successful_candidates": 0,
+        "stage": "V7.1",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 0,
+        "successful_peptides": 0
+      },
+      {
+        "local_result_statuses": {
+          "ORCA_LOOSEOPT_CONVERGED_CHEMISTRY_QC_PENDING": 23,
+          "ORCA_LOOSEOPT_FAIL_OR_REVIEW": 108
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_gfnff_recovery_v7_1_1.csv",
+        "manifest_rows": 131,
+        "method": "GFN-FF FIRE followed by ORCA LooseOpt",
+        "new_successful_candidates": 23,
+        "stage": "V7.1.1",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 23,
+        "successful_peptides": 23
+      },
+      {
+        "local_result_statuses": {
+          "ORCA_LOOSEOPT_CONVERGED_CHEMISTRY_QC_PENDING": 43,
+          "ORCA_LOOSEOPT_FAIL_OR_REVIEW": 29
+        },
+        "manifest": "artifacts/qm_full_msa/full_msa_orca_recovery_v7_2.csv",
+        "manifest_rows": 72,
+        "method": "Direct LooseOpt, FIRE recovery and FIRE resume",
+        "new_successful_candidates": 43,
+        "stage": "V7.2",
+        "successes_outside_stage_manifest": 0,
+        "successful_candidates": 43,
+        "successful_peptides": 43
+      }
+    ],
+    "successful_candidates": 1099,
+    "successful_peptides": 1035
+  },
+  "global_release": {
+    "selected_peptides": 8982,
+    "version": "v1"
+  },
+  "limitations": [
+    "Frozen production evidence is not an exhaustive scheduler history.",
+    "Manifest membership does not prove execution.",
+    "Local result files may represent the latest surviving attempt.",
+    "Local result statuses do not change frozen production decisions.",
+    "Missing historical files do not establish calculation failure."
+  ],
+  "msa_free": {
+    "additional_success": 101,
+    "historical_remaining": 141,
+    "historical_success": 8482,
+    "original_population": 8623,
+    "remaining_group_counts": {
+      "act_amd": {
+        "population": 6,
+        "production_success": 6
+      },
+      "amd_only": {
+        "final_release": 20,
+        "population": 28,
+        "production_remaining": 8,
+        "production_success": 20
+      },
+      "exotic": {
+        "final_release": 34,
+        "population": 57,
+        "production_remaining": 22,
+        "production_success": 35
+      },
+      "n_acyl": {
+        "final_release": 1,
+        "population": 8,
+        "production_remaining": 4,
+        "production_success": 4
+      },
+      "unmodified": {
+        "final_release": 22,
+        "population": 42,
+        "production_remaining": 6,
+        "production_success": 36
+      }
+    },
+    "remaining_register_final_release": 77,
+    "remaining_without_production_success": 40,
+    "total_production_success": 8583
+  },
+  "previous_recovery_supplement": "2026-10-31",
+  "supplement_version": "v1"
+}
