@@ -648,7 +648,194 @@ establish the availability of validated quantum
 descriptors, DFT results, vibrational modes or
 a chemically correct atomic graph.
 
-### S8.4.8. Global production reconciliation and final chemistry QC
+### S8.4.8. Completion of the MSA-free recovery workflow
+
+The historical recovery inventory frozen on 31 October 2026
+recorded 8,482 successful calculations within the original
+8,623-peptide MSA-free production population.
+
+The remaining 141 peptides underwent additional targeted
+recovery, chemical preparation and production reconciliation.
+
+The subsequent global production audit established
+101 additional documented production successes.
+
+The final MSA-free technical production inventory therefore
+contained 8,583 successes and 40 unresolved cases.
+
+Rare terminal modifications were investigated through
+dedicated chemistry audits, explicitly defined molecular
+structures, stereochemical validation and targeted geometry
+recovery.
+
+The original 57-peptide exotic inventory was reduced to
+43 peptides within the historical GNN cohort. Two additional
+metal-containing peptides were excluded from the metal-free
+atomistic QM preparation scope.
+
+Dedicated preparation procedures were developed for
+rare terminal chemistries, including ester and
+N-methylamide modifications.
+
+Independent preparation checks and post-optimization
+chemistry checks were treated as separate acceptance stages.
+
+The later Exotic6 preparation audit identified five
+independent preparation-QC passes and one structure
+permitted only for preoptimization.
+
+The Exotic41 post-optimization audit preserved original,
+recovered and historically selected candidate records.
+
+The final release subsequently required reconciliation
+against the global chemistry and provenance criteria.
+
+Detailed procedures, historical counts and individual
+recovery decisions are documented in:
+
+[Supplement: Final MSA-free Recovery](supplements/qm_full_msa_recovery_20261208/SUPPLEMENT_MSA_FREE_COMPLETION.md).
+
+### S8.4.9. Full-MSA chemically explicit molecular preparation
+
+The original Full-MSA structural group contained 1,482
+peptides.
+
+A restricted molecular-preparation population was established
+for 1,022 unmodified and 150 terminally modified peptides.
+
+The initial unmodified preparation screen differentiated
+942 clash-screen-clean structures, 41 contact reviews,
+38 severe-structure reviews and one isolated terminal
+OXT defect.
+
+All 942 initial clash-screen-clean structures passed
+independent chemistry QC.
+
+The severe-clash recovery workflow used disulfide-aware
+torsional sampling around graph-bridge bonds.
+
+Alternative conformers were subjected to two-stage
+restrained OpenMM minimization using AMBER14-all and
+implicit GBN2 solvent.
+
+The documented positional restraint strengths were
+2,000 and 300 kJ/mol/nm^2.
+
+Additional recovery procedures addressed initially
+unprepared terminal geometries, nonbonded contacts and
+the isolated OXT defect.
+
+The consolidated unmodified population contained
+1,017 independent chemistry-QC passes, of which 1,012
+also passed the preparation-level release criteria.
+
+Five preparation-displacement reviews and five unresolved
+severe-structure cases were withheld.
+
+The terminally modified cohort comprised seven terminal
+chemistry combinations.
+
+Of 150 peptides, 132 initially passed independent
+preparation QC and 17 required targeted geometry recovery.
+
+The PEG 5000 peptide DBAASPR_16474 was withheld because
+its source annotation did not uniquely define an
+atomistic molecular structure.
+
+All 17 terminal geometry-review cases subsequently
+passed the independent recovery QC.
+
+The resulting production-input population contained
+1,161 unique peptides and 1,225 candidate conformers,
+including 32 peptides represented by three conformers each.
+
+The complete molecular-preparation chronology and
+independent QC evidence are documented in:
+
+[Supplement: Full-MSA Molecular Preparation](supplements/qm_full_msa_recovery_20261208/SUPPLEMENT_FULL_MSA_PREPARATION.md).
+
+### S8.4.10. Full-MSA GFN2-xTB production and recovery
+
+The Full-MSA production workflow used standalone GFN2-xTB
+and ORCA-native GFN2-xTB with ALPB aqueous solvation.
+
+Initial production and subsequent recovery stages were
+represented by frozen candidate manifests.
+
+Recovery procedures investigated:
+
+- Geometry restarts from interrupted calculations.
+- Extended and modified SCF convergence procedures.
+- Cartesian geometry optimization.
+- Standalone GFN2-xTB electronic recovery.
+- GFN0-assisted preoptimization.
+- GFN-FF-assisted preoptimization.
+- FIRE geometry relaxation.
+- Targeted ORCA LooseOpt recovery.
+
+GFN0 and GFN-FF structures were treated as intermediate
+recovery geometries rather than final GFN2-xTB results.
+
+The final recovery versions v7.1.1 and v7.2 used
+GFN2-xTB LooseOpt where specified by the respective
+recovery protocols.
+
+The frozen Full-MSA technical production audit recorded:
+
+| Production or recovery stage | Successful candidates | Additional successful candidates |
+|---|---:|---:|
+| Original standalone xTB | 12 | 12 |
+| Original ORCA-native xTB | 320 | 313 |
+| Recovery v1 | 626 | 622 |
+| Recovery v2 | 72 | 72 |
+| Recovery v3 | 0 | 0 |
+| Recovery v4 | 2 | 2 |
+| Recovery v5 | 0 | 0 |
+| Recovery v6.1 | 11 | 11 |
+| Recovery v6.2 | 1 | 1 |
+| Recovery v6.3 | 0 | 0 |
+| Recovery v6.4 | 0 | 0 |
+| Recovery v7.1 | 0 | 0 |
+| Recovery v7.1.1 | 23 | 23 |
+| Recovery v7.2 | 43 | 43 |
+| Deduplicated total | | 1,099 |
+
+The successful candidate population represented 1,035
+unique peptides.
+
+The frozen audit recorded 126 candidates and 126 peptides
+without documented production success.
+
+Production success was not interpreted as final
+chemistry acceptance.
+
+The recovery history and preparation records were
+reconciled with the later global chemistry-QC and
+conformer-selection decisions.
+
+The full supplement preserves:
+
+- All 1,482 original Full-MSA peptide identifiers.
+- All 1,225 original production candidates.
+- Historical recovery-manifest memberships.
+- Available calculation-result records.
+- Frozen production-success evidence.
+- Global chemistry-QC decisions.
+- Final dataset-release selections.
+
+A recovery-manifest entry was distinguished from a
+documented calculation execution or successful result.
+
+The supplementary registers do not claim exhaustive
+reconstruction of every historical SLURM submission
+where individual execution records are unavailable.
+
+Detailed recovery methodology and candidate-level
+results are documented in:
+
+[Supplement: Full-MSA xTB Production and Recovery](supplements/qm_full_msa_recovery_20261208/SUPPLEMENT_FULL_MSA_RECOVERY.md).
+
+### S8.4.11. Global production reconciliation and final chemistry QC
 
 The final semiempirical production inventory was reconciled across
 the original standalone xTB calculations, ORCA-native GFN2-xTB
@@ -692,7 +879,7 @@ maintained in:
 - `artifacts/qm_global/global_qc_v1/`
 - `artifacts/qm_global/opened_cycle_audit_v1/`
 
-### S8.4.9. Final conformer selection
+### S8.4.12. Final conformer selection
 
 Eligibility for final release required both AF3 SCREEN_PASS
 status and at least one chemistry-QC-passing xTB geometry.
@@ -717,7 +904,7 @@ as interchangeable conformational ranking criteria.
 
 The final selected cohort comprised 8,982 unique peptides.
 
-### S8.4.10. Final xTB dataset release
+### S8.4.13. Final xTB dataset release
 
 The final population was frozen as dataset version v1 on
 8 December 2026.
@@ -732,6 +919,37 @@ The final population was frozen as dataset version v1 on
 | After exclusion of unsupported disulfide topology | 9,147 |
 | After remaining chemistry-QC exclusions | 8,983 |
 | After unresolved stereochemistry exclusion | 8,982 |
+
+### Final release composition by structural cohort
+
+| Selection stage | MSA-free | Full-MSA |
+|---|---:|---:|
+| Original structural population | 8,623 | 1,482 |
+| xTB production population | 8,623 | 1,161 |
+| Documented production success | 8,583 | 1,035 |
+| Final xTB dataset release | 7,994 | 988 |
+| Original cohort coverage | 92.71% | 66.67% |
+
+The final dataset therefore contains 7,994 MSA-free
+and 988 Full-MSA peptides.
+
+Of the 141 unresolved MSA-free peptides recorded in the
+historical recovery inventory, 101 subsequently achieved
+documented production success and 77 were included
+in the final xTB release.
+
+| Historical recovery group | Population | Production success | Final release |
+|---|---:|---:|---:|
+| ACT + AMD | 6 | 6 | 0 |
+| AMD only | 28 | 20 | 20 |
+| Exotic | 57 | 35 | 34 |
+| N-acyl | 8 | 4 | 1 |
+| Unmodified | 42 | 36 | 22 |
+| Total | 141 | 101 | 77 |
+
+These differences reflect the combined effect of structural
+screening, chemical eligibility, optimization convergence,
+opened-cycle exclusions and final provenance requirements.
 
 All 8,982 selected geometries passed the final provenance audit.
 
