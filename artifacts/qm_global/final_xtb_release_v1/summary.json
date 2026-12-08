@@ -1,0 +1,13 @@
+{
+  "dataset_version": "v1",
+  "original_population": 10354,
+  "af3_screen_pass_required": true,
+  "opened_cycles_excluded": true,
+  "selected_peptides": 8982,
+  "unspecified_stereochemistry_hold": [
+    "DBAASPS_24572"
+  ],
+  "global_qc_sha256": "6f56f991067a06aa3cb59ef750ee983e83ad3d70aa080832edd2e131f15cbcdb",
+  "exporter_sha256": "8535333b122b6718b893ffe94c0bc6e91832ab720cf2cfff9fea03a14bd9f269",
+  "further_xtb_recovery": false
+}
