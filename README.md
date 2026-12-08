@@ -922,6 +922,12 @@ Research-Project/
 │   └── supplements/
 │
 ├── slurm/
+│   ├── af3/
+│   ├── xtb/
+│   ├── dft/
+│   ├── sequence/
+│   └── gnn/
+│
 ├── logs/
 ├── notebooks/
 ├── results/
@@ -942,6 +948,29 @@ It is excluded from Git and retained on HPC storage.
 The corresponding release manifests, quality-control
 records, checksum inventories, calculation scripts and
 scientific documentation are version-controlled.
+
+---
+
+### SLURM workflows
+
+HPC submission scripts are organised by computational workflow:
+
+| Directory | Purpose |
+|---|---|
+| `slurm/af3/` | AlphaFold 3 inference and structural QC |
+| `slurm/xtb/` | Molecular preparation, xTB production, recovery and chemistry QC |
+| `slurm/dft/` | Density-functional theory calculations |
+| `slurm/sequence/` | Sequence-based modelling and evaluation |
+| `slurm/gnn/` | Graph construction, GNN training and evaluation |
+
+Submission commands are executed from the repository root
+unless explicitly specified otherwise.
+
+Historical workflow paths are preserved in the Git tag
+`pre-slurm-restructure-20261208`.
+
+Historical calculation records, manifests and checksum
+inventories retain their original contents.
 
 ---
 
