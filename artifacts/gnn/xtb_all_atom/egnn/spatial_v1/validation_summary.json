@@ -1,0 +1,76 @@
+{
+  "architecture": "xTB-AllAtom-EGNN-v1",
+  "graph_mode": "spatial",
+  "pilot": false,
+  "train_observations": 27899,
+  "validation_observations": 3351,
+  "num_seeds": 5,
+  "mean_validation_mae": 0.5117467641830444,
+  "sd_validation_mae_across_seeds": 0.004306936247309481,
+  "student_t_95_ci_mean_validation_mae": [
+    0.5063989965022014,
+    0.5170945318638874
+  ],
+  "ensemble_validation_metrics": {
+    "mae": 0.5028760718271637,
+    "rmse": 0.6373271238099931,
+    "r2": 0.15136155323851708,
+    "spearman": 0.34999736502659434
+  },
+  "test_evaluated": false,
+  "metadata": {
+    "graph_sha256": "46ee9bbe0e083d6061e3a70e81940849fb800a15b34a95c41758ec0ae61b136d",
+    "graph_summary_sha256": "629dd2bd1f054333cfced29f4a936fac1fd17a1aa49495c743f0c766d8bb9955",
+    "labels_sha256": "86325c4225452b041db9ec8cb672df22febc61ad73b350f3a9f5bb4e57c0f5eb",
+    "graph_summary": {
+      "dataset_version": "v1",
+      "release_population": 8982,
+      "pilot_population": 8982,
+      "counts": {
+        "REFERENCE_TOPOLOGY": 8948,
+        "INDEPENDENT_REFERENCE": 32,
+        "REFERENCE_SDF": 2
+      },
+      "manifest_sha256": "7e3d79f61e1e719e9165f79ed85b7f7248493a7229bfc06158f0e4398dea5f54",
+      "cutoff_angstrom": 5.0,
+      "max_spatial_neighbours": 32,
+      "qm_features": false,
+      "labels_loaded": false,
+      "mode": "production",
+      "independent_reference_sha256": "78467746fed91c60671f32ea9ce38c08035c86261c49ee624fed7210ad5c366a",
+      "builder_sha256": "97779377a72195f6018a95beff042678950deea4c74cc44aea05eeec898ef70d",
+      "successful_graphs": 8982,
+      "production_ready": true,
+      "dataset_modified": false
+    },
+    "split_coverage": {
+      "train": {
+        "original_observations": 29559,
+        "eligible_observations": 27899,
+        "excluded_observations": 1660,
+        "original_peptides": 7661,
+        "eligible_peptides": 7191,
+        "excluded_peptides": 470
+      },
+      "validation": {
+        "original_observations": 3534,
+        "eligible_observations": 3351,
+        "excluded_observations": 183,
+        "original_peptides": 957,
+        "eligible_peptides": 898,
+        "excluded_peptides": 59
+      },
+      "test": {
+        "original_observations": 3728,
+        "eligible_observations": 3496,
+        "excluded_observations": 232,
+        "original_peptides": 958,
+        "eligible_peptides": 893,
+        "excluded_peptides": 65
+      }
+    },
+    "loaded_unique_graphs": 8089,
+    "test_evaluated": false
+  },
+  "note": "Five-seed interval quantifies seed variability, not population uncertainty; hyperparameter selection on validation can cause optimism."
+}
