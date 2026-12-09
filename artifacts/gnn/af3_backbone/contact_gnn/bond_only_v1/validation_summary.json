@@ -1,0 +1,70 @@
+{
+  "architecture": "AF3-Backbone-Contact-GNN-v1",
+  "graph_mode": "bond_only",
+  "pilot": false,
+  "train_observations": 29559,
+  "validation_observations": 3534,
+  "num_seeds": 5,
+  "mean_validation_mae": 0.4661983370780945,
+  "sd_validation_mae_across_seeds": 0.024542485795733225,
+  "student_t_95_ci_mean_validation_mae": [
+    0.4357248160391053,
+    0.4966718581170837
+  ],
+  "student_t_ci_assumption": "Independence and approximate normality of seed-level MAEs; same fixed validation set",
+  "ensemble_validation_metrics": {
+    "mae": 0.43679523748746074,
+    "rmse": 0.5633937552743731,
+    "r2": 0.33854185197274267,
+    "spearman": 0.5588756285505888
+  },
+  "test_evaluated": false,
+  "note": "Variation over training seeds is not a confidence interval for peptide-population generalization; validation-selected epochs may be optimistic",
+  "metadata": {
+    "graph_sha256": "11625a9493df55bd366fbaa2fbfdcc5d69fdb9ef9702a81817430c0317d68e14",
+    "labels_sha256": "86325c4225452b041db9ec8cb672df22febc61ad73b350f3a9f5bb4e57c0f5eb",
+    "graph_summary": {
+      "graph_schema_version": 1,
+      "description": "Atom-level backbone N, CA, C, O, fixed residue-major ordering",
+      "full_production": true,
+      "unique_peptide_graphs": 9576,
+      "af3_group_counts": {
+        "disulfide": 1173,
+        "simple_backbone_terminal_modified": 4803,
+        "simple_backbone_unmodified": 3600
+      },
+      "total_residues": 182834,
+      "total_nodes": 731336,
+      "total_directed_edges": 6675646,
+      "directed_covalent_edges": 1443520,
+      "directed_spatial_edges": 5232126,
+      "node_order": "For each residue: N, CA, C, O",
+      "atom_type_alphabet": [
+        "N",
+        "CA",
+        "C",
+        "O"
+      ],
+      "edge_type_alphabet": [
+        "N-CA_cov",
+        "CA-C_cov",
+        "C-O_cov",
+        "C(i)-N(i+1)_cov",
+        "nonlocal_spatial_contact"
+      ],
+      "bond_only_graph_mode": "edge_type < 4",
+      "spatial_graph_mode": "all edges (edge_type <= 4)",
+      "spatial_cutoff_angstrom": 5.0,
+      "spatial_contacts_restriction": "Only atom pairs from residue indices separated by > 1",
+      "max_ca_coordinate_difference_from_frozen_archive_angstrom": 0.0,
+      "disulfide_sg_sg_edges_included": false,
+      "terminal_modification_atoms_included": false,
+      "labels_or_split_in_graph_archive": false,
+      "source_manifest_sha256": "d0ccea69251026c7ca32775d366c193b8b515f0dfa7128b5a13c54adced00541",
+      "source_selected_sha256": "d7c7032ceb72b1f51c37c2ea50e5171be3a52935e175a4a9c712de1a99c81988",
+      "source_ca_graph_sha256": "f71ae5ba8bf2ebc205a6ffb111ca3ac2656e726dc4023a8e60a626e7aaa0c31f",
+      "output_sha256": "11625a9493df55bd366fbaa2fbfdcc5d69fdb9ef9702a81817430c0317d68e14",
+      "notes": "Only AF3-computed backbone atoms, not side chains; terminally modified sequences remain backbone approximations."
+    }
+  }
+}

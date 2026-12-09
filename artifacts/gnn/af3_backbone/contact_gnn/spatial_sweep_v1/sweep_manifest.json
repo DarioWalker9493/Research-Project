@@ -1,0 +1,17 @@
+{
+  "file_sha256": {
+    "model_script": "80f6170b454d9608d51515cbee550deaad834f8e0090452a94f4b83a63d33cfb",
+    "sweep_script": "99400ae5b70ac32f91dffd9f3ed46d99fe2643de7a66455c3ef19591005e0550",
+    "train_script": "c7e7322a011790857212876160cfe8d9082ade683221d5f163cf94f2637859d6"
+  },
+  "final_epochs": 150,
+  "final_patience": 20,
+  "global_trials": 180,
+  "graph_mode": "spatial",
+  "local_trials": 80,
+  "screen_epochs": 70,
+  "screen_patience": 10,
+  "search_seed": 2026,
+  "sweep_version": "backbone_contact_v1",
+  "top_k": 6
+}

@@ -1,0 +1,28 @@
+{
+  "labels": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_ca/af3_ca_mic_screen_pass.csv",
+  "graphs": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/backbone_graphs.npz",
+  "graph_summary": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/backbone_graph_summary.json",
+  "output": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/contact_gnn/spatial_sweep_v1/final_five_seeds/G0006",
+  "graph_mode": "spatial",
+  "device": "cuda",
+  "epochs": 150,
+  "patience": 20,
+  "batch_size": 128,
+  "width": 192,
+  "layers": 2,
+  "dropout": 0.16935,
+  "lr": 0.000935402,
+  "weight_decay": 1.47397e-05,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "pilot": false,
+  "graph_sha256": "11625a9493df55bd366fbaa2fbfdcc5d69fdb9ef9702a81817430c0317d68e14",
+  "labels_sha256": "86325c4225452b041db9ec8cb672df22febc61ad73b350f3a9f5bb4e57c0f5eb",
+  "torch_version": "2.6.0+cu124",
+  "cuda_device_name": "NVIDIA H100 NVL"
+}
