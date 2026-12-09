@@ -1,0 +1,29 @@
+{
+  "best": {
+    "batch_size": 32,
+    "coord_step": 0.25,
+    "directory": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/egnn/bond_only_sweep_v1/final_five_seeds/G0000",
+    "dropout": 0.15,
+    "ensemble_val_mae": 0.4048394468100402,
+    "ensemble_val_r2": 0.40376768932713036,
+    "ensemble_val_rmse": 0.5348950726709661,
+    "ensemble_val_spearman": 0.6101902835537362,
+    "layers": 3,
+    "lr": 0.001,
+    "mean_seed_val_mae": 0.43409799933433535,
+    "screen_mae_seed42": 0.43388575315475464,
+    "sd_seed_val_mae": 0.004324691090911904,
+    "stage1_rank": 2,
+    "trial_id": "G0000",
+    "weight_decay": 0.0001,
+    "width": 128
+  },
+  "hours_used": 8.82442311204362,
+  "important": "Many validation comparisons cause selection optimism. Report final generalization only on a held-out peptide-disjoint test set after freezing the configuration.",
+  "n_final_complete": 6,
+  "n_final_planned": 6,
+  "n_screen_successful": 62,
+  "selection_metric": "ensemble_validation_mae",
+  "status": "finished",
+  "test_evaluated": false
+}

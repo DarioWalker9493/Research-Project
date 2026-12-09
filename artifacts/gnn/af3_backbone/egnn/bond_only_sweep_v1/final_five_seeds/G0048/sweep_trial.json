@@ -1,0 +1,51 @@
+{
+  "command": [
+    "/storage/homefs/dw18d007/conda-envs/research-project/bin/python",
+    "/storage/homefs/dw18d007/Research-Project/src/gnn/training/train_backbone_egnn.py",
+    "--device",
+    "cuda",
+    "--graph-mode",
+    "bond_only",
+    "--output",
+    "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/egnn/bond_only_sweep_v1/final_five_seeds/G0048",
+    "--epochs",
+    "160",
+    "--patience",
+    "20",
+    "--width",
+    "192",
+    "--layers",
+    "3",
+    "--batch-size",
+    "32",
+    "--dropout",
+    "0.10972",
+    "--lr",
+    "0.00016467",
+    "--weight-decay",
+    "0.0007397195",
+    "--coord-step",
+    "0.2936",
+    "--seeds",
+    "42",
+    "123",
+    "456",
+    "789",
+    "2026"
+  ],
+  "kind": "five_seeds",
+  "trial": {
+    "config": {
+      "batch_size": 32,
+      "coord_step": 0.2936,
+      "dropout": 0.10972,
+      "layers": 3,
+      "lr": 0.00016467,
+      "weight_decay": 0.0007397195,
+      "width": 192
+    },
+    "rank_stage1": 5,
+    "trial_id": "G0048",
+    "validation_mae_seed42": 0.43503424525260925
+  }
+}

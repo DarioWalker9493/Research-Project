@@ -1,0 +1,32 @@
+{
+  "labels": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_ca/af3_ca_mic_screen_pass.csv",
+  "graphs": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/backbone_graphs.npz",
+  "graph_summary": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/backbone_graph_summary.json",
+  "output": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/egnn/spatial_sweep_v1/final_five_seeds/G0050",
+  "graph_mode": "spatial",
+  "device": "cuda",
+  "epochs": 160,
+  "patience": 20,
+  "batch_size": 64,
+  "width": 192,
+  "layers": 4,
+  "dropout": 0.09269,
+  "coord_step": 0.13069,
+  "n_rbf": 16,
+  "rbf_max": 6.0,
+  "lr": 0.00117451,
+  "weight_decay": 2.2792e-06,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "pilot": false,
+  "torch_version": "2.6.0+cu124",
+  "graph_sha256": "11625a9493df55bd366fbaa2fbfdcc5d69fdb9ef9702a81817430c0317d68e14",
+  "labels_sha256": "86325c4225452b041db9ec8cb672df22febc61ad73b350f3a9f5bb4e57c0f5eb",
+  "architecture": "AF3-Backbone-EGNN-v1",
+  "test_evaluated": false
+}

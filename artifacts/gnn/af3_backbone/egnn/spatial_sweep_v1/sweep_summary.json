@@ -1,0 +1,29 @@
+{
+  "best": {
+    "batch_size": 32,
+    "coord_step": 0.18969,
+    "directory": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_backbone/egnn/spatial_sweep_v1/final_five_seeds/G0059",
+    "dropout": 0.09392,
+    "ensemble_val_mae": 0.3970880221122359,
+    "ensemble_val_r2": 0.41147569087614555,
+    "ensemble_val_rmse": 0.5314263037858075,
+    "ensemble_val_spearman": 0.6209170458020752,
+    "layers": 2,
+    "lr": 0.000538388,
+    "mean_seed_val_mae": 0.4356300890445709,
+    "screen_mae_seed42": 0.4335027039051056,
+    "sd_seed_val_mae": 0.005379530909420701,
+    "stage1_rank": 1,
+    "trial_id": "G0059",
+    "weight_decay": 0.0001548679,
+    "width": 256
+  },
+  "hours_used": 8.944440461694418,
+  "important": "Many validation comparisons cause selection optimism. Report final generalization only on a held-out peptide-disjoint test set after freezing the configuration.",
+  "n_final_complete": 6,
+  "n_final_planned": 6,
+  "n_screen_successful": 60,
+  "selection_metric": "ensemble_validation_mae",
+  "status": "finished",
+  "test_evaluated": false
+}
