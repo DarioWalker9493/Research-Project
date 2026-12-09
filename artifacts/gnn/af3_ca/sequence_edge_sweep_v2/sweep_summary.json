@@ -1,0 +1,28 @@
+{
+  "best": {
+    "batch_size": 64,
+    "directory": "/storage/homefs/dw18d007/Research-Project/artifacts/gnn/af3_ca/sequence_edge_sweep_v2/final_five_seeds/L0003",
+    "dropout": 0.1263,
+    "ensemble_val_mae": 0.3930349927451551,
+    "ensemble_val_r2": 0.43438037587416634,
+    "ensemble_val_rmse": 0.5209824311578897,
+    "ensemble_val_spearman": 0.6415917606308209,
+    "layers": 2,
+    "lr": 0.001424581,
+    "mean_seed_val_mae": 0.4297719120979309,
+    "screen_mae_seed42": 0.4316907823085785,
+    "sd_seed_val_mae": 0.002083845421492801,
+    "stage1_rank": 6,
+    "trial_id": "L0003",
+    "weight_decay": 0.0046434497,
+    "width": 256
+  },
+  "hours_used": 10.342465694754177,
+  "important": "Many validation comparisons cause selection optimism. Report final generalization only on a held-out peptide-disjoint test set after freezing the configuration.",
+  "n_final_complete": 10,
+  "n_final_planned": 10,
+  "n_screen_successful": 234,
+  "selection_metric": "ensemble_validation_mae",
+  "status": "finished",
+  "test_evaluated": false
+}

@@ -1,0 +1,1562 @@
+[
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.23937,
+      "layers": 2,
+      "lr": 0.001200121,
+      "weight_decay": 0.0091702679,
+      "width": 256
+    },
+    "parent": "G0059",
+    "phase": "local",
+    "trial_id": "L0000"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.12871,
+      "layers": 5,
+      "lr": 0.002147509,
+      "weight_decay": 0.0003487218,
+      "width": 256
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0001"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.22269,
+      "layers": 5,
+      "lr": 0.001107432,
+      "weight_decay": 0.000108102,
+      "width": 192
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0002"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.28845,
+      "layers": 3,
+      "lr": 0.001594412,
+      "weight_decay": 0.0001785174,
+      "width": 256
+    },
+    "parent": "G0186",
+    "phase": "local",
+    "trial_id": "L0003"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.30963,
+      "layers": 5,
+      "lr": 0.003539424,
+      "weight_decay": 5.13755e-05,
+      "width": 96
+    },
+    "parent": "G0077",
+    "phase": "local",
+    "trial_id": "L0004"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.12233,
+      "layers": 4,
+      "lr": 0.001044764,
+      "weight_decay": 3.87079e-05,
+      "width": 256
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0005"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.21437,
+      "layers": 4,
+      "lr": 0.000311307,
+      "weight_decay": 0.0017754531,
+      "width": 256
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0006"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.24208,
+      "layers": 3,
+      "lr": 0.000345592,
+      "weight_decay": 0.0001305121,
+      "width": 128
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0007"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.15589,
+      "layers": 4,
+      "lr": 0.0001,
+      "weight_decay": 2.6521e-06,
+      "width": 192
+    },
+    "parent": "G0036",
+    "phase": "local",
+    "trial_id": "L0008"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.07137,
+      "layers": 2,
+      "lr": 0.000669584,
+      "weight_decay": 0.0225541094,
+      "width": 192
+    },
+    "parent": "G0022",
+    "phase": "local",
+    "trial_id": "L0009"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.10608,
+      "layers": 4,
+      "lr": 0.001731605,
+      "weight_decay": 0.006034346,
+      "width": 256
+    },
+    "parent": "G0105",
+    "phase": "local",
+    "trial_id": "L0010"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.13764,
+      "layers": 2,
+      "lr": 0.000626083,
+      "weight_decay": 0.0015871967,
+      "width": 256
+    },
+    "parent": "G0025",
+    "phase": "local",
+    "trial_id": "L0011"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.23142,
+      "layers": 3,
+      "lr": 0.000511008,
+      "weight_decay": 0.0008572222,
+      "width": 192
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0012"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.39591,
+      "layers": 5,
+      "lr": 0.00203815,
+      "weight_decay": 2.33168e-05,
+      "width": 96
+    },
+    "parent": "G0077",
+    "phase": "local",
+    "trial_id": "L0013"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.31054,
+      "layers": 3,
+      "lr": 0.004351941,
+      "weight_decay": 0.0003627116,
+      "width": 192
+    },
+    "parent": "G0009",
+    "phase": "local",
+    "trial_id": "L0014"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.12919,
+      "layers": 5,
+      "lr": 0.000981937,
+      "weight_decay": 0.0004579897,
+      "width": 192
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0015"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.31112,
+      "layers": 3,
+      "lr": 0.000628683,
+      "weight_decay": 0.0060566676,
+      "width": 256
+    },
+    "parent": "G0059",
+    "phase": "local",
+    "trial_id": "L0016"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.11753,
+      "layers": 3,
+      "lr": 0.000213896,
+      "weight_decay": 6.7049e-06,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0017"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.20956,
+      "layers": 4,
+      "lr": 0.004282478,
+      "weight_decay": 1.4372e-05,
+      "width": 128
+    },
+    "parent": "G0107",
+    "phase": "local",
+    "trial_id": "L0018"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.000223783,
+      "weight_decay": 1.04965e-05,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0019"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.30324,
+      "layers": 2,
+      "lr": 0.00205132,
+      "weight_decay": 0.0042806992,
+      "width": 256
+    },
+    "parent": "G0078",
+    "phase": "local",
+    "trial_id": "L0020"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.03,
+      "layers": 5,
+      "lr": 0.000688913,
+      "weight_decay": 2.09094e-05,
+      "width": 256
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0021"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.34876,
+      "layers": 5,
+      "lr": 0.00046061,
+      "weight_decay": 7.8597e-05,
+      "width": 64
+    },
+    "parent": "G0077",
+    "phase": "local",
+    "trial_id": "L0022"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.24428,
+      "layers": 4,
+      "lr": 0.00119707,
+      "weight_decay": 4.3203e-06,
+      "width": 256
+    },
+    "parent": "G0107",
+    "phase": "local",
+    "trial_id": "L0023"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.001642926,
+      "weight_decay": 0.0002723037,
+      "width": 128
+    },
+    "parent": "G0105",
+    "phase": "local",
+    "trial_id": "L0024"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.24289,
+      "layers": 3,
+      "lr": 0.000429219,
+      "weight_decay": 0.0125871915,
+      "width": 128
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0025"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.08918,
+      "layers": 3,
+      "lr": 0.000273496,
+      "weight_decay": 2.6457e-06,
+      "width": 192
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0026"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.005431645,
+      "weight_decay": 0.0192816776,
+      "width": 96
+    },
+    "parent": "G0093",
+    "phase": "local",
+    "trial_id": "L0027"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.30029,
+      "layers": 3,
+      "lr": 0.000740024,
+      "weight_decay": 0.0001095511,
+      "width": 192
+    },
+    "parent": "G0170",
+    "phase": "local",
+    "trial_id": "L0028"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.03,
+      "layers": 3,
+      "lr": 0.001265562,
+      "weight_decay": 2.0202e-06,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0029"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.3009,
+      "layers": 2,
+      "lr": 0.000946253,
+      "weight_decay": 0.025,
+      "width": 256
+    },
+    "parent": "G0059",
+    "phase": "local",
+    "trial_id": "L0030"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.1815,
+      "layers": 5,
+      "lr": 0.000364055,
+      "weight_decay": 7.3607e-06,
+      "width": 256
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0031"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.31309,
+      "layers": 2,
+      "lr": 0.000819943,
+      "weight_decay": 0.001540428,
+      "width": 256
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0032"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.21415,
+      "layers": 4,
+      "lr": 0.000895711,
+      "weight_decay": 9.95719e-05,
+      "width": 192
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0033"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.10037,
+      "layers": 4,
+      "lr": 0.000411139,
+      "weight_decay": 6.2849e-06,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0034"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.000512488,
+      "weight_decay": 2.424e-07,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0035"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.03516,
+      "layers": 2,
+      "lr": 0.001690986,
+      "weight_decay": 0.0038224663,
+      "width": 64
+    },
+    "parent": "G0093",
+    "phase": "local",
+    "trial_id": "L0036"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.28698,
+      "layers": 3,
+      "lr": 0.00144659,
+      "weight_decay": 0.0003152883,
+      "width": 256
+    },
+    "parent": "G0078",
+    "phase": "local",
+    "trial_id": "L0037"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.31511,
+      "layers": 5,
+      "lr": 0.000589199,
+      "weight_decay": 0.0002151112,
+      "width": 256
+    },
+    "parent": "G0186",
+    "phase": "local",
+    "trial_id": "L0038"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.25735,
+      "layers": 5,
+      "lr": 0.000186855,
+      "weight_decay": 0.00104046,
+      "width": 192
+    },
+    "parent": "G0172",
+    "phase": "local",
+    "trial_id": "L0039"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.29122,
+      "layers": 4,
+      "lr": 0.000974007,
+      "weight_decay": 1.14865e-05,
+      "width": 192
+    },
+    "parent": "G0146",
+    "phase": "local",
+    "trial_id": "L0040"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.32204,
+      "layers": 4,
+      "lr": 0.000213352,
+      "weight_decay": 0.0020190218,
+      "width": 256
+    },
+    "parent": "G0172",
+    "phase": "local",
+    "trial_id": "L0041"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.25706,
+      "layers": 2,
+      "lr": 0.001029612,
+      "weight_decay": 3.7528e-06,
+      "width": 192
+    },
+    "parent": "G0107",
+    "phase": "local",
+    "trial_id": "L0042"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.17465,
+      "layers": 5,
+      "lr": 0.000667837,
+      "weight_decay": 5.85244e-05,
+      "width": 192
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0043"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.000147504,
+      "weight_decay": 1.0792e-06,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0044"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.07709,
+      "layers": 4,
+      "lr": 0.002393074,
+      "weight_decay": 9.74033e-05,
+      "width": 96
+    },
+    "parent": "G0185",
+    "phase": "local",
+    "trial_id": "L0045"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.000850618,
+      "weight_decay": 0.0045781038,
+      "width": 256
+    },
+    "parent": "G0022",
+    "phase": "local",
+    "trial_id": "L0046"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.3648,
+      "layers": 5,
+      "lr": 0.001242085,
+      "weight_decay": 2.28399e-05,
+      "width": 256
+    },
+    "parent": "G0170",
+    "phase": "local",
+    "trial_id": "L0047"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.08479,
+      "layers": 2,
+      "lr": 0.006,
+      "weight_decay": 0.0095904582,
+      "width": 96
+    },
+    "parent": "G0093",
+    "phase": "local",
+    "trial_id": "L0048"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.000870136,
+      "weight_decay": 0.0095673406,
+      "width": 256
+    },
+    "parent": "G0022",
+    "phase": "local",
+    "trial_id": "L0049"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.000593085,
+      "weight_decay": 0.0020850195,
+      "width": 128
+    },
+    "parent": "G0105",
+    "phase": "local",
+    "trial_id": "L0050"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.07331,
+      "layers": 4,
+      "lr": 0.000654919,
+      "weight_decay": 1.3484e-06,
+      "width": 256
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0051"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.13551,
+      "layers": 3,
+      "lr": 0.001093344,
+      "weight_decay": 0.0071074214,
+      "width": 128
+    },
+    "parent": "G0022",
+    "phase": "local",
+    "trial_id": "L0052"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.10608,
+      "layers": 5,
+      "lr": 0.001321102,
+      "weight_decay": 1.5707e-06,
+      "width": 192
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0053"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.11356,
+      "layers": 3,
+      "lr": 0.004866908,
+      "weight_decay": 0.0009038459,
+      "width": 256
+    },
+    "parent": "G0105",
+    "phase": "local",
+    "trial_id": "L0054"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.0997,
+      "layers": 3,
+      "lr": 0.000680989,
+      "weight_decay": 0.0027419478,
+      "width": 256
+    },
+    "parent": "G0172",
+    "phase": "local",
+    "trial_id": "L0055"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.27193,
+      "layers": 5,
+      "lr": 0.001826245,
+      "weight_decay": 0.0001324218,
+      "width": 256
+    },
+    "parent": "G0170",
+    "phase": "local",
+    "trial_id": "L0056"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.14085,
+      "layers": 3,
+      "lr": 0.004123799,
+      "weight_decay": 0.0017380281,
+      "width": 192
+    },
+    "parent": "G0105",
+    "phase": "local",
+    "trial_id": "L0057"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.45,
+      "layers": 4,
+      "lr": 0.000975379,
+      "weight_decay": 4.9204e-06,
+      "width": 256
+    },
+    "parent": "G0146",
+    "phase": "local",
+    "trial_id": "L0058"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.20124,
+      "layers": 5,
+      "lr": 0.000634066,
+      "weight_decay": 0.0001505535,
+      "width": 192
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0059"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.08665,
+      "layers": 4,
+      "lr": 0.000848932,
+      "weight_decay": 0.0003592855,
+      "width": 192
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0060"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.18791,
+      "layers": 5,
+      "lr": 0.00084612,
+      "weight_decay": 7.44949e-05,
+      "width": 256
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0061"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.23583,
+      "layers": 5,
+      "lr": 0.000400549,
+      "weight_decay": 0.0025019437,
+      "width": 256
+    },
+    "parent": "G0172",
+    "phase": "local",
+    "trial_id": "L0062"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.0467,
+      "layers": 3,
+      "lr": 0.000604276,
+      "weight_decay": 0.0028048997,
+      "width": 256
+    },
+    "parent": "G0022",
+    "phase": "local",
+    "trial_id": "L0063"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.16926,
+      "layers": 2,
+      "lr": 0.001171596,
+      "weight_decay": 0.0126860372,
+      "width": 192
+    },
+    "parent": "G0025",
+    "phase": "local",
+    "trial_id": "L0064"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.11822,
+      "layers": 4,
+      "lr": 0.000339515,
+      "weight_decay": 5.3656e-06,
+      "width": 256
+    },
+    "parent": "G0036",
+    "phase": "local",
+    "trial_id": "L0065"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.04521,
+      "layers": 2,
+      "lr": 0.004488874,
+      "weight_decay": 0.0013031734,
+      "width": 192
+    },
+    "parent": "G0105",
+    "phase": "local",
+    "trial_id": "L0066"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.11751,
+      "layers": 3,
+      "lr": 0.000696223,
+      "weight_decay": 0.0105359974,
+      "width": 256
+    },
+    "parent": "G0025",
+    "phase": "local",
+    "trial_id": "L0067"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.12831,
+      "layers": 4,
+      "lr": 0.000399175,
+      "weight_decay": 2.0387e-06,
+      "width": 192
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0068"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.05337,
+      "layers": 4,
+      "lr": 0.000241742,
+      "weight_decay": 5.2346e-06,
+      "width": 192
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0069"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.13137,
+      "layers": 3,
+      "lr": 0.000391847,
+      "weight_decay": 0.0005643269,
+      "width": 128
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0070"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.19972,
+      "layers": 4,
+      "lr": 0.003199056,
+      "weight_decay": 0.0001985738,
+      "width": 128
+    },
+    "parent": "G0185",
+    "phase": "local",
+    "trial_id": "L0071"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.21401,
+      "layers": 5,
+      "lr": 0.001243449,
+      "weight_decay": 1.07091e-05,
+      "width": 192
+    },
+    "parent": "G0170",
+    "phase": "local",
+    "trial_id": "L0072"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.07074,
+      "layers": 4,
+      "lr": 0.000373087,
+      "weight_decay": 4.3096e-06,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0073"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.28424,
+      "layers": 5,
+      "lr": 0.000490149,
+      "weight_decay": 2.344e-05,
+      "width": 64
+    },
+    "parent": "G0077",
+    "phase": "local",
+    "trial_id": "L0074"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.26515,
+      "layers": 2,
+      "lr": 0.000208936,
+      "weight_decay": 0.0038661622,
+      "width": 192
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0075"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.20812,
+      "layers": 3,
+      "lr": 0.000363213,
+      "weight_decay": 0.0025276801,
+      "width": 192
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0076"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.22514,
+      "layers": 3,
+      "lr": 0.002114838,
+      "weight_decay": 0.0006396242,
+      "width": 128
+    },
+    "parent": "G0009",
+    "phase": "local",
+    "trial_id": "L0077"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.22205,
+      "layers": 4,
+      "lr": 0.000221445,
+      "weight_decay": 1.04073e-05,
+      "width": 256
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0078"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.17901,
+      "layers": 3,
+      "lr": 0.001377186,
+      "weight_decay": 0.0002261319,
+      "width": 64
+    },
+    "parent": "G0185",
+    "phase": "local",
+    "trial_id": "L0079"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.12325,
+      "layers": 2,
+      "lr": 0.00444316,
+      "weight_decay": 0.0016929883,
+      "width": 96
+    },
+    "parent": "G0093",
+    "phase": "local",
+    "trial_id": "L0080"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.07412,
+      "layers": 3,
+      "lr": 0.003275649,
+      "weight_decay": 0.0178743906,
+      "width": 128
+    },
+    "parent": "G0093",
+    "phase": "local",
+    "trial_id": "L0081"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.27016,
+      "layers": 3,
+      "lr": 0.000740213,
+      "weight_decay": 0.0011836437,
+      "width": 256
+    },
+    "parent": "G0172",
+    "phase": "local",
+    "trial_id": "L0082"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.03,
+      "layers": 3,
+      "lr": 0.001301835,
+      "weight_decay": 0.0045807982,
+      "width": 192
+    },
+    "parent": "G0022",
+    "phase": "local",
+    "trial_id": "L0083"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.0567,
+      "layers": 2,
+      "lr": 0.000259358,
+      "weight_decay": 1.06195e-05,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0084"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.08771,
+      "layers": 3,
+      "lr": 0.001118216,
+      "weight_decay": 0.0002383594,
+      "width": 192
+    },
+    "parent": "G0078",
+    "phase": "local",
+    "trial_id": "L0085"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.09177,
+      "layers": 2,
+      "lr": 0.000272054,
+      "weight_decay": 5.4612e-06,
+      "width": 192
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0086"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.006,
+      "weight_decay": 0.0055784742,
+      "width": 128
+    },
+    "parent": "G0093",
+    "phase": "local",
+    "trial_id": "L0087"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.20246,
+      "layers": 3,
+      "lr": 0.000925625,
+      "weight_decay": 0.0079300246,
+      "width": 256
+    },
+    "parent": "G0059",
+    "phase": "local",
+    "trial_id": "L0088"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.13231,
+      "layers": 5,
+      "lr": 0.000422576,
+      "weight_decay": 9.61886e-05,
+      "width": 192
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0089"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.19941,
+      "layers": 4,
+      "lr": 0.000966921,
+      "weight_decay": 0.0007086103,
+      "width": 128
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0090"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.28843,
+      "layers": 5,
+      "lr": 0.0014257,
+      "weight_decay": 2.2026e-05,
+      "width": 96
+    },
+    "parent": "G0077",
+    "phase": "local",
+    "trial_id": "L0091"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.25086,
+      "layers": 2,
+      "lr": 0.000359498,
+      "weight_decay": 0.0033782772,
+      "width": 128
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0092"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.25277,
+      "layers": 2,
+      "lr": 0.001277874,
+      "weight_decay": 0.0002651544,
+      "width": 256
+    },
+    "parent": "G0078",
+    "phase": "local",
+    "trial_id": "L0093"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.11835,
+      "layers": 5,
+      "lr": 0.000236333,
+      "weight_decay": 2.3775e-06,
+      "width": 256
+    },
+    "parent": "G0036",
+    "phase": "local",
+    "trial_id": "L0094"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.19444,
+      "layers": 3,
+      "lr": 0.000406064,
+      "weight_decay": 0.000518708,
+      "width": 128
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0095"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.07726,
+      "layers": 3,
+      "lr": 0.001888642,
+      "weight_decay": 5.2982e-05,
+      "width": 96
+    },
+    "parent": "G0185",
+    "phase": "local",
+    "trial_id": "L0096"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.2071,
+      "layers": 2,
+      "lr": 0.001936651,
+      "weight_decay": 0.0007892009,
+      "width": 192
+    },
+    "parent": "G0078",
+    "phase": "local",
+    "trial_id": "L0097"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.09705,
+      "layers": 2,
+      "lr": 0.000351252,
+      "weight_decay": 0.0017333028,
+      "width": 256
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0098"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.24611,
+      "layers": 2,
+      "lr": 0.000987407,
+      "weight_decay": 0.0017844514,
+      "width": 192
+    },
+    "parent": "G0098",
+    "phase": "local",
+    "trial_id": "L0099"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.14633,
+      "layers": 2,
+      "lr": 0.001315381,
+      "weight_decay": 0.0010363075,
+      "width": 256
+    },
+    "parent": "G0078",
+    "phase": "local",
+    "trial_id": "L0100"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.09521,
+      "layers": 5,
+      "lr": 0.001143931,
+      "weight_decay": 0.0005729959,
+      "width": 192
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0101"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.21463,
+      "layers": 5,
+      "lr": 0.000337865,
+      "weight_decay": 1.49153e-05,
+      "width": 256
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0102"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.45,
+      "layers": 3,
+      "lr": 0.001049429,
+      "weight_decay": 1.79218e-05,
+      "width": 256
+    },
+    "parent": "G0170",
+    "phase": "local",
+    "trial_id": "L0103"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.29512,
+      "layers": 5,
+      "lr": 0.000665872,
+      "weight_decay": 0.0001022813,
+      "width": 96
+    },
+    "parent": "G0008",
+    "phase": "local",
+    "trial_id": "L0104"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.16877,
+      "layers": 3,
+      "lr": 0.001975403,
+      "weight_decay": 0.0005142789,
+      "width": 128
+    },
+    "parent": "G0078",
+    "phase": "local",
+    "trial_id": "L0105"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.0964,
+      "layers": 3,
+      "lr": 0.005230164,
+      "weight_decay": 0.0087193215,
+      "width": 96
+    },
+    "parent": "G0093",
+    "phase": "local",
+    "trial_id": "L0106"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.12095,
+      "layers": 3,
+      "lr": 0.000364727,
+      "weight_decay": 2.874e-06,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0107"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.10503,
+      "layers": 2,
+      "lr": 0.002154789,
+      "weight_decay": 0.0018298142,
+      "width": 128
+    },
+    "parent": "G0025",
+    "phase": "local",
+    "trial_id": "L0108"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.1207,
+      "layers": 5,
+      "lr": 0.000151967,
+      "weight_decay": 8.5271e-06,
+      "width": 192
+    },
+    "parent": "G0036",
+    "phase": "local",
+    "trial_id": "L0109"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.2892,
+      "layers": 4,
+      "lr": 0.000307561,
+      "weight_decay": 0.0128240123,
+      "width": 256
+    },
+    "parent": "G0172",
+    "phase": "local",
+    "trial_id": "L0110"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.20854,
+      "layers": 2,
+      "lr": 0.002695472,
+      "weight_decay": 0.0057788337,
+      "width": 256
+    },
+    "parent": "G0059",
+    "phase": "local",
+    "trial_id": "L0111"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.2123,
+      "layers": 4,
+      "lr": 0.000234172,
+      "weight_decay": 6.9118e-06,
+      "width": 192
+    },
+    "parent": "G0036",
+    "phase": "local",
+    "trial_id": "L0112"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.28243,
+      "layers": 4,
+      "lr": 0.001470101,
+      "weight_decay": 0.0001688494,
+      "width": 128
+    },
+    "parent": "G0185",
+    "phase": "local",
+    "trial_id": "L0113"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.4301,
+      "layers": 2,
+      "lr": 0.001717343,
+      "weight_decay": 1.49434e-05,
+      "width": 256
+    },
+    "parent": "G0146",
+    "phase": "local",
+    "trial_id": "L0114"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "dropout": 0.03,
+      "layers": 2,
+      "lr": 0.000362495,
+      "weight_decay": 8.0195e-06,
+      "width": 256
+    },
+    "parent": "G0076",
+    "phase": "local",
+    "trial_id": "L0115"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.31017,
+      "layers": 3,
+      "lr": 0.000302366,
+      "weight_decay": 1.32781e-05,
+      "width": 192
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0116"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.31399,
+      "layers": 4,
+      "lr": 0.001937025,
+      "weight_decay": 1.37804e-05,
+      "width": 192
+    },
+    "parent": "G0107",
+    "phase": "local",
+    "trial_id": "L0117"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "dropout": 0.16521,
+      "layers": 3,
+      "lr": 0.000299573,
+      "weight_decay": 1.4307e-06,
+      "width": 256
+    },
+    "parent": "G0102",
+    "phase": "local",
+    "trial_id": "L0118"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "dropout": 0.19818,
+      "layers": 4,
+      "lr": 0.001254926,
+      "weight_decay": 0.0002761207,
+      "width": 256
+    },
+    "parent": "G0135",
+    "phase": "local",
+    "trial_id": "L0119"
+  }
+]
