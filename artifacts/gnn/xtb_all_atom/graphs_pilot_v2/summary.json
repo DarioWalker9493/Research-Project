@@ -1,0 +1,21 @@
+{
+  "dataset_version": "v1",
+  "release_population": 8982,
+  "pilot_population": 55,
+  "counts": {
+    "INDEPENDENT_REFERENCE": 32,
+    "REFERENCE_SDF": 2,
+    "REFERENCE_TOPOLOGY": 21
+  },
+  "manifest_sha256": "7e3d79f61e1e719e9165f79ed85b7f7248493a7229bfc06158f0e4398dea5f54",
+  "cutoff_angstrom": 5.0,
+  "max_spatial_neighbours": 32,
+  "qm_features": false,
+  "labels_loaded": false,
+  "mode": "pilot",
+  "independent_reference_sha256": "78467746fed91c60671f32ea9ce38c08035c86261c49ee624fed7210ad5c366a",
+  "builder_sha256": "97779377a72195f6018a95beff042678950deea4c74cc44aea05eeec898ef70d",
+  "successful_graphs": 55,
+  "production_ready": false,
+  "dataset_modified": false
+}
