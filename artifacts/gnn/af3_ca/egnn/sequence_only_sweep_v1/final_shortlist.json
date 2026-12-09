@@ -1,0 +1,86 @@
+[
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.4766,
+      "dropout": 0.10541,
+      "layers": 3,
+      "lr": 0.001231083,
+      "weight_decay": 5.7174e-06,
+      "width": 128
+    },
+    "rank_stage1": 1,
+    "trial_id": "G0100",
+    "validation_mae_seed42": 0.4265691041946411
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.37506,
+      "dropout": 0.10508,
+      "layers": 2,
+      "lr": 0.001419823,
+      "weight_decay": 0.0010875543,
+      "width": 128
+    },
+    "rank_stage1": 2,
+    "trial_id": "G0037",
+    "validation_mae_seed42": 0.42911863327026367
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.10467,
+      "dropout": 0.18483,
+      "layers": 4,
+      "lr": 0.001169022,
+      "weight_decay": 5.97469e-05,
+      "width": 256
+    },
+    "rank_stage1": 3,
+    "trial_id": "G0134",
+    "validation_mae_seed42": 0.43122345209121704
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.38796,
+      "dropout": 0.24817,
+      "layers": 5,
+      "lr": 0.001651266,
+      "weight_decay": 0.001181575,
+      "width": 256
+    },
+    "rank_stage1": 4,
+    "trial_id": "G0002",
+    "validation_mae_seed42": 0.4324185252189636
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.08793,
+      "dropout": 0.11842,
+      "layers": 3,
+      "lr": 0.001367641,
+      "weight_decay": 0.0006638402,
+      "width": 128
+    },
+    "rank_stage1": 5,
+    "trial_id": "G0079",
+    "validation_mae_seed42": 0.43308529257774353
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.2743,
+      "dropout": 0.20044,
+      "layers": 4,
+      "lr": 0.000555558,
+      "weight_decay": 0.0002202274,
+      "width": 128
+    },
+    "rank_stage1": 6,
+    "trial_id": "G0007",
+    "validation_mae_seed42": 0.43339547514915466
+  }
+]

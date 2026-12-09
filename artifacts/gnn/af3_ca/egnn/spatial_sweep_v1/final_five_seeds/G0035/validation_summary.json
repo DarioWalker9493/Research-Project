@@ -1,0 +1,51 @@
+{
+  "architecture": "AF3-Ca-EGNN-v1",
+  "graph_mode": "spatial",
+  "pilot": false,
+  "train_observations": 29559,
+  "validation_observations": 3534,
+  "num_seeds": 5,
+  "mean_validation_mae": 0.4369761824607849,
+  "sd_validation_mae_across_seeds": 0.010289416192791334,
+  "student_t_95_ci_mean_validation_mae": [
+    0.42420018481166105,
+    0.44975218010990875
+  ],
+  "ensemble_validation_metrics": {
+    "mae": 0.4015960473184516,
+    "rmse": 0.5322044928280213,
+    "r2": 0.4097508289834797,
+    "spearman": 0.6149050248393819
+  },
+  "test_evaluated": false,
+  "metadata": {
+    "graph_sha256": "f71ae5ba8bf2ebc205a6ffb111ca3ac2656e726dc4023a8e60a626e7aaa0c31f",
+    "labels_sha256": "86325c4225452b041db9ec8cb672df22febc61ad73b350f3a9f5bb4e57c0f5eb",
+    "graph_summary": {
+      "graph_schema_version": 1,
+      "description": "C-alpha residue graph; global-offset concatenated arrays",
+      "full_production": true,
+      "unique_peptide_graphs": 9576,
+      "af3_group_counts": {
+        "simple_backbone_terminal_modified": 4803,
+        "simple_backbone_unmodified": 3600,
+        "disulfide": 1173
+      },
+      "total_nodes": 182834,
+      "total_directed_edges": 1234610,
+      "directed_sequence_edges": 346516,
+      "directed_spatial_edges": 888094,
+      "node_representation": "AA identity (index in aa_alphabet) and CA xyz in Angstrom",
+      "edge_type_0": "Bidirectional sequential neighbours",
+      "edge_type_1": "Bidirectional spatial neighbours (not sequence-adjacent)",
+      "disulfide_edges_included": false,
+      "spatial_cutoff_angstrom": 8.0,
+      "output_sha256": "f71ae5ba8bf2ebc205a6ffb111ca3ac2656e726dc4023a8e60a626e7aaa0c31f",
+      "source_mic_af3_selected_sha256": "d7c7032ceb72b1f51c37c2ea50e5171be3a52935e175a4a9c712de1a99c81988",
+      "source_af3_final_qc_sha256": "d0ccea69251026c7ca32775d366c193b8b515f0dfa7128b5a13c54adced00541",
+      "labels_or_split_in_graph_archive": false,
+      "note": "SCREEN_PASS=computational QC, not experimental validation; explicit DSB edge types reserved for later verified connectivity stage"
+    }
+  },
+  "note": "Five-seed interval quantifies seed variability, not population uncertainty; hyperparameter selection on validation can cause optimism."
+}

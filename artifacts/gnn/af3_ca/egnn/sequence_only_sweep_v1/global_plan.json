@@ -1,0 +1,2602 @@
+[
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.25,
+      "dropout": 0.15,
+      "layers": 3,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0000"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.44785,
+      "dropout": 0.40151,
+      "layers": 4,
+      "lr": 0.001255959,
+      "weight_decay": 0.0064833945,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0001"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.38796,
+      "dropout": 0.24817,
+      "layers": 5,
+      "lr": 0.001651266,
+      "weight_decay": 0.001181575,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0002"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.09412,
+      "dropout": 0.04096,
+      "layers": 5,
+      "lr": 0.000195524,
+      "weight_decay": 1.40916e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0003"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.49951,
+      "dropout": 0.15941,
+      "layers": 5,
+      "lr": 0.000552727,
+      "weight_decay": 2.45828e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0004"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.30085,
+      "dropout": 0.23516,
+      "layers": 5,
+      "lr": 0.000192717,
+      "weight_decay": 2.29921e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0005"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.18905,
+      "dropout": 0.09354,
+      "layers": 4,
+      "lr": 0.001246088,
+      "weight_decay": 0.0007339414,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0006"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.2743,
+      "dropout": 0.20044,
+      "layers": 4,
+      "lr": 0.000555558,
+      "weight_decay": 0.0002202274,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0007"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.22917,
+      "dropout": 0.34497,
+      "layers": 5,
+      "lr": 0.002582596,
+      "weight_decay": 0.0031749276,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0008"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.41233,
+      "dropout": 0.25432,
+      "layers": 4,
+      "lr": 0.003773707,
+      "weight_decay": 0.0001126672,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0009"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.35172,
+      "dropout": 0.35089,
+      "layers": 3,
+      "lr": 0.003539218,
+      "weight_decay": 0.0001238415,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0010"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.10491,
+      "dropout": 0.09412,
+      "layers": 5,
+      "lr": 0.002735799,
+      "weight_decay": 0.0025033125,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0011"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.30191,
+      "dropout": 0.3932,
+      "layers": 5,
+      "lr": 0.003835696,
+      "weight_decay": 0.0001522401,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0012"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.0649,
+      "dropout": 0.20457,
+      "layers": 5,
+      "lr": 0.00039433,
+      "weight_decay": 1.19164e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0013"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.36169,
+      "dropout": 0.39224,
+      "layers": 5,
+      "lr": 0.000489045,
+      "weight_decay": 6.3001e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0014"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.1925,
+      "dropout": 0.25198,
+      "layers": 5,
+      "lr": 0.002950017,
+      "weight_decay": 0.0021164679,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0015"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.46489,
+      "dropout": 0.31228,
+      "layers": 5,
+      "lr": 0.003533347,
+      "weight_decay": 1.08474e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0016"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.27429,
+      "dropout": 0.22208,
+      "layers": 5,
+      "lr": 0.000185257,
+      "weight_decay": 1.16376e-05,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0017"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.09148,
+      "dropout": 0.36552,
+      "layers": 3,
+      "lr": 0.000242546,
+      "weight_decay": 0.0046336454,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0018"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.38833,
+      "dropout": 0.34163,
+      "layers": 2,
+      "lr": 0.000338454,
+      "weight_decay": 0.0003049992,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0019"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.46679,
+      "dropout": 0.04195,
+      "layers": 4,
+      "lr": 0.00132973,
+      "weight_decay": 0.000198214,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0020"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.4442,
+      "dropout": 0.12471,
+      "layers": 3,
+      "lr": 0.001033874,
+      "weight_decay": 0.0068094156,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0021"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.40209,
+      "dropout": 0.19876,
+      "layers": 4,
+      "lr": 0.000253758,
+      "weight_decay": 3.4784e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0022"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.13851,
+      "dropout": 0.19657,
+      "layers": 4,
+      "lr": 0.002129447,
+      "weight_decay": 0.0001202607,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0023"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.20903,
+      "dropout": 0.37735,
+      "layers": 2,
+      "lr": 0.000177562,
+      "weight_decay": 2.44383e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0024"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.46128,
+      "dropout": 0.22089,
+      "layers": 2,
+      "lr": 0.001411675,
+      "weight_decay": 6.31774e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0025"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.14314,
+      "dropout": 0.27507,
+      "layers": 5,
+      "lr": 0.000262756,
+      "weight_decay": 0.0002317647,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0026"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.22962,
+      "dropout": 0.26732,
+      "layers": 4,
+      "lr": 0.001391902,
+      "weight_decay": 1.8969e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0027"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.44064,
+      "dropout": 0.28633,
+      "layers": 3,
+      "lr": 0.003188648,
+      "weight_decay": 1.5587e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0028"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.14843,
+      "dropout": 0.29788,
+      "layers": 5,
+      "lr": 0.000160428,
+      "weight_decay": 0.0003824805,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0029"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.28985,
+      "dropout": 0.29126,
+      "layers": 3,
+      "lr": 0.000276267,
+      "weight_decay": 1.23375e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0030"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.49966,
+      "dropout": 0.11114,
+      "layers": 5,
+      "lr": 0.000266196,
+      "weight_decay": 7.17234e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0031"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.28726,
+      "dropout": 0.10725,
+      "layers": 4,
+      "lr": 0.000825367,
+      "weight_decay": 6.00249e-05,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0032"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.44538,
+      "dropout": 0.36219,
+      "layers": 4,
+      "lr": 0.000320603,
+      "weight_decay": 0.0065267279,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0033"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.48254,
+      "dropout": 0.33766,
+      "layers": 5,
+      "lr": 0.002440295,
+      "weight_decay": 0.0004803921,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0034"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.09936,
+      "dropout": 0.25356,
+      "layers": 3,
+      "lr": 0.000982243,
+      "weight_decay": 0.0001424016,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0035"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.09566,
+      "dropout": 0.15199,
+      "layers": 3,
+      "lr": 0.000361738,
+      "weight_decay": 0.0001670847,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0036"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.37506,
+      "dropout": 0.10508,
+      "layers": 2,
+      "lr": 0.001419823,
+      "weight_decay": 0.0010875543,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0037"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.46932,
+      "dropout": 0.15915,
+      "layers": 2,
+      "lr": 0.001034465,
+      "weight_decay": 1.8016e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0038"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.39955,
+      "dropout": 0.06389,
+      "layers": 4,
+      "lr": 0.000579536,
+      "weight_decay": 0.0039103558,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0039"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.35862,
+      "dropout": 0.07665,
+      "layers": 2,
+      "lr": 0.000161755,
+      "weight_decay": 3.1051e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0040"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.32682,
+      "dropout": 0.33631,
+      "layers": 4,
+      "lr": 0.001101585,
+      "weight_decay": 0.0004157846,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0041"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.44528,
+      "dropout": 0.12194,
+      "layers": 4,
+      "lr": 0.000685242,
+      "weight_decay": 0.0082498958,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0042"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.37183,
+      "dropout": 0.15091,
+      "layers": 4,
+      "lr": 0.002192022,
+      "weight_decay": 1.7003e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0043"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.46214,
+      "dropout": 0.16561,
+      "layers": 4,
+      "lr": 0.001632868,
+      "weight_decay": 0.0011928953,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0044"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.13885,
+      "dropout": 0.26253,
+      "layers": 5,
+      "lr": 0.000160323,
+      "weight_decay": 0.0067167679,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0045"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.20932,
+      "dropout": 0.27521,
+      "layers": 2,
+      "lr": 0.000221187,
+      "weight_decay": 3.1822e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0046"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.15769,
+      "dropout": 0.25969,
+      "layers": 2,
+      "lr": 0.00048272,
+      "weight_decay": 3.43893e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0047"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.2936,
+      "dropout": 0.10972,
+      "layers": 3,
+      "lr": 0.00016467,
+      "weight_decay": 0.0007397195,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0048"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.29352,
+      "dropout": 0.33891,
+      "layers": 5,
+      "lr": 0.000317378,
+      "weight_decay": 1.1652e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0049"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.13069,
+      "dropout": 0.09269,
+      "layers": 4,
+      "lr": 0.00117451,
+      "weight_decay": 2.2792e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0050"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.34604,
+      "dropout": 0.28054,
+      "layers": 4,
+      "lr": 0.001786612,
+      "weight_decay": 1.86205e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0051"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.11788,
+      "dropout": 0.06215,
+      "layers": 3,
+      "lr": 0.000310761,
+      "weight_decay": 0.0001082632,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0052"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.21863,
+      "dropout": 0.2534,
+      "layers": 4,
+      "lr": 0.000370953,
+      "weight_decay": 0.0027851728,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0053"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.19049,
+      "dropout": 0.34835,
+      "layers": 5,
+      "lr": 0.002852443,
+      "weight_decay": 0.0004938711,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0054"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.47997,
+      "dropout": 0.22425,
+      "layers": 5,
+      "lr": 0.000152639,
+      "weight_decay": 2.61655e-05,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0055"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.37895,
+      "dropout": 0.28286,
+      "layers": 5,
+      "lr": 0.000197774,
+      "weight_decay": 3.09867e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0056"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.18802,
+      "dropout": 0.2427,
+      "layers": 2,
+      "lr": 0.002442846,
+      "weight_decay": 0.0006059,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0057"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.3478,
+      "dropout": 0.24481,
+      "layers": 5,
+      "lr": 0.003637744,
+      "weight_decay": 0.0017708706,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0058"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.18969,
+      "dropout": 0.09392,
+      "layers": 2,
+      "lr": 0.000538388,
+      "weight_decay": 0.0001548679,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0059"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.1103,
+      "dropout": 0.38159,
+      "layers": 3,
+      "lr": 0.00039552,
+      "weight_decay": 1.38776e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0060"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.47265,
+      "dropout": 0.27933,
+      "layers": 3,
+      "lr": 0.002422855,
+      "weight_decay": 0.0003900576,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0061"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.12377,
+      "dropout": 0.23615,
+      "layers": 3,
+      "lr": 0.000270538,
+      "weight_decay": 0.000143346,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0062"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.31977,
+      "dropout": 0.06417,
+      "layers": 2,
+      "lr": 0.00040519,
+      "weight_decay": 0.0001344399,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0063"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.37698,
+      "dropout": 0.41431,
+      "layers": 3,
+      "lr": 0.000736318,
+      "weight_decay": 0.0031326329,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0064"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.27444,
+      "dropout": 0.15457,
+      "layers": 4,
+      "lr": 0.000220654,
+      "weight_decay": 7.89812e-05,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0065"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.08715,
+      "dropout": 0.29974,
+      "layers": 3,
+      "lr": 0.000670253,
+      "weight_decay": 0.0002194122,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0066"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.24467,
+      "dropout": 0.14082,
+      "layers": 5,
+      "lr": 0.001318976,
+      "weight_decay": 4.7137e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0067"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.23138,
+      "dropout": 0.3847,
+      "layers": 4,
+      "lr": 0.001615387,
+      "weight_decay": 0.0026853776,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0068"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.40423,
+      "dropout": 0.12366,
+      "layers": 3,
+      "lr": 0.001441496,
+      "weight_decay": 2.47849e-05,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0069"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.10741,
+      "dropout": 0.09866,
+      "layers": 5,
+      "lr": 0.001720394,
+      "weight_decay": 0.0004239994,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0070"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.11541,
+      "dropout": 0.16161,
+      "layers": 4,
+      "lr": 0.002374585,
+      "weight_decay": 5.9951e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0071"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.18206,
+      "dropout": 0.40945,
+      "layers": 3,
+      "lr": 0.0009473,
+      "weight_decay": 3.1113e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0072"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.20158,
+      "dropout": 0.04825,
+      "layers": 5,
+      "lr": 0.001576682,
+      "weight_decay": 0.0004971273,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0073"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.376,
+      "dropout": 0.17382,
+      "layers": 3,
+      "lr": 0.000443911,
+      "weight_decay": 0.0049154501,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0074"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.32527,
+      "dropout": 0.30664,
+      "layers": 4,
+      "lr": 0.000230315,
+      "weight_decay": 0.0002069215,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0075"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.3473,
+      "dropout": 0.04447,
+      "layers": 5,
+      "lr": 0.001802747,
+      "weight_decay": 0.0003508169,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0076"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.33027,
+      "dropout": 0.33631,
+      "layers": 4,
+      "lr": 0.002012188,
+      "weight_decay": 0.0001147536,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0077"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.09302,
+      "dropout": 0.30312,
+      "layers": 2,
+      "lr": 0.000880305,
+      "weight_decay": 1.1106e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0078"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.08793,
+      "dropout": 0.11842,
+      "layers": 3,
+      "lr": 0.001367641,
+      "weight_decay": 0.0006638402,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0079"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.2976,
+      "dropout": 0.05076,
+      "layers": 3,
+      "lr": 0.003274293,
+      "weight_decay": 1.5063e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0080"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.32297,
+      "dropout": 0.29,
+      "layers": 3,
+      "lr": 0.000459966,
+      "weight_decay": 2.45273e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0081"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.0598,
+      "dropout": 0.35881,
+      "layers": 5,
+      "lr": 0.000169218,
+      "weight_decay": 9.12051e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0082"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.22997,
+      "dropout": 0.11552,
+      "layers": 4,
+      "lr": 0.000368371,
+      "weight_decay": 0.0023387752,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0083"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.27903,
+      "dropout": 0.36791,
+      "layers": 2,
+      "lr": 0.001626256,
+      "weight_decay": 0.0003817884,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0084"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.31812,
+      "dropout": 0.27424,
+      "layers": 4,
+      "lr": 0.002468957,
+      "weight_decay": 0.0079034152,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0085"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.43857,
+      "dropout": 0.16905,
+      "layers": 4,
+      "lr": 0.000271907,
+      "weight_decay": 0.0090245412,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0086"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.32421,
+      "dropout": 0.23781,
+      "layers": 4,
+      "lr": 0.000527221,
+      "weight_decay": 2.6635e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0087"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.10692,
+      "dropout": 0.13154,
+      "layers": 2,
+      "lr": 0.0006135,
+      "weight_decay": 0.0026420237,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0088"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.19659,
+      "dropout": 0.22566,
+      "layers": 4,
+      "lr": 0.000939826,
+      "weight_decay": 0.0023032278,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0089"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.11479,
+      "dropout": 0.27057,
+      "layers": 3,
+      "lr": 0.001517537,
+      "weight_decay": 4.0967e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0090"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.41885,
+      "dropout": 0.36886,
+      "layers": 2,
+      "lr": 0.000376605,
+      "weight_decay": 1.57532e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0091"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.36184,
+      "dropout": 0.30332,
+      "layers": 4,
+      "lr": 0.00022835,
+      "weight_decay": 4.7117e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0092"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.06305,
+      "dropout": 0.28367,
+      "layers": 3,
+      "lr": 0.000748942,
+      "weight_decay": 0.0001528557,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0093"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.45506,
+      "dropout": 0.07496,
+      "layers": 4,
+      "lr": 0.001400594,
+      "weight_decay": 4.23822e-05,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0094"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.36709,
+      "dropout": 0.04287,
+      "layers": 2,
+      "lr": 0.000204676,
+      "weight_decay": 0.0002208207,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0095"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.24028,
+      "dropout": 0.10225,
+      "layers": 4,
+      "lr": 0.000281137,
+      "weight_decay": 0.0018442413,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0096"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.21756,
+      "dropout": 0.13163,
+      "layers": 3,
+      "lr": 0.001316875,
+      "weight_decay": 9.51111e-05,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0097"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.48579,
+      "dropout": 0.20081,
+      "layers": 5,
+      "lr": 0.002494363,
+      "weight_decay": 0.0006609514,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0098"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.39022,
+      "dropout": 0.37391,
+      "layers": 5,
+      "lr": 0.000299949,
+      "weight_decay": 6.0504e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0099"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.4766,
+      "dropout": 0.10541,
+      "layers": 3,
+      "lr": 0.001231083,
+      "weight_decay": 5.7174e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0100"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.40525,
+      "dropout": 0.40898,
+      "layers": 2,
+      "lr": 0.001260068,
+      "weight_decay": 0.004515231,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0101"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.42821,
+      "dropout": 0.04362,
+      "layers": 4,
+      "lr": 0.000829939,
+      "weight_decay": 0.003523279,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0102"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.25521,
+      "dropout": 0.34147,
+      "layers": 3,
+      "lr": 0.000942172,
+      "weight_decay": 0.0075628495,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0103"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.35691,
+      "dropout": 0.29461,
+      "layers": 2,
+      "lr": 0.00043784,
+      "weight_decay": 1.04575e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0104"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.47588,
+      "dropout": 0.24752,
+      "layers": 5,
+      "lr": 0.002050251,
+      "weight_decay": 0.0019224813,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0105"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.2536,
+      "dropout": 0.07061,
+      "layers": 4,
+      "lr": 0.000172108,
+      "weight_decay": 0.0001289882,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0106"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.29335,
+      "dropout": 0.34407,
+      "layers": 5,
+      "lr": 0.003501135,
+      "weight_decay": 0.0002840363,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0107"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.43721,
+      "dropout": 0.0501,
+      "layers": 4,
+      "lr": 0.00054305,
+      "weight_decay": 4.7065e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0108"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.3796,
+      "dropout": 0.40889,
+      "layers": 2,
+      "lr": 0.001775192,
+      "weight_decay": 0.0001211302,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0109"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.2609,
+      "dropout": 0.40412,
+      "layers": 3,
+      "lr": 0.000332037,
+      "weight_decay": 0.000737659,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0110"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.27003,
+      "dropout": 0.23535,
+      "layers": 5,
+      "lr": 0.002431834,
+      "weight_decay": 4.73662e-05,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0111"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.22173,
+      "dropout": 0.11167,
+      "layers": 3,
+      "lr": 0.000217896,
+      "weight_decay": 8.03976e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0112"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.25944,
+      "dropout": 0.39927,
+      "layers": 2,
+      "lr": 0.000530507,
+      "weight_decay": 1.3683e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0113"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.43863,
+      "dropout": 0.36702,
+      "layers": 4,
+      "lr": 0.000420406,
+      "weight_decay": 0.0011693484,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0114"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.10498,
+      "dropout": 0.26884,
+      "layers": 2,
+      "lr": 0.000827191,
+      "weight_decay": 0.0064971159,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0115"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.09998,
+      "dropout": 0.06887,
+      "layers": 3,
+      "lr": 0.000262177,
+      "weight_decay": 4.1841e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0116"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.38829,
+      "dropout": 0.41104,
+      "layers": 5,
+      "lr": 0.000334563,
+      "weight_decay": 1.6012e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0117"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.14835,
+      "dropout": 0.07213,
+      "layers": 4,
+      "lr": 0.000260092,
+      "weight_decay": 0.0044261926,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0118"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.49047,
+      "dropout": 0.24889,
+      "layers": 2,
+      "lr": 0.000168585,
+      "weight_decay": 0.0069131041,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0119"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.09099,
+      "dropout": 0.28716,
+      "layers": 2,
+      "lr": 0.003636965,
+      "weight_decay": 1.5419e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0120"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.46616,
+      "dropout": 0.04278,
+      "layers": 4,
+      "lr": 0.001140195,
+      "weight_decay": 1.4942e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0121"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.4191,
+      "dropout": 0.28156,
+      "layers": 3,
+      "lr": 0.001019632,
+      "weight_decay": 8.9527e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0122"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.05681,
+      "dropout": 0.24397,
+      "layers": 4,
+      "lr": 0.000688294,
+      "weight_decay": 9.3143e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0123"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.30163,
+      "dropout": 0.29645,
+      "layers": 2,
+      "lr": 0.000269516,
+      "weight_decay": 8.8622e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0124"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.09159,
+      "dropout": 0.14599,
+      "layers": 4,
+      "lr": 0.001251607,
+      "weight_decay": 4.7387e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0125"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.28257,
+      "dropout": 0.32609,
+      "layers": 2,
+      "lr": 0.0037577,
+      "weight_decay": 0.0001851679,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0126"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.29755,
+      "dropout": 0.09661,
+      "layers": 5,
+      "lr": 0.002066785,
+      "weight_decay": 5.0446e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0127"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.35188,
+      "dropout": 0.07404,
+      "layers": 2,
+      "lr": 0.001483837,
+      "weight_decay": 0.0003289077,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0128"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.1571,
+      "dropout": 0.32218,
+      "layers": 4,
+      "lr": 0.001045226,
+      "weight_decay": 0.0003991574,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0129"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.13084,
+      "dropout": 0.26597,
+      "layers": 3,
+      "lr": 0.000994965,
+      "weight_decay": 0.0094497259,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0130"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.31546,
+      "dropout": 0.17017,
+      "layers": 2,
+      "lr": 0.001682493,
+      "weight_decay": 0.0007207003,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0131"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.10091,
+      "dropout": 0.27078,
+      "layers": 5,
+      "lr": 0.000781268,
+      "weight_decay": 0.0004451962,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0132"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.05913,
+      "dropout": 0.24043,
+      "layers": 2,
+      "lr": 0.000243563,
+      "weight_decay": 0.0057693246,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0133"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.10467,
+      "dropout": 0.18483,
+      "layers": 4,
+      "lr": 0.001169022,
+      "weight_decay": 5.97469e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0134"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.24745,
+      "dropout": 0.34769,
+      "layers": 4,
+      "lr": 0.002410697,
+      "weight_decay": 0.0065021669,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0135"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.437,
+      "dropout": 0.20946,
+      "layers": 4,
+      "lr": 0.001156438,
+      "weight_decay": 7.55092e-05,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0136"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.18251,
+      "dropout": 0.24821,
+      "layers": 2,
+      "lr": 0.000293638,
+      "weight_decay": 0.0090303365,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0137"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.22332,
+      "dropout": 0.29258,
+      "layers": 3,
+      "lr": 0.000258599,
+      "weight_decay": 2.547e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0138"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.46039,
+      "dropout": 0.24387,
+      "layers": 4,
+      "lr": 0.000296631,
+      "weight_decay": 0.0001571498,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0139"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.12903,
+      "dropout": 0.14019,
+      "layers": 5,
+      "lr": 0.002573149,
+      "weight_decay": 6.43598e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0140"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.24373,
+      "dropout": 0.27605,
+      "layers": 2,
+      "lr": 0.000284913,
+      "weight_decay": 4.779e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0141"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.32533,
+      "dropout": 0.41496,
+      "layers": 3,
+      "lr": 0.001212074,
+      "weight_decay": 0.0005292639,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0142"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.33325,
+      "dropout": 0.15322,
+      "layers": 4,
+      "lr": 0.000584086,
+      "weight_decay": 0.0086316282,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0143"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.4955,
+      "dropout": 0.3558,
+      "layers": 4,
+      "lr": 0.001127251,
+      "weight_decay": 2.51586e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0144"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.4593,
+      "dropout": 0.20009,
+      "layers": 3,
+      "lr": 0.000614053,
+      "weight_decay": 0.0003099238,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0145"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.15626,
+      "dropout": 0.36817,
+      "layers": 5,
+      "lr": 0.002568013,
+      "weight_decay": 1.3078e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0146"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.28087,
+      "dropout": 0.18957,
+      "layers": 5,
+      "lr": 0.003967312,
+      "weight_decay": 4.2578e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0147"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.10541,
+      "dropout": 0.07214,
+      "layers": 2,
+      "lr": 0.000209327,
+      "weight_decay": 7.4027e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0148"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.15575,
+      "dropout": 0.23605,
+      "layers": 4,
+      "lr": 0.002710497,
+      "weight_decay": 2.4766e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0149"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.25742,
+      "dropout": 0.37839,
+      "layers": 2,
+      "lr": 0.001829538,
+      "weight_decay": 0.0004320283,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0150"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.2995,
+      "dropout": 0.08008,
+      "layers": 2,
+      "lr": 0.002203254,
+      "weight_decay": 0.0031384418,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0151"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.24951,
+      "dropout": 0.10883,
+      "layers": 4,
+      "lr": 0.00019933,
+      "weight_decay": 8.8468e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0152"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.49619,
+      "dropout": 0.07464,
+      "layers": 5,
+      "lr": 0.001425453,
+      "weight_decay": 4.92237e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0153"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.07117,
+      "dropout": 0.21055,
+      "layers": 5,
+      "lr": 0.000475759,
+      "weight_decay": 2.4784e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0154"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.24107,
+      "dropout": 0.0661,
+      "layers": 5,
+      "lr": 0.001558216,
+      "weight_decay": 0.0001247122,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0155"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.16616,
+      "dropout": 0.36549,
+      "layers": 3,
+      "lr": 0.001084547,
+      "weight_decay": 0.0014615844,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0156"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.44428,
+      "dropout": 0.12604,
+      "layers": 2,
+      "lr": 0.003206747,
+      "weight_decay": 2.0102e-06,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0157"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.15527,
+      "dropout": 0.20223,
+      "layers": 4,
+      "lr": 0.001129742,
+      "weight_decay": 0.0002058511,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0158"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.2873,
+      "dropout": 0.19924,
+      "layers": 3,
+      "lr": 0.000167745,
+      "weight_decay": 0.0002744043,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0159"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.39796,
+      "dropout": 0.36387,
+      "layers": 5,
+      "lr": 0.000352939,
+      "weight_decay": 0.000677509,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0160"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.19008,
+      "dropout": 0.17597,
+      "layers": 5,
+      "lr": 0.000819627,
+      "weight_decay": 0.0064668324,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0161"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.1932,
+      "dropout": 0.38869,
+      "layers": 3,
+      "lr": 0.00107873,
+      "weight_decay": 2.24152e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0162"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.35403,
+      "dropout": 0.28584,
+      "layers": 4,
+      "lr": 0.00111987,
+      "weight_decay": 0.0002722153,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0163"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.0565,
+      "dropout": 0.2121,
+      "layers": 5,
+      "lr": 0.000435241,
+      "weight_decay": 3.23323e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0164"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.21208,
+      "dropout": 0.17327,
+      "layers": 5,
+      "lr": 0.000342087,
+      "weight_decay": 8.30268e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0165"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.29511,
+      "dropout": 0.04879,
+      "layers": 2,
+      "lr": 0.001538638,
+      "weight_decay": 0.0001450444,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0166"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.47864,
+      "dropout": 0.20407,
+      "layers": 2,
+      "lr": 0.000529134,
+      "weight_decay": 0.0045493129,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0167"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.36893,
+      "dropout": 0.12295,
+      "layers": 2,
+      "lr": 0.000193724,
+      "weight_decay": 5.0837e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0168"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.07446,
+      "dropout": 0.29682,
+      "layers": 5,
+      "lr": 0.000873389,
+      "weight_decay": 0.0003398561,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0169"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.0972,
+      "dropout": 0.12717,
+      "layers": 2,
+      "lr": 0.001468185,
+      "weight_decay": 1.8503e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0170"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.06079,
+      "dropout": 0.09203,
+      "layers": 5,
+      "lr": 0.003626804,
+      "weight_decay": 0.000176767,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0171"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.46886,
+      "dropout": 0.25156,
+      "layers": 5,
+      "lr": 0.002324112,
+      "weight_decay": 5.81767e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0172"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.32296,
+      "dropout": 0.14164,
+      "layers": 4,
+      "lr": 0.003186002,
+      "weight_decay": 0.0001395459,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0173"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.33601,
+      "dropout": 0.40695,
+      "layers": 2,
+      "lr": 0.000581336,
+      "weight_decay": 8.16504e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0174"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.13626,
+      "dropout": 0.33574,
+      "layers": 2,
+      "lr": 0.00020459,
+      "weight_decay": 3.2743e-06,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0175"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.06397,
+      "dropout": 0.16212,
+      "layers": 3,
+      "lr": 0.001836769,
+      "weight_decay": 0.0005739849,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0176"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.43586,
+      "dropout": 0.18673,
+      "layers": 3,
+      "lr": 0.0004882,
+      "weight_decay": 0.0073899292,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0177"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.20308,
+      "dropout": 0.29461,
+      "layers": 4,
+      "lr": 0.000371792,
+      "weight_decay": 7.506e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0178"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.15132,
+      "dropout": 0.25366,
+      "layers": 4,
+      "lr": 0.00224531,
+      "weight_decay": 1.9617e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0179"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.10386,
+      "dropout": 0.10491,
+      "layers": 4,
+      "lr": 0.000283787,
+      "weight_decay": 1.01896e-05,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0180"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.26317,
+      "dropout": 0.1126,
+      "layers": 5,
+      "lr": 0.001819349,
+      "weight_decay": 0.0056523806,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0181"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.07215,
+      "dropout": 0.41723,
+      "layers": 3,
+      "lr": 0.002062847,
+      "weight_decay": 0.0015584855,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0182"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.46272,
+      "dropout": 0.31314,
+      "layers": 4,
+      "lr": 0.000710621,
+      "weight_decay": 0.0048680869,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0183"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.09651,
+      "dropout": 0.18919,
+      "layers": 4,
+      "lr": 0.002006627,
+      "weight_decay": 0.0077093508,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0184"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.19229,
+      "dropout": 0.4077,
+      "layers": 2,
+      "lr": 0.002230446,
+      "weight_decay": 1.9381e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0185"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.39036,
+      "dropout": 0.38593,
+      "layers": 3,
+      "lr": 0.000175234,
+      "weight_decay": 1.8697e-06,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0186"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.19183,
+      "dropout": 0.11698,
+      "layers": 3,
+      "lr": 0.000883964,
+      "weight_decay": 1.3189e-06,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0187"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.35736,
+      "dropout": 0.13615,
+      "layers": 4,
+      "lr": 0.003729777,
+      "weight_decay": 0.0022545178,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0188"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.47142,
+      "dropout": 0.176,
+      "layers": 3,
+      "lr": 0.001381007,
+      "weight_decay": 0.000738729,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0189"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.29373,
+      "dropout": 0.27764,
+      "layers": 5,
+      "lr": 0.00046146,
+      "weight_decay": 2.83346e-05,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0190"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.44912,
+      "dropout": 0.24417,
+      "layers": 4,
+      "lr": 0.001837753,
+      "weight_decay": 0.0003514751,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0191"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.26259,
+      "dropout": 0.39467,
+      "layers": 5,
+      "lr": 0.000178109,
+      "weight_decay": 0.0002475113,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0192"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.10475,
+      "dropout": 0.31123,
+      "layers": 5,
+      "lr": 0.001248766,
+      "weight_decay": 2.65295e-05,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0193"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.25707,
+      "dropout": 0.12571,
+      "layers": 3,
+      "lr": 0.000296571,
+      "weight_decay": 0.0088070323,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0194"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.22719,
+      "dropout": 0.3212,
+      "layers": 2,
+      "lr": 0.000847852,
+      "weight_decay": 2.5379e-05,
+      "width": 64
+    },
+    "phase": "global",
+    "trial_id": "G0195"
+  },
+  {
+    "config": {
+      "batch_size": 256,
+      "coord_step": 0.17877,
+      "dropout": 0.26882,
+      "layers": 3,
+      "lr": 0.000270306,
+      "weight_decay": 0.0010086767,
+      "width": 96
+    },
+    "phase": "global",
+    "trial_id": "G0196"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.14681,
+      "dropout": 0.07398,
+      "layers": 5,
+      "lr": 0.000515371,
+      "weight_decay": 2.96518e-05,
+      "width": 192
+    },
+    "phase": "global",
+    "trial_id": "G0197"
+  },
+  {
+    "config": {
+      "batch_size": 128,
+      "coord_step": 0.44925,
+      "dropout": 0.33346,
+      "layers": 5,
+      "lr": 0.003726566,
+      "weight_decay": 9.018e-06,
+      "width": 256
+    },
+    "phase": "global",
+    "trial_id": "G0198"
+  },
+  {
+    "config": {
+      "batch_size": 64,
+      "coord_step": 0.14928,
+      "dropout": 0.32108,
+      "layers": 2,
+      "lr": 0.000276834,
+      "weight_decay": 6.91696e-05,
+      "width": 128
+    },
+    "phase": "global",
+    "trial_id": "G0199"
+  }
+]

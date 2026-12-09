@@ -1,0 +1,16 @@
+{
+  "file_sha256": {
+    "model_script": "b6f181932d22406a27474b072abed7c86af36d77f7eb7d4d0da9f2bc3fbcc048",
+    "train_script": "241936e440f00f431af2f0f112c8cf1a3ef5c0413f70178af32d573e13aafcfa"
+  },
+  "final_epochs": 160,
+  "final_patience": 20,
+  "global_trials": 200,
+  "graph_mode": "sequence_only",
+  "local_trials": 120,
+  "screen_epochs": 100,
+  "screen_patience": 12,
+  "search_seed": 2026,
+  "sweep_version": "egnn_v1",
+  "top_k": 6
+}
