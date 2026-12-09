@@ -1,0 +1,14 @@
+{
+  "dataset_version": "v1",
+  "manifest_sha256": "7e3d79f61e1e719e9165f79ed85b7f7248493a7229bfc06158f0e4398dea5f54",
+  "independent_qc_sha256": "352bbad09b6f4e966228a681c268354e76dc9298aecf1c79e3febf785b2e5675",
+  "candidate_count": 32,
+  "reference_topologies_exported": 32,
+  "counts": {
+    "EXACT_MATCH": 32,
+    "REVIEW": 0
+  },
+  "all_exact_match": true,
+  "dataset_modified": false,
+  "xtb_rerun": false
+}
