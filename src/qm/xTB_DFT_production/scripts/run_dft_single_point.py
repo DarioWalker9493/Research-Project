@@ -85,12 +85,139 @@ def load_task():
     return row
 
 
+
+def apply_ml_recovery(row):
+
+    manifest = MANIFEST.parent / "dft_ml_recovery_v1.csv"
+
+    need(
+        manifest.with_suffix(".sha256").read_text().split()
+        == [sha(manifest), manifest.name],
+        "ML recovery manifest checksum mismatch",
+    )
+
+    with manifest.open(newline="") as f:
+        records = list(csv.DictReader(f))
+
+    need(
+        len(records) == 53
+        and len({r["task_id"] for r in records}) == 53,
+        "ML recovery population mismatch",
+    )
+
+    matches = [
+        r for r in records
+        if r["task_id"] == row["task_id"]
+    ]
+
+    need(len(matches) == 1, "Invalid ML recovery task")
+
+    retry = matches[0]
+
+    need(
+        row["tier"] in {"M", "L"}
+        and retry["tier"] == row["tier"]
+        and retry["peptide_id"] == row["peptide_id"]
+        and retry["input_sha256"] == row["input_sha256"]
+        and retry["production_manifest_sha256"] == sha(MANIFEST),
+        "ML recovery provenance mismatch",
+    )
+
+    attempt = ROOT / retry["previous_attempt"]
+    evidence = ROOT / retry["previous_evidence"]
+
+    need(
+        attempt.parent == OUTPUT / row["peptide_id"],
+        "Unexpected previous attempt path",
+    )
+
+    need(
+        sha(evidence) == retry["previous_evidence_sha256"],
+        "Previous evidence changed",
+    )
+
+    need(
+        sha(attempt / "input.xyz") == row["input_sha256"],
+        "Previous geometry mismatch",
+    )
+
+    restart_mode = retry["restart_mode"]
+
+    if restart_mode == "GBW_MOREAD":
+
+        need(
+            evidence == attempt / "result.json",
+            "Unexpected previous result path",
+        )
+
+        previous = json.loads(evidence.read_text())
+
+        need(
+            previous["status"] == "DFT_SP_REVIEW"
+            and previous["error"] == "INTERNAL_TIMEOUT"
+            and (attempt / "_DFT_REVIEW").is_file(),
+            "Previous attempt not eligible",
+        )
+
+        need(
+            retry["restart_gbw_sha256"]
+            == previous["output_sha256"]["orca.gbw"],
+            "Restart checksum provenance mismatch",
+        )
+
+    else:
+
+        need(
+            restart_mode == "ORIGINAL_XTB_GEOMETRY"
+            and row["task_id"] == "6817"
+            and retry["previous_error"] == "GBW_COPY_MISMATCH"
+            and not retry["restart_gbw_sha256"],
+            "Unexpected fresh-start recovery",
+        )
+
+    resources = {
+        "mpi_ranks": "16",
+        "memory_gib": "96",
+        "maxcore_mb": "4608",
+        "walltime": "16:00:00",
+    }
+
+    need(
+        all(retry[k] == v for k, v in resources.items()),
+        "Unexpected ML recovery resources",
+    )
+
+    effective = dict(row)
+
+    effective["original_production_resources"] = {
+        k: row[k] for k in resources
+    }
+
+    effective.update(resources)
+
+    effective.update({
+        "recovery_mode": "ML_RECOVERY_V1",
+        "recovery_manifest_sha256": sha(manifest),
+        "previous_attempt": retry["previous_attempt"],
+        "previous_evidence": retry["previous_evidence"],
+        "previous_evidence_sha256": retry["previous_evidence_sha256"],
+        "previous_error": retry["previous_error"],
+        "restart_mode": restart_mode,
+        "restart_gbw_sha256": retry["restart_gbw_sha256"],
+    })
+
+    return effective
+
+
 def apply_recovery(row):
 
     mode = os.environ.get("DFT_RECOVERY_MODE", "NONE")
 
     if mode == "NONE":
         return row
+
+    if mode == "ML_RECOVERY_V1":
+        return apply_ml_recovery(row)
 
     need(
         mode == "S_TIMEOUT_V1",
@@ -308,8 +435,34 @@ def main():
             "Scratch input checksum mismatch",
         )
 
+        keywords = "! r2SCAN-3c TightSCF CPCM(Water) SP"
+
+        restart_directive = ""
+
+        if row.get("restart_mode") == "GBW_MOREAD":
+
+            restart_source = (
+                ROOT / row["previous_attempt"] / "orca.gbw"
+            )
+
+            restart_destination = work / "restart.gbw"
+
+            shutil.copy2(restart_source, restart_destination)
+
+            need(
+                sha(restart_destination) == row["restart_gbw_sha256"],
+                "Restart GBW checksum mismatch",
+            )
+
+            keywords += " MORead"
+            restart_directive = '%moinp "restart.gbw"\n'
+
+            print("GBW_MOREAD_INPUT_PREPARED", flush=True)
+
         (work / "orca.inp").write_text(
-            "! r2SCAN-3c TightSCF CPCM(Water) SP\n\n"
+            keywords + "\n\n"
+            + restart_directive
+            +
             f"%pal nprocs {ranks} end\n"
             f"%maxcore {maxcore}\n\n"
             f"* xyzfile {charge} {mult} input.xyz\n"
