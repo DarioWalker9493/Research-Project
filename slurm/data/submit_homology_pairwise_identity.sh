@@ -12,8 +12,13 @@
 
 set -euo pipefail
 
-cd /data/users/dwalker/Research-Project
-conda activate /data/users/dwalker/conda-envs/research-project
+# Prevent external Python packages from shadowing the conda environment.
+unset PYTHONPATH
+unset PYTHONHOME
+export PYTHONNOUSERSITE=1
 
-python -u src/data/09_homology_split/02_compute_pairwise_identity.py worker \
+cd /data/users/dwalker/Research-Project
+PYTHON="/data/users/dwalker/conda-envs/research-project/bin/python"
+
+"$PYTHON" -u src/data/09_homology_split/02_compute_pairwise_identity.py worker \
     --chunk-id "${SLURM_ARRAY_TASK_ID}"
