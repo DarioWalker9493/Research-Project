@@ -1,0 +1,183 @@
+{
+  "dataset_version": "v1",
+  "population": "Final xTB QC-approved release v1",
+  "dft_final_qc_status": "PENDING",
+  "peptide_count": 8982,
+  "unique_sequences": 8982,
+  "mic_observations": 34746,
+  "bacterial_species": 301,
+  "retained_mic_percentage": 79.8685178374402,
+  "sequence_length": {
+    "count": 8982,
+    "mean": 18.9318637274549,
+    "sd": 9.70646057910631,
+    "min": 1,
+    "q1": 13,
+    "median": 17,
+    "q3": 23,
+    "max": 140
+  },
+  "mic_observations_per_peptide": {
+    "count": 8982,
+    "mean": 3.86840347361389,
+    "sd": 2.66966222869116,
+    "min": 1,
+    "q1": 2,
+    "median": 3,
+    "q3": 5,
+    "max": 24
+  },
+  "log10_mic_ug_ml": {
+    "count": 34746,
+    "mean": 1.26124333238567,
+    "sd": 0.699258757089688,
+    "min": -4.65757731917779,
+    "q1": 0.812886845605381,
+    "median": 1.20411998265592,
+    "q3": 1.71920412831946,
+    "max": 4.55810830163055
+  },
+  "peptide_size_classes": [
+    {
+      "size_class": "S",
+      "count": 1133,
+      "percentage": 12.6141171231352,
+      "length_interval": "1-10"
+    },
+    {
+      "size_class": "M",
+      "count": 4975,
+      "percentage": 55.3885548875529,
+      "length_interval": "11-20"
+    },
+    {
+      "size_class": "L",
+      "count": 1935,
+      "percentage": 21.5430861723447,
+      "length_interval": "21-30"
+    },
+    {
+      "size_class": "XL",
+      "count": 640,
+      "percentage": 7.12536183478067,
+      "length_interval": "31-40"
+    },
+    {
+      "size_class": "XXL",
+      "count": 215,
+      "percentage": 2.39367624137163,
+      "length_interval": "41-50"
+    },
+    {
+      "size_class": ">XXL",
+      "count": 84,
+      "percentage": 0.935203740814963,
+      "length_interval": ">50"
+    }
+  ],
+  "structural_classes": [
+    {
+      "structural_class": "Unmodified backbone",
+      "count": 3427,
+      "percentage": 38.1540859496771
+    },
+    {
+      "structural_class": "Terminally modified backbone",
+      "count": 4567,
+      "percentage": 50.8461367178802
+    },
+    {
+      "structural_class": "Disulfide-containing",
+      "count": 988,
+      "percentage": 10.9997773324427
+    }
+  ],
+  "terminal_modifications": [
+    {
+      "terminal_modification": "None",
+      "count": 4285,
+      "percentage": 47.70652415943
+    },
+    {
+      "terminal_modification": "N-terminal only",
+      "count": 43,
+      "percentage": 0.478735248274326
+    },
+    {
+      "terminal_modification": "C-terminal only",
+      "count": 4348,
+      "percentage": 48.4079269650412
+    },
+    {
+      "terminal_modification": "Both termini",
+      "count": 306,
+      "percentage": 3.40681362725451
+    }
+  ],
+  "disulfide_bond_counts": [
+    {
+      "disulfide_bond_count": "0",
+      "count": 7994,
+      "percentage": 89.0002226675573
+    },
+    {
+      "disulfide_bond_count": "1",
+      "count": 682,
+      "percentage": 7.59296370518815
+    },
+    {
+      "disulfide_bond_count": "2",
+      "count": 135,
+      "percentage": 1.50300601202405
+    },
+    {
+      "disulfide_bond_count": "3",
+      "count": 152,
+      "percentage": 1.69227343576041
+    },
+    {
+      "disulfide_bond_count": "4",
+      "count": 16,
+      "percentage": 0.178134045869517
+    },
+    {
+      "disulfide_bond_count": "5",
+      "count": 1,
+      "percentage": 0.0111333778668448
+    },
+    {
+      "disulfide_bond_count": "6",
+      "count": 1,
+      "percentage": 0.0111333778668448
+    },
+    {
+      "disulfide_bond_count": "7",
+      "count": 1,
+      "percentage": 0.0111333778668448
+    }
+  ],
+  "peptides_with_disulfide_bonds": 988,
+  "total_disulfide_bonds": 1490,
+  "n_terminally_modified": 349,
+  "c_terminally_modified": 4654,
+  "any_terminal_modification": 4697,
+  "source_sha256": {
+    "artifacts/homology_split/v1/master_population.csv": "c9fd905188edcc6ba5f0b10c11076909983073782416f6e340ebfef48e24b32f",
+    "artifacts/homology_split/v1/master_population_summary.json": "8af8506ad7c248ab0a3d1a4065a8318c636909d6395490f3e647e93ecdac2fd4",
+    "data/processed/mic_gram_canonical_homology_v1_population.csv": "9b61c9e620594b863fd05a0d87ae23ad22a0c225900077b4b26083af1b259ca2",
+    "artifacts/alphafold3/af3_final_qc_manifest.csv": "d0ccea69251026c7ca32775d366c193b8b515f0dfa7128b5a13c54adced00541"
+  },
+  "output_sha256": {
+    "dataset_flow.csv": "98e5e25d18f53921a8bffefb9123a99cec4437d42caaf4db79814c040d12a590",
+    "sequence_lengths.csv": "cb6b0a78c74378846e5bafaf2e7217e26d1f7a113343f6fcfe8cc0d3ae299a95",
+    "peptide_size_classes.csv": "9d76bae7e436e23180a6a102b68b62137e9f6d145bef5cb4fe7cf23025cf0f04",
+    "structural_classes.csv": "7e39691d7762e9d83f345815de3c1c6c6a0391169fb3033ff552848d7a82acb7",
+    "terminal_modifications.csv": "c9ea85ea5b0ab04e13c8874b8252d83af9084d078209646dbe34723e92522e14",
+    "disulfide_bond_counts.csv": "d0405ca5cfef778449ac9e1be245a12e8a6dcc22da901be190e130eb947332a7",
+    "observations_per_peptide.csv": "61685c01c8687c02eeda3e4e4be9a5e1943e22d9f94a82710dd3f0455e04e7e8",
+    "mic_distribution.csv": "8c506a4c842c5b77b22060a40ae517de6454742fec64bdc437857ae726b61716",
+    "species_distribution.csv": "4b665dfc1a4149974992796986a7f7b74474a36b9808d28cc77020b5ca287183",
+    "gram_distribution.csv": "dbb7ff9400836c6869659903b05aa9a9db6d2a1b24ff952ff295108a102d1dfc"
+  },
+  "status": "PASS"
+}
