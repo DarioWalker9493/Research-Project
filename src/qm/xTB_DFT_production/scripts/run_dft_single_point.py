@@ -219,6 +219,16 @@ def apply_recovery(row):
     if mode == "ML_RECOVERY_V1":
         return apply_ml_recovery(row)
 
+    if mode == "XL_XXL_RECOVERY_V1":
+
+        from prepare_dft_xl_xxl_recovery import (
+            apply_xl_xxl_recovery,
+        )
+
+        return apply_xl_xxl_recovery(
+            row, ROOT, MANIFEST, OUTPUT, sha, need
+        )
+
     need(
         mode == "S_TIMEOUT_V1",
         f"Unknown recovery mode: {mode}",
