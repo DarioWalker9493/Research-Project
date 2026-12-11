@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='468.00pt' height='252.00pt' viewBox='0 0 468.00 252.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NjguMDB8MC4wMHwyNTIuMDA='>
+    <rect x='0.00' y='0.00' width='468.00' height='252.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwyNTIuMDA=)'>
+<rect x='-0.000000000000064' y='-0.000000000000028' width='468.00' height='252.00' style='stroke-width: 0.97; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpODEuMjl8NDU2LjA0fDIzLjQyfDIyMS45NQ=='>
+    <rect x='81.29' y='23.42' width='374.75' height='198.53' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODEuMjl8NDU2LjA0fDIzLjQyfDIyMS45NQ==)'>
+<rect x='81.29' y='23.42' width='374.75' height='198.53' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
+<polyline points='81.29,221.95 81.29,23.42 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<polyline points='196.86,221.95 196.86,23.42 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<polyline points='312.44,221.95 312.44,23.42 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<polyline points='428.01,221.95 428.01,23.42 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<rect x='81.29' y='40.48' width='198.04' height='40.33' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4477AA;' />
+<rect x='81.29' y='102.52' width='263.91' height='40.33' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #228833;' />
+<rect x='81.29' y='164.56' width='57.09' height='40.33' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CCBB44;' />
+<text x='284.14' y='63.44' style='font-size: 7.68px; font-family: "Nimbus Sans";' textLength='48.16px' lengthAdjust='spacingAndGlyphs'>3,427 (38.2%)</text>
+<text x='350.02' y='125.48' style='font-size: 7.68px; font-family: "Nimbus Sans";' textLength='48.16px' lengthAdjust='spacingAndGlyphs'>4,567 (50.8%)</text>
+<text x='142.56' y='187.52' style='font-size: 7.68px; font-family: "Nimbus Sans";' textLength='41.77px' lengthAdjust='spacingAndGlyphs'>988 (11.0%)</text>
+</g>
+<g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwyNTIuMDA=)'>
+<polyline points='81.29,221.95 81.29,23.42 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<text x='76.81' y='187.64' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "Nimbus Sans";' textLength='69.83px' lengthAdjust='spacingAndGlyphs'>Disulfide-containing</text>
+<text x='76.81' y='125.60' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "Nimbus Sans";' textLength='69.38px' lengthAdjust='spacingAndGlyphs'>Terminally modified</text>
+<text x='76.81' y='63.56' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "Nimbus Sans";' textLength='40.47px' lengthAdjust='spacingAndGlyphs'>Unmodified</text>
+<polyline points='78.80,184.72 81.29,184.72 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='78.80,122.68 81.29,122.68 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='78.80,60.64 81.29,60.64 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='81.29,221.95 456.04,221.95 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<polyline points='81.29,224.44 81.29,221.95 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='196.86,224.44 196.86,221.95 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='312.44,224.44 312.44,221.95 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='428.01,224.44 428.01,221.95 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<text x='81.29' y='232.26' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "Nimbus Sans";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='196.86' y='232.26' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "Nimbus Sans";' textLength='20.02px' lengthAdjust='spacingAndGlyphs'>2,000</text>
+<text x='312.44' y='232.26' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "Nimbus Sans";' textLength='20.02px' lengthAdjust='spacingAndGlyphs'>4,000</text>
+<text x='428.01' y='232.26' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "Nimbus Sans";' textLength='20.02px' lengthAdjust='spacingAndGlyphs'>6,000</text>
+<text x='268.67' y='243.06' text-anchor='middle' style='font-size: 9.00px; font-family: "Nimbus Sans";' textLength='78.55px' lengthAdjust='spacingAndGlyphs'>Number of peptides</text>
+<text x='81.29' y='14.26' style='font-size: 10.00px; font-weight: bold; font-family: "Nimbus Sans";' textLength='86.14px' lengthAdjust='spacingAndGlyphs'>Structural classes</text>
+</g>
+</svg>
