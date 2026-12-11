@@ -120,6 +120,332 @@ Existing ensemble selection was performed on validation data. The exact-sequence
 
 **Verification pending:** Split random seed, grouping key(s), allocation algorithm and exact stored CSV column names.
 
+
+## S2.4. QC-approved benchmark population and descriptive characterization
+
+**Status:** Completed on 11 December 2026 for the
+final xTB QC-approved population. Final DFT calculation
+and electronic-feature QC remain pending.
+
+### S2.4.1. Definition of the shared benchmark population
+
+To enable controlled comparisons between molecular
+representations, a shared benchmark population was
+constructed from the final xTB dataset release v1.
+
+The population was defined by the 8,982 peptides with
+selected, chemistry-QC-approved and provenance-verified
+GFN2-xTB geometries.
+
+The operational xTB dataset manifest was compared
+against the version-controlled release manifest.
+Both manifests contained identical peptide populations
+and geometry checksums.
+
+All 8,982 peptides were independently confirmed to
+belong to the AlphaFold 3 SCREEN_PASS cohort.
+
+Peptide identifiers, amino-acid sequences, sequence
+lengths and peptide-group assignments were checked
+for consistency against the original experimental
+modelling dataset.
+
+All associated peptide-species MIC observations were
+retained without additional activity-based filtering.
+
+| Dataset characteristic | Count |
+|---|---:|
+| Original canonical peptide population | 10,354 |
+| AlphaFold 3 SCREEN_PASS population | 9,576 |
+| Final xTB-approved benchmark population | 8,982 |
+| Unique amino-acid sequences | 8,982 |
+| Unique peptide groups | 8,982 |
+| Direct xTB QC_PASS entries | 8,948 |
+| Inherited xTB QC_PASS entries | 34 |
+| Original MIC observations | 43,504 |
+| Retained MIC observations | 34,746 |
+| Excluded MIC observations | 8,758 |
+| Original bacterial species | 350 |
+| Retained bacterial species | 301 |
+
+The shared benchmark retained 79.87% of the original
+experimental MIC observations.
+
+All subsequent sequence-based, structure-based,
+quantum-chemical and multimodal benchmark models
+are intended to use this identical peptide population,
+experimental observation set and homology-aware
+train/validation/test assignment.
+
+If permanently unsuccessful DFT calculations or
+required feature-validation failures are identified,
+the corresponding peptides and observations must be
+excluded consistently across all final comparative models.
+The partition assignments of the remaining peptides
+will be preserved.
+
+The previous exact-sequence benchmark is retained as
+a historical development-stage evaluation.
+
+### S2.4.2. Peptide sequence-length distribution
+
+Sequence lengths were calculated from the canonical
+amino-acid sequences and independently verified
+against the master population manifest.
+
+Descriptive statistics were calculated at the peptide
+level to avoid weighting peptides according to their
+number of experimental observations.
+
+| Statistic | Sequence length (amino acids) |
+|---|---:|
+| Mean | 18.93 |
+| Standard deviation | 9.71 |
+| Minimum | 1 |
+| First quartile | 13 |
+| Median | 17 |
+| Third quartile | 23 |
+| Maximum | 140 |
+
+For descriptive visualization, peptides were grouped
+into five consecutive ten-residue intervals and one
+open-ended upper interval.
+
+| Size class | Sequence length | Peptides | Percentage |
+|---|---:|---:|---:|
+| S | 1–10 | 1,133 | 12.61% |
+| M | 11–20 | 4,975 | 55.39% |
+| L | 21–30 | 1,935 | 21.54% |
+| XL | 31–40 | 640 | 7.13% |
+| XXL | 41–50 | 215 | 2.39% |
+| >XXL | >50 | 84 | 0.94% |
+| **Total** | | **8,982** | **100%** |
+
+These intervals are descriptive categories rather
+than established biological AMP classes. They are
+independent of the atom-count-based DFT computational
+resource categories.
+
+The complete sequence-length distribution was also
+retained at single-residue resolution.
+
+### S2.4.3. Structural and chemical composition
+
+Structural classes were assigned using the original
+AlphaFold 3 structural cohort annotations.
+
+| Structural class | Peptides | Percentage |
+|---|---:|---:|
+| Unmodified backbone | 3,427 | 38.15% |
+| Terminally modified backbone | 4,567 | 50.85% |
+| Disulfide-containing | 988 | 11.00% |
+
+Terminal modification frequencies were independently
+calculated using the chemical annotations in the
+experimental modelling dataset.
+
+| Terminal modification | Peptides | Percentage |
+|---|---:|---:|
+| None | 4,285 | 47.71% |
+| N-terminal only | 43 | 0.48% |
+| C-terminal only | 4,348 | 48.41% |
+| Both termini | 306 | 3.41% |
+
+Overall, 4,697 peptides contained at least one terminal
+modification. N-terminal modifications were present
+in 349 peptides and C-terminal modifications in 4,654
+peptides.
+
+Terminal modification categories and structural cohort
+categories are distinct classifications. In particular,
+disulfide-containing peptides may additionally carry
+terminal modifications.
+
+### S2.4.4. Disulfide connectivity
+
+Disulfide bond counts were obtained from the original
+DBAASP-derived peptide chemistry annotations.
+
+A total of 988 peptides contained annotated disulfide
+bonds, corresponding to 11.00% of the benchmark
+population.
+
+The total number of annotated disulfide bonds was 1,490.
+
+| Disulfide bonds per peptide | Peptide count |
+|---:|---:|
+| 0 | 7,994 |
+| 1 | 682 |
+| 2 | 135 |
+| 3 | 152 |
+| 4 | 16 |
+| 5 | 1 |
+| 6 | 1 |
+| 7 | 1 |
+
+These counts describe annotated molecular connectivity
+rather than independently experimentally validated
+three-dimensional conformations.
+
+### S2.4.5. Experimental MIC and bacterial coverage
+
+The benchmark comprised 34,746 peptide-species MIC
+observations distributed across 301 bacterial species.
+
+| Statistic | MIC observations per peptide |
+|---|---:|
+| Mean | 3.8684 |
+| Standard deviation | 2.6697 |
+| Minimum | 1 |
+| First quartile | 2 |
+| Median | 3 |
+| Third quartile | 5 |
+| Maximum | 24 |
+
+The regression target was defined as the base-10
+logarithm of MIC expressed in micrograms per millilitre,
+consistent with the target definition in Section S2.2.
+
+| Statistic | Log10 MIC target |
+|---|---:|
+| Mean | 1.2612 |
+| Standard deviation | 0.6993 |
+| Minimum | -4.6576 |
+| First quartile | 0.8129 |
+| Median | 1.2041 |
+| Third quartile | 1.7192 |
+| Maximum | 4.5581 |
+
+The MIC target distribution was visualized using
+fixed-width histogram intervals of 0.25 logarithmic
+units.
+
+All experimental observations were assigned a
+Gram-positive or Gram-negative classification.
+
+| Gram classification | MIC observations | Percentage |
+|---|---:|---:|
+| Gram-negative | 19,063 | 54.86% |
+| Gram-positive | 15,683 | 45.14% |
+
+The three most frequently represented bacterial
+species were Escherichia coli (6,751 observations),
+Staphylococcus aureus (5,904 observations) and
+Pseudomonas aeruginosa (4,270 observations).
+
+Together, these species accounted for approximately
+48.71% of the experimental observations.
+
+The complete species-frequency distribution was
+retained to support subsequent analysis of species
+imbalance and species-aware model performance.
+
+### S2.4.6. Statistical analysis and visualization software
+
+Descriptive statistical analyses and publication
+figures were generated on the IBU computing cluster
+using R version 4.3.2 (2023-10-31).
+
+The following software modules were loaded:
+
+- R/4.3.2-foss-2021a
+- R-bundle-IBU/2023121400-foss-2021a-R-4.3.2
+- R-bundle-CRAN/2023.11-foss-2021a
+
+Data visualization was performed using ggplot2.
+Multi-panel figures were assembled using patchwork.
+JSON-based statistical and provenance records were
+processed using jsonlite, and SVG graphics were
+exported using svglite.
+
+Cairo graphics support was confirmed.
+The ragg package was also available in the environment.
+
+Exact package versions and runtime environment
+information were retained through R sessionInfo()
+records for both statistical analysis and plotting.
+
+Descriptive statistics included arithmetic means,
+sample standard deviations, medians, quartiles,
+minima, maxima and categorical frequencies.
+
+Quantiles were calculated using the default R
+quantile algorithm (type 7).
+
+Sequence length, structural class, terminal
+modification and disulfide statistics were calculated
+at the peptide level.
+
+MIC distributions, bacterial species frequencies
+and Gram classification frequencies were calculated
+at the experimental observation level.
+
+No inferential statistical tests were applied during
+this descriptive characterization.
+
+### S2.4.7. Publication figures and reproducibility
+
+Two multi-panel figures and nine standalone figures
+were generated.
+
+The main dataset overview contains:
+
+- Panel A: sequential dataset curation.
+- Panel B: peptide sequence-length classes.
+- Panel C: structural cohort composition.
+- Panel D: experimental MIC coverage per peptide.
+
+The supplementary dataset overview contains:
+
+- Panel A: complete sequence-length distribution.
+- Panel B: terminal modification categories.
+- Panel C: annotated disulfide bond counts.
+- Panel D: logarithmic MIC target distribution.
+- Panel E: the 15 most frequently represented species.
+- Panel F: Gram classification frequencies.
+
+All 11 figures were exported in PDF, SVG and PNG
+formats, resulting in 33 graphics files. PNG images
+were exported at 600 dpi.
+
+Before statistical analysis, SHA256 checksums of the
+master population, experimental observations and
+AF3 quality-control manifest were verified against
+the frozen population records.
+
+The plotting workflow independently verified the
+checksums of the generated statistical tables.
+
+SHA256 checksums were also generated for all
+exported graphics.
+
+The following project records support reproducibility:
+
+| Purpose | Project path |
+|---|---|
+| Master population builder | `src/data/09_homology_split/01_build_master_population.py` |
+| Frozen peptide population | `artifacts/homology_split/v1/master_population.csv` |
+| Population summary | `artifacts/homology_split/v1/master_population_summary.json` |
+| Experimental benchmark observations | `data/processed/mic_gram_canonical_homology_v1_population.csv` |
+| Statistical analysis script | `figures/dataset/01_describe_master_population.R` |
+| Publication plotting script | `figures/dataset/02_plot_dataset_characteristics.R` |
+| Statistical tables and summary | `artifacts/homology_split/v1/descriptive_statistics/` |
+| R runtime environment records | `artifacts/homology_split/v1/descriptive_statistics/R_session_info.txt` and `R_plotting_session_info.txt` |
+| Generated figures | `figures/dataset/` |
+| Figure integrity checksums | `figures/dataset/SHA256SUMS` |
+
+Both the descriptive statistical workflow and the
+figure-generation workflow completed successfully
+on 11 December 2026.
+
+**Release limitation:** This characterization describes
+the frozen xTB-approved benchmark population.
+Final DFT acceptance, electronic-feature availability
+and homology-aware partitioning remain to be verified.
+The descriptive statistics and publication figures
+must be updated if the definitive integrated dataset
+population changes.
+
 ---
 
 # S3. Peptide chemical annotation and structural scope
