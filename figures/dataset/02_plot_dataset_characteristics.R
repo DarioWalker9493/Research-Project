@@ -406,11 +406,11 @@ p_flow <- ggplot(
 
     values = c(
 
-      "Canonical dataset" = GREY,
+      "Canonical peptide dataset" = GREY,
 
-      "AF3 SCREEN_PASS" = BLUE,
+      "AF3 QC-pass cohort" = BLUE,
 
-      "Final xTB release" = TEAL
+      "GFN2-xTB/DFT QC-approved benchmark" = TEAL
     )
   ) +
 

@@ -1,4 +1,4 @@
 "stage","peptide_count","retained_percentage"
-"Canonical dataset",10354,100
-"AF3 SCREEN_PASS",9576,92.4859957504346
-"Final xTB release",8982,86.7490824802009
+"Canonical peptide dataset",10354,100
+"AF3 QC-pass cohort",9576,92.4859957504346
+"GFN2-xTB/DFT QC-approved benchmark",8982,86.7490824802009

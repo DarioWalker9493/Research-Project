@@ -264,9 +264,9 @@ c_mod <- as_boolean(
 flow <- data.frame(
 
   stage = c(
-    "Canonical dataset",
-    "AF3 SCREEN_PASS",
-    "Final xTB release"
+    "Canonical peptide dataset",
+    "AF3 QC-pass cohort",
+    "GFN2-xTB/DFT QC-approved benchmark"
   ),
 
   peptide_count = c(
