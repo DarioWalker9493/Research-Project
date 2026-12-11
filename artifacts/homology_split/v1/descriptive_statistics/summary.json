@@ -168,7 +168,7 @@
     "artifacts/alphafold3/af3_final_qc_manifest.csv": "d0ccea69251026c7ca32775d366c193b8b515f0dfa7128b5a13c54adced00541"
   },
   "output_sha256": {
-    "dataset_flow.csv": "22e11a30e3042fb97aa645d70fc1919a0c0d05a05e4c5ebb7f94d152b3e89956",
+    "dataset_flow.csv": "ab41d48d431160eedf734496f7fe85b989df49cac607213346e3ab9ef993d627",
     "sequence_lengths.csv": "cb6b0a78c74378846e5bafaf2e7217e26d1f7a113343f6fcfe8cc0d3ae299a95",
     "peptide_size_classes.csv": "9d76bae7e436e23180a6a102b68b62137e9f6d145bef5cb4fe7cf23025cf0f04",
     "structural_classes.csv": "7e39691d7762e9d83f345815de3c1c6c6a0391169fb3033ff552848d7a82acb7",

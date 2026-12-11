@@ -410,7 +410,7 @@ p_flow <- ggplot(
 
       "AF3 QC-pass cohort" = BLUE,
 
-      "GFN2-xTB/DFT QC-approved benchmark" = TEAL
+      "GFN2-xTB/DFT\nQC-approved benchmark" = TEAL
     )
   ) +
 

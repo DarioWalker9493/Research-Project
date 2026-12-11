@@ -266,7 +266,7 @@ flow <- data.frame(
   stage = c(
     "Canonical peptide dataset",
     "AF3 QC-pass cohort",
-    "GFN2-xTB/DFT QC-approved benchmark"
+    "GFN2-xTB/DFT\nQC-approved benchmark"
   ),
 
   peptide_count = c(
