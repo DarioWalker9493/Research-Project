@@ -1,0 +1,5 @@
+"category","count"
+"Training only",130
+"Training + validation",26
+"Training + test",26
+"All three partitions",119

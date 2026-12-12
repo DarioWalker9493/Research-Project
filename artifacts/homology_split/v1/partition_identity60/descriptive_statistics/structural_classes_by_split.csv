@@ -1,0 +1,10 @@
+"split","structural_class","count","percentage"
+"train","disulfide",770,10.7093184979138
+"val","disulfide",117,13.0289532293987
+"test","disulfide",101,11.2975391498881
+"train","simple_backbone_terminal_modified",3695,51.3908205841446
+"val","simple_backbone_terminal_modified",432,48.1069042316258
+"test","simple_backbone_terminal_modified",440,49.2170022371365
+"train","simple_backbone_unmodified",2725,37.8998609179416
+"val","simple_backbone_unmodified",349,38.8641425389755
+"test","simple_backbone_unmodified",353,39.4854586129754

@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "identity_threshold_pct": 60,
+  "peptide_count": 8982,
+  "mic_observations": 34746,
+  "species_count": 301,
+  "training_species_count": 301,
+  "homology_clusters": 1540,
+  "largest_cluster": 4992,
+  "total_pairs_audited": 40333671,
+  "cross_partition_pairs": 13687292,
+  "identity_violations": 0,
+  "max_cross_partition_identity_pct": 59.5744680851064,
+  "mic_bin_width": 0.25,
+  "dft_final_qc": "PENDING",
+  "partition_summary": [
+    {
+      "split": "train",
+      "peptides": 7190,
+      "peptide_pct": 80.0489868626141,
+      "mic_observations": 27805,
+      "mic_pct": 80.0235998388304,
+      "species": 301,
+      "clusters": 885,
+      "mean_sequence_length": 18.6293463143255,
+      "mean_log10_mic": 1.25323486964788
+    },
+    {
+      "split": "val",
+      "peptides": 898,
+      "peptide_pct": 9.99777332442663,
+      "mic_observations": 3467,
+      "mic_pct": 9.97812697864502,
+      "species": 145,
+      "clusters": 336,
+      "mean_sequence_length": 20.1046770601336,
+      "mean_log10_mic": 1.30517107157017
+    },
+    {
+      "split": "test",
+      "peptides": 894,
+      "peptide_pct": 9.95323981295925,
+      "mic_observations": 3474,
+      "mic_pct": 9.99827318252461,
+      "species": 145,
+      "clusters": 319,
+      "mean_sequence_length": 20.1868008948546,
+      "mean_log10_mic": 1.28150177644772
+    }
+  ],
+  "species_overlap": [
+    {
+      "category": "Training only",
+      "count": 130
+    },
+    {
+      "category": "Training + validation",
+      "count": 26
+    },
+    {
+      "category": "Training + test",
+      "count": 26
+    },
+    {
+      "category": "All three partitions",
+      "count": 119
+    }
+  ],
+  "source_sha256": {
+    "split_summary": "6125c03366a0491c18ffcb2d2e7df99ebcb69179f8fc88725153ecbe5306649f",
+    "validation_summary": "bc4317d95853fc5d74cb38f6fe4020636bf864acaa38e779155d10048ded02a2",
+    "cluster_analysis_summary": "78a74d53df43154db620b189df07468bc410d5c675182d71e2ab67162606738f",
+    "model_dataset": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35"
+  },
+  "output_sha256": {
+    "cluster_size_distribution.csv": "fd1aeed090b5d8e4ce6fa4d41b7ba1232cd4b6acb93c836fed6c0d63e418e010",
+    "cross_partition_identity.csv": "046a77fe3bff24ae83fd466b27f820c9ff2e6eb0b9ebe5e0902725484796a2ce",
+    "descriptive_statistics_by_split.csv": "d43360ade6c9284d4087813d2b9c1e18a31bac0fc2dabf1cfaaa3478aa3470d3",
+    "mic_distribution_by_split.csv": "012a447f4fc8be59a887302fe8f53bafe9ec23ad26b4c34cb73407e6e050d4ea",
+    "partition_summary.csv": "68a06356fbc1336f56a631249e311428d6143811486cf264b5e43fd4b3debeeb",
+    "sequence_length_by_split.csv": "1b82a8a0d8cb2b12cf2529cf64bb2f53b3610c38f395ef30e4429635de52f2fd",
+    "species_distribution_by_split.csv": "36218a2a408c9bd4a304c827c58b2dbd3556dbff35fa310c61d5823daf01ae77",
+    "species_overlap.csv": "dc7f98e77b8ff7388a6b2ff8f4d228dacc930157d265bd87fb3279e86b8d99d5",
+    "structural_classes_by_split.csv": "00f9647005820d13f0178e4bf42218d38d6d76e97a98781360bc159344e5e815",
+    "threshold_comparison.csv": "55377034dbf777ff18d843cd749da4d88cc0c2ce0493b59242c69e6207796397"
+  }
+}
