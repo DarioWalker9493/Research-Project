@@ -205,11 +205,12 @@ p_threshold <- ggplot(
   ) +
   geom_text(
     aes(label = sprintf("%.1f%%", largest_cluster_pct)),
-    vjust = -0.8,
+    vjust = -1.4,
     size = 2.8
   ) +
   scale_x_continuous(
-    breaks = c(50, 60, 70, 80)
+    breaks = c(50, 60, 70, 80),
+    expand = expansion(mult = c(0.12, 0.12))
   ) +
   scale_y_continuous(
     limits = c(0, 100),
@@ -245,6 +246,16 @@ allocation$population <- factor(
   levels = c("MIC observations", "Peptides")
 )
 
+allocation <- allocation[
+  order(allocation$population, allocation$split),
+]
+
+allocation$label_position <- ave(
+  allocation$percentage,
+  allocation$population,
+  FUN = function(x) cumsum(x) - x / 2
+)
+
 p_partition <- ggplot(
   allocation,
   aes(
@@ -258,12 +269,15 @@ p_partition <- ggplot(
     position = position_stack(reverse = TRUE)
   ) +
   geom_text(
-    aes(label = sprintf("%.1f%%", percentage)),
-    position = position_stack(
-      vjust = 0.5,
-      reverse = TRUE
+    data = allocation,
+    aes(
+      x = as.numeric(population) + 0.36,
+      y = label_position,
+      label = sprintf("%.0f%%", percentage)
     ),
-    size = 2.7,
+    inherit.aes = FALSE,
+    vjust = 0,
+    size = 2.5,
     colour = DARK
   ) +
   coord_flip() +
