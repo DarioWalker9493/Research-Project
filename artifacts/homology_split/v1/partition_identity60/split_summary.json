@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "identity_threshold_pct": 60,
+  "identity_threshold_operator": ">=",
+  "clustering_method": "Connected components",
+  "partitioning_method": "Multi-start greedy species coverage, weighted allocation and local refinement",
+  "seed": 42,
+  "optimization_restarts": 32,
+  "selected_restart": 16,
+  "objective": 0.0365508170933774,
+  "target_fractions": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "peptide_count": 8982,
+  "mic_observation_count": 34746,
+  "cluster_count": 1540,
+  "species_count": 301,
+  "training_species_count": 301,
+  "excluded_peptides": 0,
+  "excluded_observations": 0,
+  "cross_partition_clusters": 0,
+  "independent_pairwise_leakage_audit": "PENDING",
+  "dft_final_qc": "PENDING",
+  "balance_feature_weights": {
+    "peptide_count": 4.0,
+    "mic_observation_count": 4.0,
+    "structure_disulfide": 0.3333333333333333,
+    "structure_simple_backbone_terminal_modified": 0.3333333333333333,
+    "structure_simple_backbone_unmodified": 0.3333333333333333,
+    "length_bin_0": 0.16666666666666666,
+    "length_bin_1": 0.16666666666666666,
+    "length_bin_2": 0.16666666666666666,
+    "length_bin_3": 0.16666666666666666,
+    "length_bin_4": 0.16666666666666666,
+    "length_bin_5": 0.16666666666666666,
+    "mic_bin_0": 0.2,
+    "mic_bin_1": 0.2,
+    "mic_bin_2": 0.2,
+    "mic_bin_3": 0.2,
+    "mic_bin_4": 0.2
+  },
+  "sequence_length_bin_boundaries": [
+    11,
+    21,
+    31,
+    41,
+    51
+  ],
+  "log10_mic_bin_boundaries": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "partition_summary": [
+    {
+      "split": "train",
+      "peptides": 7190,
+      "peptide_pct": 80.04898686261411,
+      "mic_observations": 27805,
+      "mic_pct": 80.02359983883036,
+      "species": 301,
+      "clusters": 885,
+      "mean_sequence_length": 18.629346314325453,
+      "mean_log10_mic": 1.2532348696478828
+    },
+    {
+      "split": "val",
+      "peptides": 898,
+      "peptide_pct": 9.997773324426632,
+      "mic_observations": 3467,
+      "mic_pct": 9.978126978645024,
+      "species": 145,
+      "clusters": 336,
+      "mean_sequence_length": 20.104677060133632,
+      "mean_log10_mic": 1.305171071570173
+    },
+    {
+      "split": "test",
+      "peptides": 894,
+      "peptide_pct": 9.953239812959252,
+      "mic_observations": 3474,
+      "mic_pct": 9.998273182524606,
+      "species": 145,
+      "clusters": 319,
+      "mean_sequence_length": 20.186800894854585,
+      "mean_log10_mic": 1.2815017764477215
+    }
+  ],
+  "source_sha256": {
+    "artifacts/homology_split/v1/master_population.csv": "c9fd905188edcc6ba5f0b10c11076909983073782416f6e340ebfef48e24b32f",
+    "artifacts/homology_split/v1/master_population_summary.json": "8af8506ad7c248ab0a3d1a4065a8318c636909d6395490f3e647e93ecdac2fd4",
+    "artifacts/homology_split/v1/cluster_analysis/cluster_assignments.csv": "7deedb724aac9b2c73ed448daccd78204f24f3b1a29329eabfa9d4613387a69b",
+    "artifacts/homology_split/v1/cluster_analysis/cluster_analysis_summary.json": "78a74d53df43154db620b189df07468bc410d5c675182d71e2ab67162606738f",
+    "data/processed/mic_gram_canonical_homology_v1_population.csv": "9b61c9e620594b863fd05a0d87ae23ad22a0c225900077b4b26083af1b259ca2"
+  },
+  "output_sha256": {
+    "artifacts/homology_split/v1/partition_identity60/cluster_split_manifest.csv": "6ddd6a12987308d8650be2303fecee8e46340486fe29e68640d26b5884cb77f3",
+    "artifacts/homology_split/v1/partition_identity60/optimization_restarts.csv": "4d1807bd838944dbefe2f52f363f8009ed7650cebcafbf4ef0bc6f4aeadc14d8",
+    "artifacts/homology_split/v1/partition_identity60/partition_summary.csv": "0e7006c91c0d32b848873c1fa8e40b286c90f49dec135ea6103e9cc7fb812078",
+    "artifacts/homology_split/v1/partition_identity60/peptide_split_manifest.csv": "029130d5354ac3cf64f2919b8ca1c1020a60367098e7c12da8aa40fcca3df4c8",
+    "artifacts/homology_split/v1/partition_identity60/species_coverage.csv": "f348e987e16b022712c762ce19e59abc6f084953e24674c55c650d2f0b951339"
+  },
+  "model_output_sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35"
+}
