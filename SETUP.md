@@ -1,6 +1,6 @@
 # Research Project Setup
 
-Computational environment for the antimicrobial peptide prediction and design project.
+Computational environment for the multimodal species-specific antimicrobial peptide prediction project.
 
 ## Cluster
 
@@ -44,6 +44,7 @@ Exact versions are stored in pyproject.toml and uv.lock.
 
 ## GPU environment
 
+IBU-Cluster:
 GPU partition:
     pgpu
 
@@ -113,12 +114,8 @@ Peptide modification features remain part of the peptide representation.
 
 ## Dataset split
 
-Initial benchmark:
-    data/processed/mic_gram_canonical_sequence_split.csv
 
-The split is exact-sequence-disjoint between train, validation and test.
-
-A stricter homology-cluster split will be evaluated separately later.
+Homology-cluster split will be evaluated separately later.
 
 ## Git
 
@@ -129,9 +126,8 @@ Track:
 - pyproject.toml
 - uv.lock
 
-Do not commit:
+Not committed:
 - .venv
-- Hugging Face cache
-- ESM embeddings
 - trained models
 - checkpoints
+- large files e.g datasets
