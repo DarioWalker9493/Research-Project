@@ -1,0 +1,1194 @@
+{
+  "status": "PASS",
+  "dataset_path": "dataset/split/homology_split",
+  "population_status": "XTB_QC_APPROVED",
+  "homology_split_validation": "PASS",
+  "dft_final_qc": "PENDING",
+  "identity_threshold_pct": 60,
+  "peptide_count": 8982,
+  "mic_observation_count": 34746,
+  "training_species_count": 301,
+  "total_species_count": 301,
+  "homology_clusters": 1540,
+  "cross_partition_identity_violations": 0,
+  "pairwise_alignment_count": 40333671,
+  "file_count": 235,
+  "total_bytes": 254413163,
+  "files": {
+    "cluster_analysis/cluster_analysis_summary.json": {
+      "source": "artifacts/homology_split/v1/cluster_analysis/cluster_analysis_summary.json",
+      "sha256": "78a74d53df43154db620b189df07468bc410d5c675182d71e2ab67162606738f",
+      "bytes": 912
+    },
+    "cluster_analysis/cluster_assignments.csv": {
+      "source": "artifacts/homology_split/v1/cluster_analysis/cluster_assignments.csv",
+      "sha256": "7deedb724aac9b2c73ed448daccd78204f24f3b1a29329eabfa9d4613387a69b",
+      "bytes": 471117
+    },
+    "cluster_analysis/cluster_sizes.csv": {
+      "source": "artifacts/homology_split/v1/cluster_analysis/cluster_sizes.csv",
+      "sha256": "aaf9d15b692ef00fc03e78ac7439c35aa9fadcff67afbc14ee91c758ec368af9",
+      "bytes": 101090
+    },
+    "cluster_analysis/threshold_comparison.csv": {
+      "source": "artifacts/homology_split/v1/cluster_analysis/threshold_comparison.csv",
+      "sha256": "9f1a976baf590ed106a3b9ce68d1433290d150e42d7b376923b1df690328d0bf",
+      "bytes": 735
+    },
+    "cluster_split_manifest.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/cluster_split_manifest.csv",
+      "sha256": "6ddd6a12987308d8650be2303fecee8e46340486fe29e68640d26b5884cb77f3",
+      "bytes": 34636
+    },
+    "descriptive_statistics/R_plotting_session_info.txt": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/R_plotting_session_info.txt",
+      "sha256": "9e06d78b4441b1b2ed9181ebf594412b096003f92194c8b190f4f5f5339499d7",
+      "bytes": 1377
+    },
+    "descriptive_statistics/R_session_info.txt": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/R_session_info.txt",
+      "sha256": "c5341d31adec822275b4e6dab63e769c8f3326d67d79580ba21d44ea9b07aeed",
+      "bytes": 824
+    },
+    "descriptive_statistics/cluster_size_distribution.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/cluster_size_distribution.csv",
+      "sha256": "fd1aeed090b5d8e4ce6fa4d41b7ba1232cd4b6acb93c836fed6c0d63e418e010",
+      "bytes": 237
+    },
+    "descriptive_statistics/cross_partition_identity.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/cross_partition_identity.csv",
+      "sha256": "046a77fe3bff24ae83fd466b27f820c9ff2e6eb0b9ebe5e0902725484796a2ce",
+      "bytes": 222
+    },
+    "descriptive_statistics/descriptive_statistics_by_split.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/descriptive_statistics_by_split.csv",
+      "sha256": "d43360ade6c9284d4087813d2b9c1e18a31bac0fc2dabf1cfaaa3478aa3470d3",
+      "bytes": 742
+    },
+    "descriptive_statistics/mic_distribution_by_split.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/mic_distribution_by_split.csv",
+      "sha256": "012a447f4fc8be59a887302fe8f53bafe9ec23ad26b4c34cb73407e6e050d4ea",
+      "bytes": 5065
+    },
+    "descriptive_statistics/partition_summary.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/partition_summary.csv",
+      "sha256": "68a06356fbc1336f56a631249e311428d6143811486cf264b5e43fd4b3debeeb",
+      "bytes": 401
+    },
+    "descriptive_statistics/sequence_length_by_split.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/sequence_length_by_split.csv",
+      "sha256": "1b82a8a0d8cb2b12cf2529cf64bb2f53b3610c38f395ef30e4429635de52f2fd",
+      "bytes": 8970
+    },
+    "descriptive_statistics/species_distribution_by_split.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/species_distribution_by_split.csv",
+      "sha256": "36218a2a408c9bd4a304c827c58b2dbd3556dbff35fa310c61d5823daf01ae77",
+      "bytes": 42355
+    },
+    "descriptive_statistics/species_overlap.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/species_overlap.csv",
+      "sha256": "dc7f98e77b8ff7388a6b2ff8f4d228dacc930157d265bd87fb3279e86b8d99d5",
+      "bytes": 114
+    },
+    "descriptive_statistics/structural_classes_by_split.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/structural_classes_by_split.csv",
+      "sha256": "00f9647005820d13f0178e4bf42218d38d6d76e97a98781360bc159344e5e815",
+      "bytes": 533
+    },
+    "descriptive_statistics/summary.json": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/summary.json",
+      "sha256": "5250d3ab07265278fc3ba08e64bcc6e40c01651d34fb3a61da4df3768a4ea77b",
+      "bytes": 3129
+    },
+    "descriptive_statistics/threshold_comparison.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/descriptive_statistics/threshold_comparison.csv",
+      "sha256": "55377034dbf777ff18d843cd749da4d88cc0c2ce0493b59242c69e6207796397",
+      "bytes": 732
+    },
+    "master_population.csv": {
+      "source": "artifacts/homology_split/v1/master_population.csv",
+      "sha256": "c9fd905188edcc6ba5f0b10c11076909983073782416f6e340ebfef48e24b32f",
+      "bytes": 1608414
+    },
+    "master_population_summary.json": {
+      "source": "artifacts/homology_split/v1/master_population_summary.json",
+      "sha256": "8af8506ad7c248ab0a3d1a4065a8318c636909d6395490f3e647e93ecdac2fd4",
+      "bytes": 1555
+    },
+    "mic_observations.csv": {
+      "source": "data/processed/mic_gram_canonical_homology_v1_split60.csv",
+      "sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+      "bytes": 7663557
+    },
+    "optimization_restarts.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/optimization_restarts.csv",
+      "sha256": "4d1807bd838944dbefe2f52f363f8009ed7650cebcafbf4ef0bc6f4aeadc14d8",
+      "bytes": 1043
+    },
+    "pairwise_identity/chunks/chunk_manifest.csv": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/chunks/chunk_manifest.csv",
+      "sha256": "0011148dc490e0b7632a178c1cc8d15153032f3399aa903a29509b75a33c744c",
+      "bytes": 5679
+    },
+    "pairwise_identity/pair_index.csv": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/pair_index.csv",
+      "sha256": "62b4f8f6e4b8edd3e30af164711159fcc59138b3b78b4d2f61421d5b7a37c7ad",
+      "bytes": 312867
+    },
+    "pairwise_identity/pairwise_merge_summary.json": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/pairwise_merge_summary.json",
+      "sha256": "df4f25ea3a9c137624a038fa61fd6b5cdb685c2a2bf7e886a801e03b236a9d8b",
+      "bytes": 18990
+    },
+    "pairwise_identity/pairwise_prepare_summary.json": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/pairwise_prepare_summary.json",
+      "sha256": "d84da8a4484f9c39655405d041d31a1f73bf398ceab952218e7d674a491d13a3",
+      "bytes": 101
+    },
+    "pairwise_identity/results/chunk_00000.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00000.npy",
+      "sha256": "e6ba18b014f88cec4e75eaf3c6ac649b26478c82034915999a51a24546381419",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00001.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00001.npy",
+      "sha256": "78c0820f521d232729aaf69e6d4d0d2057219bbcd038c4c015f84b53fbea55bf",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00002.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00002.npy",
+      "sha256": "646ce2a542a53159fc35a7451626a2ee5c7cddc29e78bd3a48ff13d9bfdf552d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00003.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00003.npy",
+      "sha256": "e57dc5382467db020e34cc84326532cd2152a08f55facd1c40185bc6b51fc0a9",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00004.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00004.npy",
+      "sha256": "9c9e772f61aa37ff775a66e92933da313d8e46bc8de4ff2fb01bd59ebb87f3bd",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00005.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00005.npy",
+      "sha256": "34b5a28df79f13018611efbd642cb728f35dde3e99298168b9cb5ca1840cd6ae",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00006.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00006.npy",
+      "sha256": "5cd9e5319b80b486e474423a5b3b3da50ca29303c4dd601ceb67993757fbc73c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00007.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00007.npy",
+      "sha256": "86dd52440cbb261299d1b28a3d6515a28031bbac3784cdce4fd7df1fd3b79073",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00008.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00008.npy",
+      "sha256": "68980acda49cd7fcfc640d0d06304f5629734ca3f178d27a6ea53ac82c1bd987",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00009.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00009.npy",
+      "sha256": "6363e7db5e842164331c30639d9058d0acb2151afb21940f12e9ae6ca8dade4f",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00010.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00010.npy",
+      "sha256": "3b3edce9b9af9cea0174290b26dd800bd82d192a1b4aec3bb72b2dede73dd8dc",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00011.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00011.npy",
+      "sha256": "bcc62f8398dd89235c21e5e8165890d329ef683e313e17ab877dd966fabdcfcd",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00012.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00012.npy",
+      "sha256": "2c4f3d94059f154837ca06ee8ad8907f020ebd9043929901ce55f84ee76d7ca9",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00013.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00013.npy",
+      "sha256": "f95a2053f6d741300de706e1f40652fe0148eec3ff4d3dbbb32debe0bef7632a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00014.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00014.npy",
+      "sha256": "1c519b03db9ef45e8a81f8dfe613449311e1b40fb18268202d6733511f8a12ad",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00015.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00015.npy",
+      "sha256": "1f9495b3e8f6238d63feca932eecb16537f827d24ef34a9941dedcf801193ba1",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00016.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00016.npy",
+      "sha256": "7ccb11948716f803267159e6985a758395955a0fbe9a36a151a2b841281203bf",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00017.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00017.npy",
+      "sha256": "c8dff52a3568230cb38298b5122f455fc824c21b94829e8741e2cd25d76002bc",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00018.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00018.npy",
+      "sha256": "52567164720f2ef6c97453db3e3911aeaa9d65d637d3479b913ae43202b73d4e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00019.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00019.npy",
+      "sha256": "c32498b2091928b5d63e7cbc8c463250220c95bc7bf9552ca7381ea47b04fc44",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00020.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00020.npy",
+      "sha256": "69be0123f20ad26cc121d9988cf20cdd7349f9329d7b439ae9f76608f3c76ffc",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00021.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00021.npy",
+      "sha256": "7694d655ce75d0f0a4f2dc21034dc3ed877cc4ad77b30a1b024df2176ad96d73",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00022.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00022.npy",
+      "sha256": "0d16eb6bd01eba0a19abb3fff4e8a2f3d3693e6254fb96cca4513443da6b939c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00023.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00023.npy",
+      "sha256": "3c009d32670266a8544fee18d4957d0074711d28788ec0e15b40ad97e36ab3d8",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00024.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00024.npy",
+      "sha256": "9095bdee875b39d6ae2639a9f62ff6b303f6e4ccae6410736ac623c5c2db1685",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00025.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00025.npy",
+      "sha256": "27ce4b91a020e1773490ba4190360ee07318953469f35007e62d3c54d3a4bbf6",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00026.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00026.npy",
+      "sha256": "3c29d873660fcde2c564020816d19056ee8385a1dc86c0caa3b370605b9d647e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00027.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00027.npy",
+      "sha256": "54bccc86dcabff8bd0a2c3ec71bcb539f9fdacbc1f541271eb28107ce4270ec1",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00028.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00028.npy",
+      "sha256": "942c6a7fb2276968658a4baa931479814dacae328ad1d9e54c5bf02e88ec6919",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00029.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00029.npy",
+      "sha256": "b89023d2b9c2efbff235498e8af045418a081899d5e7ea1ef955c111699b0709",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00030.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00030.npy",
+      "sha256": "cb6876155d168568a140767981509a8250a9fac10a8b4d604d8069e514be4179",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00031.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00031.npy",
+      "sha256": "f60a048bb37620ca6fdb4877b49f0d1d1b0c46ffec9cd13a8a5754eec49cd0f8",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00032.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00032.npy",
+      "sha256": "6be9805b410dab5ba5c2d05f7756b63b3c693f3c875e1dc21904a8882f9d8ce3",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00033.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00033.npy",
+      "sha256": "57253e3f9d3988fa7bb9deed1f749c7cca83844558a691daf33411db3f42eb64",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00034.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00034.npy",
+      "sha256": "8a98c305834ffd61a566273a926093fe1631221af5f39133ec70d664351c7035",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00035.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00035.npy",
+      "sha256": "7cb66efa176496cb176992a882b1f5b1eaab72da855e44f30105c638c930bcf1",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00036.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00036.npy",
+      "sha256": "3e502f46cff54bdc40b621da24b569e312dd87345554c4348e93bc8f4565e89d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00037.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00037.npy",
+      "sha256": "781f8df812e6ecdd0eaf818278d4db7309da81dd9620dc20cfb94710d12c22b6",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00038.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00038.npy",
+      "sha256": "0d50359fe00cf3472543873bc05c98993f24fb303555200d44ebd82e73a2e46f",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00039.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00039.npy",
+      "sha256": "59b7619b691b33c5e3a20d2a124da233a3b7343d4d9f87673efb86604db87cf8",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00040.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00040.npy",
+      "sha256": "eab0a35d5f8742d9ffd7dea3fa6dfa78b4773251f1c7c65cdc40d60e482203ad",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00041.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00041.npy",
+      "sha256": "b424155f6f3dfffb7f9a86d197a346633562d91ede7d6e0cb562806cecb2c0fb",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00042.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00042.npy",
+      "sha256": "3523c7560946e9871c815709bae07c84b7c24ffed489a3f1b35ffe295d76dcea",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00043.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00043.npy",
+      "sha256": "70f32b69a8a1d56ba7a8cc11135336dc927a2b441f52ba628433555acce4741d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00044.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00044.npy",
+      "sha256": "876fc87b21ebae561a28e9fc13ed8de8a406fdebf3634714f5fcf4e571e70922",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00045.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00045.npy",
+      "sha256": "f3b493494cc1e5c642ec8695fbcefee219f81b5bb53dc7a45e37915e1b321da2",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00046.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00046.npy",
+      "sha256": "d5de177b993f77e007ddddf9e6d4c1b8ab1991f58af0f36d45c25f6cb0563f7e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00047.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00047.npy",
+      "sha256": "b24f55896248ab821eb9b04c855036376a23d7183b7edfa697658acfd1a389e5",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00048.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00048.npy",
+      "sha256": "6f12671dc0556c11010fe2504e2a2e2044d5e0c0f44999cb02f2dfff74de3e1b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00049.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00049.npy",
+      "sha256": "288151c4de788249dd7c71bdabe11feb66614129cd2019ad0b75f9481cc14c88",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00050.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00050.npy",
+      "sha256": "c955f4faee236c32901a0315337b293ec5399f5b98dda6a8acb4a46d90e13444",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00051.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00051.npy",
+      "sha256": "84d721edc19b97aebd114dd92bef4904e9b9eb6db23456e26c97b0e810dc9bae",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00052.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00052.npy",
+      "sha256": "3b0db91d98f7f25cc675c8fdb60fbe2e0472c853044f47d1ac187ca474b56384",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00053.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00053.npy",
+      "sha256": "b58d6e79bc5d733f3d23b8305d7ed076df81368a362f08944edcb274459e7f9a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00054.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00054.npy",
+      "sha256": "f278a1a9d9fef53955bb35f27fa35ba2ad05fb6f18335c8a7bbc25125ae5866b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00055.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00055.npy",
+      "sha256": "14767d3f2d120964be2cef307531b076f04d894f0a40e0fed8fa011034112175",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00056.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00056.npy",
+      "sha256": "727ce5fb16aff0cdf56d76709de246168ccf4789e50202782285bced8169e7ca",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00057.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00057.npy",
+      "sha256": "04db22f766612b0f40d8fc6ff1e10d7fd3968e67c826c0ab1b95b7ac773d938a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00058.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00058.npy",
+      "sha256": "f889603e58d37fceb8ad53b91901c7d25041e30b7fc777dcc88658669668e259",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00059.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00059.npy",
+      "sha256": "1cf5cf10b56b6855ee46402b1cbd9a507129e3d759639f53e2c7543defa7260e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00060.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00060.npy",
+      "sha256": "70cb6c8c362a70f9e1faaffe69a6bb57370fdd025881aae74dcc81442606232e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00061.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00061.npy",
+      "sha256": "08c539e3aa0dc802826b2d19b58b626e8fe3b87eb0f58c8c0c63764b2b7d3fcf",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00062.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00062.npy",
+      "sha256": "3caf4e9718f6c1dd44ff61ed67b8a33fdf22c9369cacec134c72ce0c03f66252",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00063.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00063.npy",
+      "sha256": "d61ca3961e9af96fd5ae403b651fc30130ea5aec76243f9f97164eca8b64135a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00064.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00064.npy",
+      "sha256": "3bcb84d3ceab24d713d598af4ceb85de8c91619b7b85b0733f64ed5a020fdcf8",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00065.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00065.npy",
+      "sha256": "dfd9de8e1997677f9308bf3a2546bb9d832eb984817c1758d059e13d7e0a811e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00066.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00066.npy",
+      "sha256": "aa302ef3962a8239b62a41ec438b1a93aecb0047682471eb222e6c5ff43fadad",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00067.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00067.npy",
+      "sha256": "d1ec39d521efae207124420e92077c719f1cbd28b71131f2222a740e40bc2cfa",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00068.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00068.npy",
+      "sha256": "f6a1903f1b24cb2a0292768ed263faadc0c16f53db7c2996243b07e5fdd598fa",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00069.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00069.npy",
+      "sha256": "2a82a78c03143a8e59b167ace3bde4b96f636a07c7930e07671178dcd9c81bb9",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00070.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00070.npy",
+      "sha256": "11a33d5ee607ffb5f1be5e0c15d181345be5cf9497e391b2756977f39a1708f3",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00071.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00071.npy",
+      "sha256": "9ee88a71f7f51c8607e58294c41f7e99a52bf9dde0d8af535e0ee8c00da4160b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00072.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00072.npy",
+      "sha256": "44248053e4deb95241316fcbe5ac841abf6177aecb67a938d8edf5b6f2853414",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00073.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00073.npy",
+      "sha256": "a7809323415109cf1e042af411735ccbe966d1d110402a88ebc5b91e7496e51e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00074.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00074.npy",
+      "sha256": "fd211a81df0396ca1fd494845ab15e5a0b8751e83e9322275c6869c38f79248a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00075.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00075.npy",
+      "sha256": "8e29d8c9e8f062f658c7525fc03938e4bade481effb9206de017df1932190a56",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00076.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00076.npy",
+      "sha256": "fc5c1a99101b54123d54cc718e6b4af8dbdf9ad4c5c01b09c94e014fd763a35d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00077.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00077.npy",
+      "sha256": "ffa63db944838878f6d3e5c41522a7b8df9580b4e0f91f50be8ea74aa7154a9b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00078.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00078.npy",
+      "sha256": "3020a16e4f19e81b252111df12d62457964ed3da31940f3ab0599b5364bc664e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00079.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00079.npy",
+      "sha256": "821295077a2f7240914afc5c85fd5cbcfed5e2bdc90535a5b9b0510998e5df43",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00080.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00080.npy",
+      "sha256": "d66c7b6f93fbd0ab39e165946bd32e36dbb0ae714feec70076618a14fc712fef",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00081.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00081.npy",
+      "sha256": "d53d41fee14b9b6161b92cf1ca0c8dd9745ce53f4223e72b71dd834882f72238",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00082.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00082.npy",
+      "sha256": "eae550fe3af12251ce270e09f9deb6e1bd1ca8b03f22b480186981c6c316a2c9",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00083.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00083.npy",
+      "sha256": "5c06484b8a046c51450a32763e02b93c2fdd2689cb0538bcc4ad68ff2830f58f",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00084.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00084.npy",
+      "sha256": "a7d7e7acec58a052dba21789f3b8a3824c9a3e571bd4e142caddc2c9fa9b79c1",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00085.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00085.npy",
+      "sha256": "444ff0dd579d381f7c3ed92b3c9bbb779c30b1d47bf90f2c52daddc0958192a4",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00086.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00086.npy",
+      "sha256": "e87099f96d864eedbfa753b7d680a5b353293a6bd860e251d082936606931708",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00087.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00087.npy",
+      "sha256": "811ad7fa231c28785b7a548739a8c635c40296950a6551af96334b3167f76b64",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00088.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00088.npy",
+      "sha256": "c1066d7f6053d756d904b4672deff0365b727b34011edcb208dda013703be01d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00089.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00089.npy",
+      "sha256": "6552ed68150ff26ace6ccf28bea7f742397c7194cfeffacf899063625e538929",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00090.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00090.npy",
+      "sha256": "7911934380f98ce56bcd8a9640f82b28456be384f179703910635f74de3b7d77",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00091.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00091.npy",
+      "sha256": "ffea21953e4918e78e56a0b46d335c1306899f42bf6577fe578b0c505b7ef813",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00092.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00092.npy",
+      "sha256": "7dd64aaa2ca6b39acc339d5f77f57e95cf6bc50915e9f2c6da51e2938c6b8912",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00093.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00093.npy",
+      "sha256": "8458612a19a7cf1e778f3c5f66df51eea4c869c596c042c61a8feb617b32742e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00094.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00094.npy",
+      "sha256": "9ed5187f2202aaf5317923b87e721ccadaf8d8a5843313d5e7f89d3b23829e30",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00095.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00095.npy",
+      "sha256": "a57c9c2de8c2bbfda4604cec2f6c498c21c23c11e52bd58c4252e65c49e097c9",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00096.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00096.npy",
+      "sha256": "d13169cac913506a28f82d144de4a9353b1c48305d98e2f91ec752aaba74cad9",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00097.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00097.npy",
+      "sha256": "a2cc5bf24ecfd0a2b735ff3d4748d03d67bb6e5406b3e97920ff8b4849c11346",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00098.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00098.npy",
+      "sha256": "895588467633f3f6e6997cd353302581577af0d0f6fcefbf23c5ab9a380dedb7",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00099.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00099.npy",
+      "sha256": "9bbb97729b9d070f9eca6d72c4d192ed664ff71ab16f44c7a148499cc770a4fc",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00100.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00100.npy",
+      "sha256": "9b515c73be483ddde13cd329b3db065f1a4d7d9e84a189ecc4a0404692f02353",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00101.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00101.npy",
+      "sha256": "79d790f0ee16159d9bf6706ff47490952305925ef1ecae051a3ddfe9e42cb7de",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00102.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00102.npy",
+      "sha256": "33d74afd37a5668710867527c3d4335105a93ca7d4101eb2eb07ef8e3ffe64bb",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00103.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00103.npy",
+      "sha256": "e1e88bc28481193891408c8512c91845004aa9b037382ecc006fde0cfb88351c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00104.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00104.npy",
+      "sha256": "e9236528aaf15d4d252fa015d0a6aefba767699af4225b38ef10b5147d88f2a7",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00105.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00105.npy",
+      "sha256": "33390d82c362a1d295f67f86f58774e1982d768564fe5ff6c543ac3a82a0076b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00106.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00106.npy",
+      "sha256": "b82610ac37f89f401b139ec0e27e1ba94167d05257cec27a38c95a113e030b98",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00107.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00107.npy",
+      "sha256": "3ec773b1e7edd2e42e4f0cf04ae880aeba43e73639efc92931108c52c33b5855",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00108.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00108.npy",
+      "sha256": "769f01eee005af736febd0c7861af133ebab51bba2d9b0b50485115a6f598057",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00109.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00109.npy",
+      "sha256": "c02ec68ec7c719315832c23852e1e91f5883cd06e6b19e8c215c2fd75fc30001",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00110.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00110.npy",
+      "sha256": "214f3ddfc5c60f53e66791eabb0939f011ccd1c657d4e3d9d271a5bf69459e6b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00111.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00111.npy",
+      "sha256": "ffa38c35592fed176000d39d4e6097fd8a202fe7de94ec8f9f9a6880aa3a7299",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00112.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00112.npy",
+      "sha256": "3990312a22c87438410d6c893c10fb5b7b3f5e116f2624679414769ed2832dd2",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00113.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00113.npy",
+      "sha256": "2fd2e370a61baae18e88682487a2dc74ff739f3f8c226963182ab3a40214991d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00114.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00114.npy",
+      "sha256": "e2d631698c94f9d7d9804610f67a6e05e143a647d7f249f460f4ef3f70a8c5f5",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00115.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00115.npy",
+      "sha256": "0218d58e30d90007606ca4858a3e1ec7e1a370c7be720331d4ea7854954dd2c5",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00116.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00116.npy",
+      "sha256": "4ea53b354d7e162b9e919c4f6523f9ceec7b07ee502d7e3983f2dbf01cefba7b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00117.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00117.npy",
+      "sha256": "e3d5aff76ca2f9c278e6bfce0e1198855767921c4102836f2fa179623bf7acdc",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00118.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00118.npy",
+      "sha256": "21014566e8d52319e6f2bb7ec64089ad134eafc258f267ce874c0a13fd472fba",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00119.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00119.npy",
+      "sha256": "9e9667006c2bf01fb388d8535d006544eee03f78a919ebb8cee22f3aa1fef576",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00120.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00120.npy",
+      "sha256": "0d75c326c9874f8719a63f7127271e4fb5fee7ab3f8d4c79f0f21f0c57739c7b",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00121.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00121.npy",
+      "sha256": "902a2c58bbbc97898f72312b74412c241cd69b28865046de81dafbfd352f7b47",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00122.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00122.npy",
+      "sha256": "b9f53d873ed523f52286f475b5f979419ab6e64f276642e009d58fbc2282a14f",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00123.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00123.npy",
+      "sha256": "3cdf4cdd3a445fe674553077c67b52fb45e632f975f29c4da021da6bfa0380f6",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00124.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00124.npy",
+      "sha256": "e7259a32ffac1d4e07d6112484917efbe24f9198a7163d4608b0d36215ff5734",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00125.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00125.npy",
+      "sha256": "62c738bbb7aa933cf5740eb1550e65499901991f7b77d047946fedb8318dbfe5",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00126.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00126.npy",
+      "sha256": "a75b196b5131376b2ada2a239bc492ef4b123b17719259a5b03f96a1c8952d9e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00127.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00127.npy",
+      "sha256": "db93f82fa44f99419732833f40f489e6feb380a41a6c8303314156c4752a3cb1",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00128.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00128.npy",
+      "sha256": "920c95eb351ffcad74ae083760089e8c2122fc8d0650a9ca6511873f0803023c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00129.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00129.npy",
+      "sha256": "b905136b4e02c492865896e392c49dce9e288d87a6a64fed0017fa7f2ab67f96",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00130.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00130.npy",
+      "sha256": "274b39ae021f9c0737b76498189e7790f534be8023b1e2162c85c5c9e7ec3700",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00131.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00131.npy",
+      "sha256": "20f9d0fa574b1807f286acef19b8addced636b1032ec75084779f4fe3d04cca8",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00132.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00132.npy",
+      "sha256": "05fe86621de1d094a32a739cc1590557643e9f04775c7d1b1cfee42579065d12",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00133.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00133.npy",
+      "sha256": "07995e25a7a18ed7d0b5eeb653dd6ca959d69ebb9626485e7d8b68209895dab6",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00134.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00134.npy",
+      "sha256": "899d70781f57223e7986b17fb2b4c748af9c90acf75978660836c737e39005a5",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00135.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00135.npy",
+      "sha256": "cefdd68859b32e29d46cc092f2594a72bf6ce5523b8bae577efe6d68c38c1375",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00136.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00136.npy",
+      "sha256": "1874f0a5260213f26eaa7d8d5e3d05fb4179891eb503d9157a0bf874e225e131",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00137.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00137.npy",
+      "sha256": "1b85bdbbfd6a7d9a35b63756228c55734bfb32508bd4c81a2a75cc39e3dbca47",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00138.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00138.npy",
+      "sha256": "10cf2725babad14eaa2e856e600177772b6ba7495d2bee8aeb9e1e59d11244cd",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00139.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00139.npy",
+      "sha256": "d6e49e3bd1f04c02904d6fb185f9b859ff5c2e90492b77479159f892a838dc9a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00140.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00140.npy",
+      "sha256": "1bfa61b2e981d0930be88aa7dd6705dd525fea795ae5375bd51e54fceafcdb09",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00141.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00141.npy",
+      "sha256": "9711f2b4aadcc4c0ee8625a501d90d8b1b8ae989ea16d9ba9502a1d3e08a26e3",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00142.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00142.npy",
+      "sha256": "22d45efd67dd988762bd1faf8cf21db5b1a48c3f05191c44cf75bde8f95f4ef3",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00143.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00143.npy",
+      "sha256": "c56da2ad60bed9501b96138d61ffbcfb4576fa92ff89dd93da1843b0ef3633a3",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00144.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00144.npy",
+      "sha256": "4561a6fae2e7d68c81f5418cc09659a7ea8f8eeb5be5d20e5925d8f381e6a57e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00145.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00145.npy",
+      "sha256": "ad29472d2a7748eb7900ef15dd21f631b22c413dfa8aebd9271de83eb96e5a27",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00146.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00146.npy",
+      "sha256": "30da0fa0c83ad76c38f5c7c03bea5ef8858c3944d2779dc2dc0920fe60c816a1",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00147.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00147.npy",
+      "sha256": "56a3314fa1b27be9948a4a2674365ec7a03f4f5612327d033084f76abd67645d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00148.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00148.npy",
+      "sha256": "ee2c6d2b7cdefd83aed0940ee6b817ec3ebad03037c62c4f8e30785ad13ce22e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00149.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00149.npy",
+      "sha256": "ec4d9f1a702aa8476dee210d7b152d00fed405c058b3ac07f3f255f30aa5f1cc",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00150.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00150.npy",
+      "sha256": "7aeae5c4be344f57ddb116824df7974844a58a630e7a1b62e7e1054d9f3db8ea",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00151.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00151.npy",
+      "sha256": "d2f94da9147dce000bb67acc6bd8777fdc4a3b51ebbe6ccee91b97d0e8481410",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00152.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00152.npy",
+      "sha256": "1c66f4d523e9571613b409e65652b0302dd96d6abb88dc286f7512f65517c048",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00153.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00153.npy",
+      "sha256": "f6d83835f099353ed85a3ec98d7af6249e4956dd4b308b342f186ab534262255",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00154.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00154.npy",
+      "sha256": "b1aa3a652757279c9718938a83c45506ec996d8c2e0dada8f3578497c154a99f",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00155.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00155.npy",
+      "sha256": "0a5de781e74f74d61128858fa1528ee7edb476cb9484b252b9250595aded6173",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00156.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00156.npy",
+      "sha256": "867cdcc76a406ece0d204c4dc0fafb9ea66073bff4ecf99f553fbabbd763c50c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00157.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00157.npy",
+      "sha256": "17fdcacdd6130edd1797216404362e215e87a46fd57288978f8121e3eb33be49",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00158.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00158.npy",
+      "sha256": "12e7af0f45a0f89395878e29c7b7d37f5f17d397abf443d218b176ca8c5a7121",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00159.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00159.npy",
+      "sha256": "f46758b26550013ddc066455603157af928656710ebbdfb45f8db3ba1ba144c9",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00160.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00160.npy",
+      "sha256": "52e471f8848529fca1b87efef24cbce036ea2b72e6c52f246aefc9943944d36d",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00161.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00161.npy",
+      "sha256": "4d29ba904668f7dac72f5301614a2e73342b1eed1b91e0456cf934879303357a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00162.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00162.npy",
+      "sha256": "60907d5f301b3e8b36c353a5f975e1d97e2fe2ac9e4a3f005e6c3a540cef18db",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00163.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00163.npy",
+      "sha256": "9b99531fe3e9cdfed19179539505bb9d8477cab4cf1b7238e028a172eb757cfb",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00164.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00164.npy",
+      "sha256": "af09b7831cc6404d09992f47466fbc0bfb7d59188f20b8e3e5dcb6c369513baf",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00165.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00165.npy",
+      "sha256": "764e3ec192e64d2ee60a2a29977137bdd68d23ca5204c247ea2c9f76ad1d8f1e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00166.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00166.npy",
+      "sha256": "ab71ce1a88075eed0025c752a138bb74f63b5411446234880e8405d0985ac7fa",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00167.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00167.npy",
+      "sha256": "8d0251b7ba863a386d9b37d0e1d4bfbf54b5e6eeeb96210b94f720fc9366bbeb",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00168.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00168.npy",
+      "sha256": "c30e22f3dea635bb7212fcb1e4aa9b1d7d43fd2475e8f53b5c11d23c04de7119",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00169.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00169.npy",
+      "sha256": "e5f1f6ae19da7f6f2c3febe66f0accb2a8e722b79d66d19bbca4e9b7a37dff1a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00170.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00170.npy",
+      "sha256": "01d9c29b443f8fdd8aa9db1c24bd662bfd8fc67a119f2dad249d5d38c1bc75af",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00171.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00171.npy",
+      "sha256": "bf4facf91329090b25c343f9204e0c20e67153f14b62eccc7b66735c0da208eb",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00172.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00172.npy",
+      "sha256": "cbcead1c93bcf4ab4153450001dc299af7f60dd2a31a360c348ffc6236e8e768",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00173.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00173.npy",
+      "sha256": "1b1a303cb8ac9a68b15adc0e6ebe009d290bb38eb0d4a12daf1354f32151cb5c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00174.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00174.npy",
+      "sha256": "45eec89e7653ffd3309679ba084463a092a0acb740875aa95672b156aaa24167",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00175.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00175.npy",
+      "sha256": "120efe97d96013eda5be003553fb35dbeba03dfae790ff49d6314b80c66e9765",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00176.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00176.npy",
+      "sha256": "10517917718399e4f69548d30ec0926ec3b7f670dca0e24989689ca5643165d4",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00177.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00177.npy",
+      "sha256": "1d308f3ae8a86c0a947019652507a3dbf717149f3da9399e02556bf8b3ae5036",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00178.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00178.npy",
+      "sha256": "1a2e06eee0c3b1af777971af82ca64b30d73814ec365730ddfc5ab094675e495",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00179.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00179.npy",
+      "sha256": "97f81411f909900179a45392fc49f5d498966ec822b4d73508a45e061dfbbff5",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00180.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00180.npy",
+      "sha256": "38d583d7e72a9db268eb2c239bcd4f144210175be00fc1a20a138f780207fc11",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00181.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00181.npy",
+      "sha256": "0edb57b9dbed5f97115ceee3d0271a860cc4804cdd57b3529b01546a25b796c8",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00182.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00182.npy",
+      "sha256": "7baf2fcbbe50141ba1446eceea1c97db785c0deab8a2ec623568f86298e7d81c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00183.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00183.npy",
+      "sha256": "655ec985787c04109123aa559b0ffb2dcfa65b8edd65dd88258c2be3c5f8a2b4",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00184.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00184.npy",
+      "sha256": "cf0ae0cdaef0de0abe282bb6a1eb8ab37157d7d19fb66acfaf7d27db0d93068c",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00185.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00185.npy",
+      "sha256": "c58b8f942f03a3b052cdbb1bcf1de32db730f430de8dddf663ee41c52bc0c33a",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00186.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00186.npy",
+      "sha256": "223bb66ef1c96f06208d72ff6fc9a77827649314d59a6e462214451be3dd92b5",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00187.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00187.npy",
+      "sha256": "f58a6cddecade30c854203c866441c4aea7775cb637290987775ddd55a088a94",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00188.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00188.npy",
+      "sha256": "8698355d8a5e74085b116e297df42663999d1d05a73f27348ccf1d662bab90da",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00189.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00189.npy",
+      "sha256": "2dfc7106d94b633510bd21c444b9e62d5f3bd51de48dffeaa3da76ff961c09c0",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00190.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00190.npy",
+      "sha256": "82d7bceb7e87e40f3838a696512b7d00fa3d73241859f64db0a602f300e871ea",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00191.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00191.npy",
+      "sha256": "fc86ff3407c75a3a101b53fbd970f57c2d77083e99f0dc77ab5e2427980c65cb",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00192.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00192.npy",
+      "sha256": "e6cb87477010661a613eb3d1101c50c2454d13726b806cfcd0137770462d09cb",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00193.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00193.npy",
+      "sha256": "c5d2a5f621556b358e425550c7a819fd64ef038444ab147316ff1ba234eb868e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00194.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00194.npy",
+      "sha256": "c6538f0ddc961eb2eabb296eccacbbc296024a6f3740082b9ddc5e5f3bb7451e",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00195.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00195.npy",
+      "sha256": "f533b4cf9153d2a6b58735f05ee5974396d2228c1c86dc832156fac5d2a0e43f",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00196.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00196.npy",
+      "sha256": "93b99def3b887d3cbabfce7f999cf604b3708091164276480395003f181fc6df",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00197.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00197.npy",
+      "sha256": "c66bcd032d14c10bfe86f95456c16cb36c60d5cb992f6816db8623705957f4df",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00198.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00198.npy",
+      "sha256": "56695d0dc1113e5216a689d4fc4c83753e593679a66094107deb09ed05cfafa8",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00199.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00199.npy",
+      "sha256": "f9c99692592fede50ccd66a3aae692e5d8f2ae247b61cd8df3e5a52bbcf1f1ae",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00200.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00200.npy",
+      "sha256": "92153fb06c6371ee72ea7e463a5580f474d0e244794982d14d0d8b208591a42f",
+      "bytes": 1200128
+    },
+    "pairwise_identity/results/chunk_00201.npy": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/results/chunk_00201.npy",
+      "sha256": "181d799e0aae2c61a0d79c7bc517f7c577b3b4bcf96aa73b1d14d6fce5ee498b",
+      "bytes": 802154
+    },
+    "pairwise_identity/sequence_table.csv": {
+      "source": "artifacts/homology_split/v1/pairwise_identity/sequence_table.csv",
+      "sha256": "1c04831055d2771878fab3e98d9b8cdd8185fa95c9510215e9b6754bc064ae01",
+      "bytes": 344408
+    },
+    "partition_summary.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/partition_summary.csv",
+      "sha256": "0e7006c91c0d32b848873c1fa8e40b286c90f49dec135ea6103e9cc7fb812078",
+      "bytes": 394
+    },
+    "peptide_split_manifest.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/peptide_split_manifest.csv",
+      "sha256": "029130d5354ac3cf64f2919b8ca1c1020a60367098e7c12da8aa40fcca3df4c8",
+      "bytes": 1735467
+    },
+    "species_coverage.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/species_coverage.csv",
+      "sha256": "f348e987e16b022712c762ce19e59abc6f084953e24674c55c650d2f0b951339",
+      "bytes": 14538
+    },
+    "split_summary.json": {
+      "source": "artifacts/homology_split/v1/partition_identity60/split_summary.json",
+      "sha256": "6125c03366a0491c18ffcb2d2e7df99ebcb69179f8fc88725153ecbe5306649f",
+      "bytes": 4041
+    },
+    "validation/cross_partition_identity_audit.csv": {
+      "source": "artifacts/homology_split/v1/partition_identity60/validation/cross_partition_identity_audit.csv",
+      "sha256": "0cd16d1c036556b55bacdad9394a2386e2457b64574d1a46879734e4b69da76d",
+      "bytes": 203
+    },
+    "validation/validation_summary.json": {
+      "source": "artifacts/homology_split/v1/partition_identity60/validation/validation_summary.json",
+      "sha256": "bc4317d95853fc5d74cb38f6fe4020636bf864acaa38e779155d10048ded02a2",
+      "bytes": 833
+    }
+  }
+}
