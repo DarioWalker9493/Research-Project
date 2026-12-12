@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "sequence_count": 8982,
+  "pair_count": 40333671,
+  "mic_observation_count": 34746,
+  "thresholds_pct": [
+    50,
+    60,
+    70,
+    80
+  ],
+  "identity_definition": "identical_positions / global_alignment_length",
+  "threshold_operator": ">=",
+  "clustering_method": "Connected components (Union-Find)",
+  "cluster_label_definition": "Minimum member sequence index",
+  "pairwise_merge_summary_sha256": "df4f25ea3a9c137624a038fa61fd6b5cdb685c2a2bf7e886a801e03b236a9d8b",
+  "master_population_sha256": "c9fd905188edcc6ba5f0b10c11076909983073782416f6e340ebfef48e24b32f",
+  "output_sha256": {
+    "cluster_assignments.csv": "7deedb724aac9b2c73ed448daccd78204f24f3b1a29329eabfa9d4613387a69b",
+    "cluster_sizes.csv": "aaf9d15b692ef00fc03e78ac7439c35aa9fadcff67afbc14ee91c758ec368af9",
+    "threshold_comparison.csv": "9f1a976baf590ed106a3b9ce68d1433290d150e42d7b376923b1df690328d0bf"
+  }
+}
