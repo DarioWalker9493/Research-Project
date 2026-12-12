@@ -1,0 +1,4 @@
+partition_a,partition_b,cross_partition_pairs,identity_violations,max_global_identity_pct
+train,val,6456620,0,59.57446808510638
+train,test,6427860,0,59.32203389830508
+val,test,802812,0,59.09090909090909

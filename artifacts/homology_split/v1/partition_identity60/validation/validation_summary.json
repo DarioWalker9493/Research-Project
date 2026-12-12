@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "identity_threshold_pct": 60,
+  "identity_threshold_operator": ">=",
+  "peptides": 8982,
+  "mic_observations": 34746,
+  "total_pairs_audited": 40333671,
+  "cross_partition_pairs": 13687292,
+  "identity_violations": 0,
+  "max_cross_partition_identity_pct": 59.57446808510638,
+  "training_species_count": 301,
+  "total_species_count": 301,
+  "excluded_peptides": 0,
+  "excluded_observations": 0,
+  "dft_final_qc": "PENDING",
+  "split_summary_sha256": "6125c03366a0491c18ffcb2d2e7df99ebcb69179f8fc88725153ecbe5306649f",
+  "pairwise_merge_summary_sha256": "df4f25ea3a9c137624a038fa61fd6b5cdb685c2a2bf7e886a801e03b236a9d8b",
+  "model_dataset_sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+  "leakage_audit_sha256": "0cd16d1c036556b55bacdad9394a2386e2457b64574d1a46879734e4b69da76d"
+}
