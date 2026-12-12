@@ -440,11 +440,352 @@ on 11 December 2026.
 
 **Release limitation:** This characterization describes
 the frozen xTB-approved benchmark population.
-Final DFT acceptance, electronic-feature availability
-and homology-aware partitioning remain to be verified.
+Final DFT acceptance and electronic-feature availability
+remain to be verified. Homology-aware partitioning has
+subsequently been completed and validated in Section S2.5.
 The descriptive statistics and publication figures
 must be updated if the definitive integrated dataset
 population changes.
+
+
+## S2.5. Homology-aware dataset partitioning
+
+**Status:** Completed and independently validated on
+12 December 2026 for the 8,982-peptide xTB-approved
+benchmark population. Final DFT and electronic-feature
+QC remain pending.
+
+### S2.5.1. Benchmark rationale
+
+The historical exact-sequence-disjoint benchmark
+was replaced for subsequent comparative modelling
+by a more restrictive homology-aware partition.
+
+The objective was to evaluate generalization to
+sequence-dissimilar peptides while retaining bacterial
+species coverage in the training population.
+
+Identical partition assignments are intended for all
+sequence-based, structure-based, quantum-chemical
+and multimodal benchmark models.
+
+### S2.5.2. Exhaustive pairwise sequence alignment
+
+All unique canonical amino-acid sequences in the
+frozen benchmark population were compared using
+global pairwise sequence alignment.
+
+Alignments were calculated using the Biopython
+PairwiseAligner implementation.
+
+| Parameter | Setting |
+|---|---|
+| Alignment mode | Global |
+| Substitution matrix | BLOSUM62 |
+| Gap-opening score | -10.0 |
+| Gap-extension score | -0.5 |
+| Alignment selection | First optimal-scoring alignment |
+| Identity definition | Identical residues divided by total alignment length |
+
+The global sequence identity was defined as the
+number of identical aligned amino-acid positions
+divided by the complete alignment length, including
+gap-containing alignment columns.
+
+The 8,982 unique sequences yielded 40,333,671
+unordered pairwise comparisons.
+
+The computations were distributed across 202
+SLURM chunks on the IBU computing cluster.
+Each full chunk contained 200,000 sequence pairs.
+
+The following quantities were retained for each pair:
+
+- Total alignment length.
+- Number of identical aligned positions.
+- Number of aligned non-gap positions.
+
+Results were stored as NumPy uint16 arrays.
+
+All 202 chunks passed completeness, dimensional,
+numerical-consistency and pair-index integrity checks.
+
+SHA256 checksums were recorded for every result chunk.
+
+### S2.5.3. Homology graph construction
+
+Peptides were represented as vertices in an
+undirected sequence-similarity graph.
+
+An edge was introduced whenever the global sequence
+identity between two peptides was greater than or
+equal to the selected identity threshold.
+
+Connected components were identified using a
+Union-Find algorithm with path compression and
+union by component size.
+
+All members of a connected component were required
+to remain within the same dataset partition.
+
+Thresholds of 50%, 60%, 70% and 80% were evaluated.
+
+| Identity threshold | Edges | Components | Singletons | Largest component | Population fraction |
+|---|---:|---:|---:|---:|---:|
+| 50% | 212,194 | 855 | 665 | 7,401 | 82.40% |
+| 60% | 88,652 | 1,540 | 1,137 | 4,992 | 55.58% |
+| 70% | 49,421 | 2,437 | 1,762 | 2,378 | 26.48% |
+| 80% | 29,216 | 3,567 | 2,672 | 480 | 5.34% |
+
+A global sequence identity threshold of 60% was
+selected before subsequent model training.
+
+The threshold represents a compromise between
+restrictive sequence separation and the feasibility
+of retaining the complete benchmark population
+within an approximately 80/10/10 partition.
+
+Connected components may contain indirectly related
+sequences whose pairwise identity is below the
+selected threshold.
+
+Consequently, component membership does not imply
+that all sequence pairs within a component share
+at least 60% identity.
+
+### S2.5.4. Species-aware partition optimization
+
+The primary constraint was the complete separation
+of homology components between dataset partitions.
+
+The second constraint was complete bacterial species
+coverage in the training dataset.
+
+The optimization subsequently targeted an 80/10/10
+training, validation and held-out test allocation
+at both the peptide and experimental-observation
+levels.
+
+The largest homology component was assigned to
+training. Components containing species that
+occurred in no other component were also reserved
+for training.
+
+Additional components were selected through greedy
+species coverage optimization with a penalty based
+on peptide and observation counts.
+
+Remaining components were allocated using a
+weighted squared-deviation objective followed by
+local refinement.
+
+The objective included the following features:
+
+- Peptide counts.
+- Experimental MIC observation counts.
+- Structural cohort composition.
+- Sequence-length intervals.
+- Log10 MIC target intervals.
+
+Peptide and MIC observation counts each received
+a weight of 4.0. Structural, sequence-length and
+MIC-distribution feature families each received
+a total weight of 1.0, distributed across their
+respective categories.
+
+Deviations were normalized by the corresponding
+target feature counts, with a minimum normalization
+denominator of one.
+
+Sequence-length boundaries were defined at
+11, 21, 31, 41 and 51 amino acids.
+
+Log10 MIC category boundaries were defined at
+0, 1, 2 and 3.
+
+A total of 32 optimization restarts were performed
+using a NumPy random generator initialized with
+seed 42.
+
+The best allocation was obtained during restart 17
+(zero-based restart index 16), with an objective
+value of 0.0365508171.
+
+The allocation was selected exclusively using
+dataset-level balancing criteria, without reference
+to predictive model performance.
+
+The optimization was heuristic and did not imply
+a mathematically proven global optimum.
+
+### S2.5.5. Resulting benchmark partition
+
+| Partition | Peptides | Peptide fraction | MIC observations | MIC fraction | Species | Components |
+|---|---:|---:|---:|---:|---:|---:|
+| Training | 7,190 | 80.05% | 27,805 | 80.02% | 301 | 885 |
+| Validation | 898 | 10.00% | 3,467 | 9.98% | 145 | 336 |
+| Test | 894 | 9.95% | 3,474 | 10.00% | 145 | 319 |
+| Total | 8,982 | 100% | 34,746 | 100% | 301 | 1,540 |
+
+No peptides or experimental observations were
+discarded during partition optimization.
+
+All observations associated with the same peptide
+were assigned to the same partition.
+
+### S2.5.6. Independent leakage validation
+
+An independent validation workflow examined all
+40,333,671 stored pairwise sequence alignments.
+
+Cross-partition sequence identities were evaluated
+directly rather than inferred solely from component
+membership.
+
+| Comparison | Sequence pairs | Maximum global identity | Threshold violations |
+|---|---:|---:|---:|
+| Training–validation | 6,456,620 | 59.574468% | 0 |
+| Training–test | 6,427,860 | 59.322034% | 0 |
+| Validation–test | 802,812 | 59.090909% | 0 |
+| Total | 13,687,292 | 59.574468% | 0 |
+
+No cross-partition sequence pair reached or exceeded
+the selected 60% global identity threshold.
+
+The independent audit also confirmed complete
+observation retention, consistent peptide-to-partition
+mapping, component integrity and complete training
+species coverage.
+
+This validation establishes separation according to
+the specified global sequence identity definition.
+It does not exclude all possible local motif
+similarities, structural similarities or biological
+relationships between partitions.
+
+### S2.5.7. Bacterial species coverage
+
+All 301 bacterial species were represented in the
+training partition.
+
+Validation and test each contained 145 species.
+
+| Species representation | Number of species |
+|---|---:|
+| Training only | 130 |
+| Training and validation only | 26 |
+| Training and test only | 26 |
+| All three partitions | 119 |
+| Total | 301 |
+
+The two evaluation partitions collectively contained
+171 distinct bacterial species.
+
+The benchmark therefore evaluates peptide
+generalization within bacterial species represented
+during training.
+
+It is not a leave-one-species-out benchmark and
+does not establish generalization to previously
+unseen bacterial species.
+
+### S2.5.8. Descriptive partition characterization
+
+Sequence-length statistics were calculated at the
+peptide level. MIC statistics were calculated at
+the experimental-observation level.
+
+| Statistic | Training | Validation | Test |
+|---|---:|---:|---:|
+| Mean sequence length | 18.6293 | 20.1047 | 20.1868 |
+| Sequence-length SD | 9.7057 | 9.1432 | 10.0755 |
+| Median sequence length | 16 | 18 | 19 |
+| Mean log10 MIC | 1.2532 | 1.3052 | 1.2815 |
+| Log10 MIC SD | 0.6924 | 0.7083 | 0.7420 |
+| Median log10 MIC | 1.2041 | 1.2543 | 1.2621 |
+
+The MIC target was expressed as the base-10
+logarithm of MIC in micrograms per millilitre.
+
+The partition-specific MIC distributions were
+visualized using common histogram boundaries with
+a bin width of 0.25 logarithmic units.
+
+The distributions were normalized within each
+partition to permit comparison despite different
+sample sizes.
+
+No inferential statistical tests were applied.
+
+### S2.5.9. Statistical analysis and publication figures
+
+Statistical analysis and visualization were performed
+using R 4.3.2 and the software environment described
+in Section S2.4.6.
+
+The main homology-split figure contains:
+
+- Panel A: sensitivity to sequence identity threshold.
+- Panel B: peptide and MIC observation partition balance.
+- Panel C: independent cross-partition identity audit.
+- Panel D: bacterial species coverage.
+
+The supplementary figure contains:
+
+- Panel A: homology component-size distribution.
+- Panel B: partition-specific sequence-length distributions.
+- Panel C: partition-specific MIC distributions.
+- Panel D: structural cohort balance.
+- Panel E: representation of the ten most frequent species.
+- Panel F: bacterial species overlap.
+
+Two combined figures and ten standalone figures
+were exported in PDF, SVG and PNG formats.
+
+PNG graphics were generated at 600 dpi.
+
+All 36 graphics files passed SHA256 integrity checks.
+Statistical output tables and R session information
+were retained for reproducibility.
+
+### S2.5.10. Reproducibility and final dataset integration
+
+| Purpose | Project path |
+|---|---|
+| Pairwise alignment implementation | `src/data/09_homology_split/02_compute_pairwise_identity.py` |
+| Pairwise alignment QC | `artifacts/homology_split/v1/pairwise_identity/pairwise_merge_summary.json` |
+| Homology graph analysis | `src/data/09_homology_split/03_analyze_homology_clusters.py` |
+| Cluster assignments and statistics | `artifacts/homology_split/v1/cluster_analysis/` |
+| Partition optimization | `src/data/09_homology_split/04_build_homology_split.py` |
+| Frozen partition manifests | `artifacts/homology_split/v1/partition_identity60/` |
+| Independent validation | `src/data/09_homology_split/05_validate_homology_split.py` |
+| Validation results | `artifacts/homology_split/v1/partition_identity60/validation/` |
+| Experimental modelling dataset | `data/processed/mic_gram_canonical_homology_v1_split60.csv` |
+| R descriptive statistics | `figures/homology_split/01_describe_homology_split.R` |
+| R visualization | `figures/homology_split/02_plot_homology_split.R` |
+| Statistical records | `artifacts/homology_split/v1/partition_identity60/descriptive_statistics/` |
+| Publication figures and checksums | `figures/homology_split/` |
+
+The frozen peptide-level split assignments will
+be incorporated into the final integrated dataset
+release together with the associated manifests,
+validation records and provenance checksums.
+
+All model implementations must consume these
+assignments rather than generate independent
+train/validation/test splits.
+
+Final DFT and electronic-feature QC remain pending.
+
+If permanently unsuccessful peptides must be
+excluded from the integrated benchmark, existing
+partition assignments will be preserved for all
+retained peptides.
+
+Population counts, species coverage, partition
+balance and leakage validation must be checked
+again before the definitive dataset release.
+
 
 ---
 
