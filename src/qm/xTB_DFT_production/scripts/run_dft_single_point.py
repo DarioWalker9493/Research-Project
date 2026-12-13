@@ -219,6 +219,16 @@ def apply_recovery(row):
     if mode == "ML_RECOVERY_V1":
         return apply_ml_recovery(row)
 
+    if mode == "XL_TIMEOUT_RECOVERY_V2":
+
+        from prepare_dft_xl_recovery_v2 import (
+            apply_xl_recovery_v2,
+        )
+
+        return apply_xl_recovery_v2(
+            row, ROOT, MANIFEST, OUTPUT, sha, need
+        )
+
     if mode == "XXL_MAXCORE_RECOVERY_V2":
 
         from prepare_dft_xxl_recovery_v2 import (
