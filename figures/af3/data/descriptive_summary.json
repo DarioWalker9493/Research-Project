@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "dataset_version": "v1",
+  "peptide_count": 8982,
+  "mean_atom_plddt": 89.2061970994,
+  "median_atom_plddt": 90.7426559978,
+  "mean_ca_plddt": 93.4221984521,
+  "median_ca_plddt": 95.0879638009,
+  "mean_pae": 3.1952739112,
+  "peptides_with_defined_pae": 8972,
+  "peptides_with_af3_clash": 0,
+  "ramachandran_pairs": 152092,
+  "representative_peptide": "DBAASPR_14123",
+  "representative_length": 23,
+  "extraction_summary_sha256": "b7e56acc7f338057c54ddf9de71f35e86b34a60bd919b2fa250c93880bacfcf8",
+  "output_sha256": {
+    "representative_pae_corrected.csv": "83940f730bdbcbac7e9d16b14e97480fc5090406d68559a352c3bebafc9ca326",
+    "af3_descriptive_statistics.csv": "0a4d998e0ab93e0fc88afb29b81504ed24bcd5bfea9b4b2ab894cf9e0b8e7a8c",
+    "af3_confidence_categories.csv": "c70b626d89b5b8c6f446faff0e52a5fcc3d6a92158261c52c0f48445ef9910eb",
+    "af3_length_correlations.csv": "78a3f886f8d283a61f3d46b0f74866eb78b8c308fbdef9f6582ea9cfa77f9363",
+    "ramachandran_summary.csv": "04f943e9581bfa89a42bf8d16aebd88501c7d12b073a39b5d7d5e347aeb360d3",
+    "af3_clash_summary.csv": "83b1d7b41cc9e335a879438c82f4fdd40218a7df07d42ac73d70b538e3cacf77"
+  }
+}

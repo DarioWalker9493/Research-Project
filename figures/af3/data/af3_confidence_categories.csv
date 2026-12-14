@@ -1,0 +1,13 @@
+"structural_class","confidence_category","count","percentage"
+"Unmodified","Very low",5,0.145900204260286
+"Terminally modified","Very low",1,0.0218962119553317
+"Disulfide-containing","Very low",0,0
+"Unmodified","Low",111,3.23898453457835
+"Terminally modified","Low",17,0.372235603240639
+"Disulfide-containing","Low",12,1.21457489878543
+"Unmodified","Confident",1652,48.2054274875985
+"Terminally modified","Confident",1739,38.0775125903219
+"Disulfide-containing","Confident",461,46.6599190283401
+"Unmodified","Very high",1659,48.4096877735629
+"Terminally modified","Very high",2810,61.5283555944822
+"Disulfide-containing","Very high",515,52.1255060728745

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='324.00pt' height='273.60pt' viewBox='0 0 324.00 273.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzMjQuMDB8MC4wMHwyNzMuNjA='>
+    <rect x='0.00' y='0.00' width='324.00' height='273.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzMjQuMDB8MC4wMHwyNzMuNjA=)'>
+<rect x='0.00' y='-0.000000000000057' width='324.00' height='273.60' style='stroke-width: 0.97; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNzEuNzh8MzEyLjA0fDIzLjMyfDI0MS43Mw=='>
+    <rect x='71.78' y='23.32' width='240.27' height='218.41' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNzEuNzh8MzEyLjA0fDIzLjMyfDI0MS43Mw==)'>
+<rect x='71.78' y='23.32' width='240.27' height='218.41' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
+<polyline points='82.70,241.73 82.70,23.32 ' style='stroke-width: 0.64; stroke: #E6E6E6; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<polyline points='137.31,241.73 137.31,23.32 ' style='stroke-width: 0.64; stroke: #E6E6E6; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<polyline points='191.91,241.73 191.91,23.32 ' style='stroke-width: 0.64; stroke: #E6E6E6; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<polyline points='246.52,241.73 246.52,23.32 ' style='stroke-width: 0.64; stroke: #E6E6E6; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<polyline points='301.12,241.73 301.12,23.32 ' style='stroke-width: 0.64; stroke: #E6E6E6; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<rect x='177.80' y='41.00' width='14.11' height='27.04' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4477AA;' />
+<rect x='186.20' y='93.01' width='5.71' height='27.04' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4477AA;' />
+<rect x='191.91' y='145.01' width='39.69' height='27.04' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #228833;' />
+<rect x='191.91' y='197.01' width='83.17' height='27.04' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #228833;' />
+<line x1='191.91' y1='241.73' x2='191.91' y2='23.32' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<text x='173.98' y='57.63' text-anchor='end' style='font-size: 8.54px;fill: #333333; font-family: "DejaVu Sans";' textLength='27.48px' lengthAdjust='spacingAndGlyphs'>-0.129</text>
+<text x='182.37' y='109.64' text-anchor='end' style='font-size: 8.54px;fill: #333333; font-family: "DejaVu Sans";' textLength='27.48px' lengthAdjust='spacingAndGlyphs'>-0.052</text>
+<text x='235.42' y='161.64' style='font-size: 8.54px;fill: #333333; font-family: "DejaVu Sans";' textLength='24.41px' lengthAdjust='spacingAndGlyphs'>0.363</text>
+<text x='278.90' y='213.64' style='font-size: 8.54px;fill: #333333; font-family: "DejaVu Sans";' textLength='24.41px' lengthAdjust='spacingAndGlyphs'>0.762</text>
+</g>
+<g clip-path='url(#cpMC4wMHwzMjQuMDB8MC4wMHwyNzMuNjA=)'>
+<polyline points='71.78,241.73 71.78,23.32 ' style='stroke-width: 0.75; stroke-linecap: square;' />
+<text x='69.79' y='213.45' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='16.88px' lengthAdjust='spacingAndGlyphs'>pTM</text>
+<text x='69.79' y='161.44' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='14.84px' lengthAdjust='spacingAndGlyphs'>PAE</text>
+<text x='69.79' y='109.44' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='40.50px' lengthAdjust='spacingAndGlyphs'>Cα-pLDDT</text>
+<text x='69.79' y='57.44' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='62.81px' lengthAdjust='spacingAndGlyphs'>All-atom pLDDT</text>
+<polyline points='71.78,241.73 312.04,241.73 ' style='stroke-width: 0.75; stroke-linecap: square;' />
+<polyline points='82.70,244.22 82.70,241.73 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<polyline points='137.31,244.22 137.31,241.73 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<polyline points='191.91,244.22 191.91,241.73 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<polyline points='246.52,244.22 246.52,241.73 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<polyline points='301.12,244.22 301.12,241.73 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<text x='82.70' y='252.05' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='15.62px' lengthAdjust='spacingAndGlyphs'>-1.0</text>
+<text x='137.31' y='252.05' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='15.62px' lengthAdjust='spacingAndGlyphs'>-0.5</text>
+<text x='191.91' y='252.05' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='12.73px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='246.52' y='252.05' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='12.73px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='301.12' y='252.05' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='12.73px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+<text x='164.62' y='262.88' style='font-size: 9.00px; font-family: "DejaVu Sans";' textLength='48.88px' lengthAdjust='spacingAndGlyphs'>Spearman </text>
+<text x='213.49' y='262.88' style='font-size: 9.00px; font-family: "DejaVu Sans";' textLength='5.72px' lengthAdjust='spacingAndGlyphs'>ρ</text>
+<text x='71.78' y='14.27' style='font-size: 10.00px; font-weight: bold; font-family: "DejaVu Sans";' textLength='197.00px' lengthAdjust='spacingAndGlyphs'>Length dependence of AF3 metrics</text>
+</g>
+</g>
+</svg>

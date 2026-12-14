@@ -397,7 +397,7 @@ p_pae <- ggplot(
   )
 
 # ==================================================
-# Panel E: Representative PAE matrix
+# Standalone diagnostic: Representative PAE matrix
 # ==================================================
 
 L <- summary$representative_length
@@ -448,24 +448,242 @@ p_heatmap <- ggplot(
   )
 
 # ==================================================
+# Panel E: Length dependence of AF3 metrics
+# ==================================================
+
+correlations <- read.csv(
+  file.path(DATA, "af3_length_correlations.csv"),
+  stringsAsFactors = FALSE
+)
+
+METRIC_LABELS <- c(
+  "mean_atom_plddt" = "All-atom pLDDT",
+  "mean_ca_plddt" = "C\u03b1-pLDDT",
+  "mean_pae_offdiagonal" = "PAE",
+  "ptm" = "pTM"
+)
+
+stopifnot(
+  nrow(correlations) == 4,
+  setequal(
+    correlations$metric,
+    names(METRIC_LABELS)
+  ),
+  all(is.finite(correlations$spearman_rho)),
+  all(abs(correlations$spearman_rho) <= 1)
+)
+
+correlations$metric_label <- factor(
+  unname(METRIC_LABELS[correlations$metric]),
+  levels = rev(unname(METRIC_LABELS))
+)
+
+correlations$direction <- ifelse(
+  correlations$spearman_rho < 0,
+  "Negative",
+  "Positive"
+)
+
+correlations$label <- sprintf(
+  "%.3f",
+  correlations$spearman_rho
+)
+
+correlations$label_x <-
+  correlations$spearman_rho +
+  ifelse(
+    correlations$spearman_rho < 0,
+    -0.035,
+    0.035
+  )
+
+p_correlation <- ggplot(
+  correlations,
+  aes(
+    x = spearman_rho,
+    y = metric_label,
+    fill = direction
+  )
+) +
+
+  geom_col(
+    width = 0.52
+  ) +
+
+  geom_vline(
+    xintercept = 0,
+    colour = DARK,
+    linewidth = 0.5
+  ) +
+
+  geom_text(
+    aes(
+      x = label_x,
+      label = label,
+      hjust = ifelse(spearman_rho < 0, 1, 0)
+    ),
+    size = 3,
+    colour = DARK
+  ) +
+
+  scale_fill_manual(
+    values = c(
+      "Negative" = BLUE,
+      "Positive" = TEAL
+    )
+  ) +
+
+  scale_x_continuous(
+    breaks = c(-1, -0.5, 0, 0.5, 1)
+  ) +
+
+  coord_cartesian(
+    xlim = c(-1, 1)
+  ) +
+
+  labs(
+    title = "Length dependence of AF3 metrics",
+    x = expression("Spearman " * rho),
+    y = NULL
+  ) +
+
+  theme(
+    legend.position = "none",
+    axis.ticks.y = element_blank(),
+    panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(
+      colour = "#E6E6E6",
+      linewidth = 0.3,
+      linetype = "dashed"
+    )
+  )
+
+# ==================================================
 # Panel F: Ramachandran density
 # ==================================================
 
+# Periodic two-dimensional Gaussian smoothing.
+# Both backbone torsion angles are circular variables.
+
+BIN_WIDTH <- 5
+SIGMA <- 7.5
+
+N_BINS <- as.integer(360 / BIN_WIDTH)
+
+angle_bin <- function(x) {
+  as.integer(
+    floor(((x + 180) %% 360) / BIN_WIDTH)
+  ) + 1L
+}
+
+phi_bin <- angle_bin(rama$phi)
+psi_bin <- angle_bin(rama$psi)
+
+counts <- matrix(
+  tabulate(
+    phi_bin + (psi_bin - 1L) * N_BINS,
+    nbins = N_BINS^2
+  ),
+  nrow = N_BINS,
+  ncol = N_BINS
+)
+
+stopifnot(sum(counts) == nrow(rama))
+
+radius <- ceiling(3 * SIGMA / BIN_WIDTH)
+
+offsets <- seq(-radius, radius)
+
+weights <- exp(
+  -0.5 * (offsets * BIN_WIDTH / SIGMA)^2
+)
+
+weights <- weights / sum(weights)
+
+smooth_axis <- function(mat, axis) {
+
+  result <- matrix(
+    0,
+    nrow = N_BINS,
+    ncol = N_BINS
+  )
+
+  for (k in seq_along(offsets)) {
+
+    idx <- (
+      (seq_len(N_BINS) - 1L + offsets[k]) %% N_BINS
+    ) + 1L
+
+    shifted <- if (axis == 1) {
+      mat[idx, , drop = FALSE]
+    } else {
+      mat[, idx, drop = FALSE]
+    }
+
+    result <- result + weights[k] * shifted
+  }
+
+  result
+}
+
+smoothed <- smooth_axis(
+  smooth_axis(counts, 1),
+  2
+)
+
+stopifnot(
+  abs(sum(smoothed) - nrow(rama)) < 1e-6
+)
+
+centres <- seq(
+  -180 + BIN_WIDTH / 2,
+   180 - BIN_WIDTH / 2,
+   by = BIN_WIDTH
+)
+
+rama_grid <- expand.grid(
+  phi = centres,
+  psi = centres
+)
+
+rama_grid$density <- as.vector(smoothed)
+
 p_rama <- ggplot(
-  rama,
+  rama_grid,
   aes(x = phi, y = psi)
 ) +
 
-  geom_bin2d(
-    binwidth = c(5, 5),
-    boundary = c(-180, -180)
+  geom_raster(
+    aes(fill = density),
+    interpolate = TRUE
   ) +
 
-  scale_fill_gradient(
-    low = "#DCE8F3",
-    high = "#17365D",
-    trans = "log10",
-    name = "Residues"
+  scale_fill_gradientn(
+    colours = c(
+      "#FFFFFF",
+      "#DCE8F5",
+      "#2166AC",
+      "#22B8CF",
+      "#39B54A",
+      "#FEE825",
+      "#F46D43",
+      "#E31A1C",
+      "#A50026",
+      "#A50026"
+    ),
+    values = sqrt(
+      c(0, 5, 25, 100, 250, 500, 1000, 2500, 4000,
+        max(4000.01, rama_grid$density))
+    ) / sqrt(max(4000.01, rama_grid$density)),
+    limits = c(0, max(4000.01, rama_grid$density)),
+    breaks = c(0, 100, 500, 1000, 2500, 4000),
+    labels = comma,
+    trans = "sqrt",
+    name = "Smoothed\nresidue count",
+    guide = guide_colourbar(
+      barheight = grid::unit(35, "mm"),
+      barwidth = grid::unit(4, "mm")
+    )
   ) +
 
   geom_hline(
@@ -488,6 +706,34 @@ p_rama <- ggplot(
 
   scale_y_continuous(
     breaks = c(-180, -90, 0, 90, 180)
+  ) +
+
+  annotate(
+    "label",
+    x = -145,
+    y = 100,
+    label = "beta",
+    parse = TRUE,
+    size = 4.5,
+    colour = DARK,
+    fill = "white",
+    alpha = 0.9,
+    linewidth = 0.2,
+    label.padding = grid::unit(0.12, "lines")
+  ) +
+
+  annotate(
+    "label",
+    x = -105,
+    y = -75,
+    label = "alpha",
+    parse = TRUE,
+    size = 4.5,
+    colour = DARK,
+    fill = "white",
+    alpha = 0.9,
+    linewidth = 0.2,
+    label.padding = grid::unit(0.12, "lines")
   ) +
 
   coord_fixed(
@@ -520,6 +766,7 @@ plots <- list(
   plddt_vs_length = p_length,
   pae_distribution = p_pae,
   representative_pae = p_heatmap,
+  length_correlations = p_correlation,
   ramachandran_plot = p_rama
 )
 
@@ -540,7 +787,7 @@ for (filename in names(plots)) {
 supplementary <- (
   (p_plddt | p_class) /
   (p_length | p_pae) /
-  (p_heatmap | p_rama)
+  (p_correlation | p_rama)
 ) +
 
   plot_annotation(
