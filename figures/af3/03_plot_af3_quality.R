@@ -736,6 +736,20 @@ p_rama <- ggplot(
     label.padding = grid::unit(0.12, "lines")
   ) +
 
+  annotate(
+    "label",
+    x = 105,
+    y = 65,
+    label = "alpha[L]",
+    parse = TRUE,
+    size = 4.5,
+    colour = DARK,
+    fill = "white",
+    alpha = 0.9,
+    linewidth = 0.2,
+    label.padding = grid::unit(0.12, "lines")
+  ) +
+
   coord_fixed(
     xlim = c(-180, 180),
     ylim = c(-180, 180),

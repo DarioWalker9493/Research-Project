@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "mode": "pilot",
+  "dataset_version": "v1",
+  "master_population": 8982,
+  "assessed_peptides": 31,
+  "ramachandran_pairs": 772,
+  "representative_peptide": "DBAASPR_14123",
+  "representative_selection": "Closest to median mean PAE among peptides of length 15-25",
+  "master_sha256": "c9fd905188edcc6ba5f0b10c11076909983073782416f6e340ebfef48e24b32f",
+  "af3_quality_report_sha256": "7660158aa0b1c0f8e30598266fbe17a77bb5b74b76f8f577b5e401fa76d1ad4c",
+  "script_sha256": "7af3dd0754f0aae1fafcb8503eab342b03ecc4c5d290e42195b842e469bf636b",
+  "output_sha256": {
+    "af3_structural_assessment.csv": "848be6ddcc178b9ab446b42cb358176e88ce8b1cf50e4bdcb683990955597959",
+    "ramachandran_angles.csv": "d79814864b68bbc82570f8ae6f9d41f5d857c8a024e41d49c0e4aa14b5c5d3c6",
+    "representative_pae.csv": "aa7016b78a00e01cdd4e57949d4c932b49cf01332427bb925a2dc8ca824cd9ab"
+  }
+}
