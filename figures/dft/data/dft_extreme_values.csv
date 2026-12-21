@@ -1,0 +1,81 @@
+descriptor,direction,peptide_id,value,sequence_length,atom_count,charge,structural_class
+homo_eV,minimum,DBAASPS_17101,-6.76190663080196,1,60,1,Terminally modified
+homo_eV,minimum,DBAASPS_17102,-6.724675313359011,1,60,1,Terminally modified
+homo_eV,minimum,DBAASPS_17100,-6.717468973045817,1,57,1,Terminally modified
+homo_eV,minimum,DBAASPS_17093,-6.5561846207388115,1,37,1,Terminally modified
+homo_eV,minimum,DBAASPS_24402,-6.3652446319804215,15,338,11,Terminally modified
+homo_eV,minimum,DBAASPS_14913,-6.345123040239177,3,94,2,Terminally modified
+homo_eV,minimum,DBAASPS_10680,-6.33177414315122,4,141,4,Terminally modified
+homo_eV,minimum,DBAASPS_15899,-6.316819041832342,11,269,12,Terminally modified
+homo_eV,minimum,DBAASPS_24400,-6.306832214041947,14,318,11,Terminally modified
+homo_eV,minimum,DBAASPS_9015,-6.302304383968655,9,221,10,Terminally modified
+homo_eV,maximum,DBAASPS_7124,-3.7195415005924994,15,277,4,Unmodified
+homo_eV,maximum,DBAASPS_17157,-3.791463796650492,25,450,6,Unmodified
+homo_eV,maximum,DBAASPS_16324,-3.9573790665242368,10,209,5,Unmodified
+homo_eV,maximum,DBAASPR_2106,-4.42539641536927,76,1215,-1,Disulfide-containing
+homo_eV,maximum,DBAASPR_1476,-4.483403349068776,17,276,2,Disulfide-containing
+homo_eV,maximum,DBAASPR_8066,-4.536920316012124,31,474,3,Disulfide-containing
+homo_eV,maximum,DBAASPS_8870,-4.572720979401109,40,585,4,Disulfide-containing
+homo_eV,maximum,DBAASPS_23450,-4.618246197376784,3,44,-1,Terminally modified
+homo_eV,maximum,DBAASPR_3399,-4.644765809874606,37,562,5,Disulfide-containing
+homo_eV,maximum,DBAASPR_1493,-4.651134862465706,29,443,3,Disulfide-containing
+lumo_eV,minimum,DBAASPS_10636,-3.560863835926456,21,435,13,Terminally modified
+lumo_eV,minimum,DBAASPS_21863,-3.21278062722292,20,369,7,Disulfide-containing
+lumo_eV,minimum,DBAASPS_866,-2.993631932616352,20,344,6,Disulfide-containing
+lumo_eV,minimum,DBAASPS_16487,-2.9435444983377304,23,427,11,Terminally modified
+lumo_eV,minimum,DBAASPS_347,-2.9373784580584865,19,314,6,Disulfide-containing
+lumo_eV,minimum,DBAASPS_16447,-2.878022863249938,15,333,9,Terminally modified
+lumo_eV,minimum,DBAASPS_21869,-2.8421345911169973,20,396,10,Disulfide-containing
+lumo_eV,minimum,DBAASPS_2851,-2.787218658451906,19,391,10,Unmodified
+lumo_eV,minimum,DBAASPS_19614,-2.7593478948070054,16,361,10,Terminally modified
+lumo_eV,minimum,DBAASPS_14082,-2.6926282209798025,20,428,12,Terminally modified
+lumo_eV,maximum,DBAASPN_5507,-0.039250714025842605,2,78,-2,Terminally modified
+lumo_eV,maximum,DBAASPS_1219,-0.36983503543506546,7,87,-7,Unmodified
+lumo_eV,maximum,DBAASPS_1222,-0.3900304873864693,5,68,-2,Unmodified
+lumo_eV,maximum,DBAASPS_6197,-0.4113056617520075,4,107,1,Terminally modified
+lumo_eV,maximum,DBAASPN_5514,-0.45550007712323887,4,116,-2,Terminally modified
+lumo_eV,maximum,DBAASPS_9282,-0.4598711953049237,3,106,1,Terminally modified
+lumo_eV,maximum,DBAASPN_18514,-0.5083028191227167,4,116,-2,Terminally modified
+lumo_eV,maximum,DBAASPS_15824,-0.5100754192902908,5,153,4,Terminally modified
+lumo_eV,maximum,DBAASPS_1220,-0.5101422732939417,9,117,-5,Unmodified
+lumo_eV,maximum,DBAASPS_14903,-0.5298272361838485,2,87,2,Terminally modified
+homo_lumo_gap_eV,minimum,DBAASPS_10636,2.018074593986173,21,435,13,Terminally modified
+homo_lumo_gap_eV,minimum,DBAASPS_16324,2.260257549704432,10,209,5,Unmodified
+homo_lumo_gap_eV,minimum,DBAASPS_21869,2.3191362732607184,20,396,10,Disulfide-containing
+homo_lumo_gap_eV,minimum,DBAASPS_16447,2.366142578858577,15,333,9,Terminally modified
+homo_lumo_gap_eV,minimum,DBAASPR_12416,2.371180864781667,49,735,7,Disulfide-containing
+homo_lumo_gap_eV,minimum,DBAASPS_7775,2.380405536504224,1,43,1,Terminally modified
+homo_lumo_gap_eV,minimum,DBAASPS_7776,2.387183176888196,1,50,1,Terminally modified
+homo_lumo_gap_eV,minimum,DBAASPS_2851,2.393989865897546,19,391,10,Unmodified
+homo_lumo_gap_eV,minimum,DBAASPS_25217,2.4002948153479853,22,475,12,Unmodified
+homo_lumo_gap_eV,minimum,DBAASPS_7124,2.4161323405557518,15,277,4,Unmodified
+homo_lumo_gap_eV,maximum,DBAASPS_17101,6.093057175976062,1,60,1,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_17100,6.045583810357683,1,57,1,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_17102,6.000537545818847,1,60,1,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_14903,5.6694899396582255,2,87,2,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_10361,5.634187982543241,4,139,4,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_9282,5.613722734142506,3,106,1,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_10368,5.611717491970729,3,105,3,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_7362,5.589174109013344,8,170,3,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_14913,5.581565821960789,3,94,2,Terminally modified
+homo_lumo_gap_eV,maximum,DBAASPS_10362,5.556021511734986,4,109,2,Terminally modified
+dipole_magnitude_D,minimum,DBAASPR_3655,5.045049483,24,352,0,Disulfide-containing
+dipole_magnitude_D,minimum,DBAASPS_17093,6.39296,1,37,1,Terminally modified
+dipole_magnitude_D,minimum,DBAASPS_7057,8.72586849,9,215,5,Unmodified
+dipole_magnitude_D,minimum,DBAASPS_7807,8.9459021,8,134,0,Unmodified
+dipole_magnitude_D,minimum,DBAASPS_22508,9.326117513,10,243,7,Terminally modified
+dipole_magnitude_D,minimum,DBAASPS_17689,9.406617353,9,209,4,Terminally modified
+dipole_magnitude_D,minimum,DBAASPS_4825,9.792123379,13,271,4,Terminally modified
+dipole_magnitude_D,minimum,DBAASPS_17881,10.592291889,4,60,-3,Unmodified
+dipole_magnitude_D,minimum,DBAASPS_12655,10.593572873,4,128,2,Terminally modified
+dipole_magnitude_D,minimum,DBAASPS_17776,10.798357305,8,131,-1,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_11343,2388.578843191,140,2016,-9,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_4348,2330.235412928,56,923,7,Unmodified
+dipole_magnitude_D,maximum,DBAASPS_5615,2170.52272879,43,797,23,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_12436,1999.804082343,36,572,3,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_5242,1909.492098064,60,1055,17,Unmodified
+dipole_magnitude_D,maximum,DBAASPS_11557,1857.655829735,54,934,2,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_5818,1848.373404456,59,1036,17,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_4592,1756.524354499,47,781,7,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_21525,1714.145426082,48,793,6,Unmodified
+dipole_magnitude_D,maximum,DBAASPR_5359,1674.371307188,44,743,5,Unmodified

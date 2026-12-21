@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "peptide_count": 8982,
+  "atom_count": 3012016,
+  "structural_classes": {
+    "Terminally modified": 4567,
+    "Unmodified": 3427,
+    "Disulfide-containing": 988
+  },
+  "charge_bin_width_e": 0.001,
+  "dft_release_sha256": "53330cd1f5c29ad51c7c812928a460aad88b2d54c867b75d4bcb4c13d6b4e59d",
+  "master_population_sha256": "c9fd905188edcc6ba5f0b10c11076909983073782416f6e340ebfef48e24b32f",
+  "af3_metadata_sha256": "f0401419167ffb174bab0bb72114564be28a250df37506f3d8636ed4c972653e",
+  "script_sha256": "0f90f19f4cd5b693ff1cfcb2b09e167042157e8ea62e1130c1cb7b50e0c5c2c3",
+  "output_sha256": {
+    "dft_atomic_charge_frequencies.csv": "542ecca5a3060827d12e8bfc782ff27e6b79fd8cd796bc451193e4bf276f1338",
+    "dft_atomic_charge_statistics.csv": "6e0b0ec32b79b1987a541dfb789d2a751b9c0c3ccd4ad339e77cf3a15cc0e59b",
+    "dft_class_statistics.csv": "2ff1c09729a3ca405fb52370c89aca195d42a7e3785265fba2804ec86213b1fa",
+    "dft_descriptive_statistics.csv": "33eec6baf9ced5ea86724c6e067cf5352095aef1c5664bf9bc089f3126a94f96",
+    "dft_extreme_values.csv": "76a1bafbc7e99265c2b0f8ac2b66d33d9cfee5dab305227114f26f571da602ba",
+    "dft_frontier_spectrum.csv": "bc8f885a76e3b7046ec7ea97b6c70263a1fb2007d509d27df1700502d980b80b",
+    "dft_frontier_spectrum_by_class.csv": "7a437684727d713e4a20821aecac48e47a53c95c8a4aec214cc2c88c272eef1d",
+    "dft_properties.csv": "7f248d7280901a10015f95b6381c4cfa226612652ae725d1fa28baf179b8e643",
+    "dft_spearman_correlations.csv": "cb7a9978a297a134a82dc4f8908a4f5587602f526c587cf8000b26a4e1318ee0"
+  }
+}
