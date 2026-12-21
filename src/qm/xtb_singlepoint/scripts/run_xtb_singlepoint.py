@@ -30,7 +30,12 @@ JOB = os.environ["SLURM_JOB_ID"]
 
 RANKS = int(os.environ["SLURM_NTASKS"])
 
-MAXCORE = 3072
+MAXCORE = int(
+    os.environ.get("XTB_SP_MAXCORE_MB", "3072")
+)
+
+if MAXCORE not in (3072, 6144, 8192, 12288):
+    raise RuntimeError("Unsupported MaxCore configuration")
 
 
 def need(condition, message):
