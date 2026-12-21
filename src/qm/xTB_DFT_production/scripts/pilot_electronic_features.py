@@ -588,7 +588,7 @@ def extract(row, pilot_row):
         energies, occupations, spins = parse_molden(molden)
 
     need(
-        len(energies) == int(pilot_row["orbital_count"]),
+        pilot_row is None or len(energies) == int(pilot_row["orbital_count"]),
         "Orbital count differs from GBW pilot",
     )
 
