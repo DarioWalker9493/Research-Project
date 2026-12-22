@@ -832,8 +832,8 @@ AF3 structures were generated separately for the **8,623 simple-backbone peptide
 
 Batch input preparation is implemented in:
 
-- `src/structure/prepare_af3_msa_free_batches.py`
-- `src/structure/prepare_af3_full_msa_batches.py`
+- `src/af3/prepare_af3_msa_free_batches.py`
+- `src/af3/prepare_af3_full_msa_batches.py`
 
 The associated Slurm scripts, including initial jobs, reverse IBU batches and targeted retries, are stored under `slurm/submit_alphafold3_*.sh`. Outputs were retained as AF3 mmCIF structures and associated confidence/summary JSON files.
 
@@ -862,7 +862,7 @@ Two previously failed full-MSA cases, `DBAASPS_16889` and `DBAASPS_22130`, encou
 
 ## S5.1. Completeness and confidence reports
 
-`src/structure/check_af3_outputs.py` constructed a structural inventory. The confidence QC script `src/structure/check_af3_quality.py` examined the presence and consistency of prediction files and confidence metadata. Quantities available for peptide-level inspection included atom-weighted pLDDT summaries, predicted aligned error, pTM, ranking scores, and related AF3 confidence indicators.
+`src/af3/check_af3_outputs.py` constructed a structural inventory. The confidence QC script `src/af3/check_af3_quality.py` examined the presence and consistency of prediction files and confidence metadata. Quantities available for peptide-level inspection included atom-weighted pLDDT summaries, predicted aligned error, pTM, ranking scores, and related AF3 confidence indicators.
 
 **All 10,105 AF3 predictions passed the implemented confidence-output technical screen.** This does not mean every local conformation is highly confident or experimentally accurate. In particular, global structure confidence metrics such as pTM require caution for very short peptides, and low/rounded ranking scores were not treated as evidence of failed coordinates without corroboration.
 
@@ -870,7 +870,7 @@ The report is `artifacts/alphafold3/af3_quality_report.csv`.
 
 ## S5.2. Backbone and sequence integrity
 
-The full structural geometry QC was performed by `src/structure/check_af3_geometry.py`, using coordinate extraction from mmCIF with Biopython. It assessed residue sequence correspondence, chain count, completeness of N/CA/C atoms, adjacent Cα distances, adjacent peptide C–N distances, and cysteine SG availability/contacts.
+The full structural geometry QC was performed by `src/af3/check_af3_geometry.py`, using coordinate extraction from mmCIF with Biopython. It assessed residue sequence correspondence, chain count, completeness of N/CA/C atoms, adjacent Cα distances, adjacent peptide C–N distances, and cysteine SG availability/contacts.
 
 Operational screening thresholds were:
 
@@ -905,7 +905,7 @@ The report is `artifacts/alphafold3/af3_geometry_report.csv`.
 
 ## S5.3. Annotated disulfide topology
 
-`src/structure/check_af3_disulfides.py` compared each original DBAASP `DSB` pair with its modelled sulfur positions. Annotated bond endpoints were parsed as 1-based sequence positions, checked against the peptide sequence for cysteine identity and, when valid, matched to SG atom coordinates in the first structural model.
+`src/af3/check_af3_disulfides.py` compared each original DBAASP `DSB` pair with its modelled sulfur positions. Annotated bond endpoints were parsed as 1-based sequence positions, checked against the peptide sequence for cysteine identity and, when valid, matched to SG atom coordinates in the first structural model.
 
 A pair was `CLOSE` for an SG–SG distance of **1.7–2.5 Å**, otherwise `DISTANT` when both atoms were present. Invalid or missing annotated positions were separately reported as `INVALID` or `UNDEFINED`. Additional close sulfur pairs were assigned using a **greedy, non-overlapping geometric matching heuristic**. A peptide was labelled `DISTANCE_MATCH` when the usable annotated pairs matched that geometric screening, `REVIEW` when discrepancies were detected, or `UNRESOLVED_ANNOTATION` when necessary residue endpoints could not be resolved.
 
@@ -938,7 +938,7 @@ Per-peptide and per-bond reports are located at `artifacts/alphafold3/af3_disulf
 
 # S6. Final AF3-based modelling cohort
 
-`src/structure/build_af3_final_qc_manifest.py` integrates the structural manifest with AF3 confidence, geometry and disulfide topology reports. It preserves all **10,354** original structural-manifest records, adding scope and screening fields rather than deleting peptide measurements.
+`src/af3/build_af3_final_qc_manifest.py` integrates the structural manifest with AF3 confidence, geometry and disulfide topology reports. It preserves all **10,354** original structural-manifest records, adding scope and screening fields rather than deleting peptide measurements.
 
 | Selection or classification | Unique peptides |
 |---|---:|

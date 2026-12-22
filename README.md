@@ -423,7 +423,7 @@ as additional features to the AF3-GNN.
 
 The corresponding workflow is implemented under:
 
-`src/structure/`
+`src/af3/`
 
 Principal quality-control scripts:
 

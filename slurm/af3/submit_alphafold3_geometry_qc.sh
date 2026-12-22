@@ -23,7 +23,7 @@ PROJECT_DIR="/storage/homefs/dw18d007/Research-Project"
 
 PYTHON="/storage/homefs/dw18d007/conda-envs/research-project/bin/python"
 
-SCRIPT="${PROJECT_DIR}/src/structure/check_af3_geometry.py"
+SCRIPT="${PROJECT_DIR}/src/af3/check_af3_geometry.py"
 
 OUTPUT="${PROJECT_DIR}/artifacts/alphafold3/af3_geometry_report.csv"
 
