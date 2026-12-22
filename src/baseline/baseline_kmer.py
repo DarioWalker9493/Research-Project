@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -18,14 +19,16 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 DEFAULT_INPUT = Path(
-    "data/processed/mic_gram_canonical_sequence_split.csv"
+    "dataset/split/homology_split/mic_observations.csv"
 )
 
 DEFAULT_OUTPUT_ROOT = Path(
-    "artifacts/baseline_kmer"
+    "artifacts/baseline/homology60_v1"
 )
 
 TARGET_COLUMN = "log10_mic_ug_ml"
+
+REFERENCE_SEEDS = [42, 123, 456, 789, 2026]
 
 KMER_CONFIGURATIONS = [
     (2, 2),
@@ -219,7 +222,37 @@ def main() -> None:
         action="store_true",
     )
 
+    parser.add_argument(
+        "--mode",
+        choices=["standard", "sweep"],
+        default="standard",
+    )
+
+    parser.add_argument(
+        "--ngram-range",
+        type=int,
+        nargs=2,
+        default=[3, 3],
+    )
+
+    parser.add_argument(
+        "--alpha",
+        type=float,
+        default=1.0,
+    )
+
     args = parser.parse_args()
+
+    if not np.isfinite(args.alpha) or args.alpha <= 0:
+        parser.error("Alpha must be finite and positive.")
+
+    if not 1 <= args.ngram_range[0] <= args.ngram_range[1]:
+        parser.error("Invalid n-gram range.")
+
+    if args.include_test:
+        parser.error(
+            "Test evaluation is reserved for the final benchmark."
+        )
 
     # --------------------------------------------------
     # Load dataset
@@ -229,6 +262,23 @@ def main() -> None:
         args.input,
         low_memory=False,
     )
+
+    df["split"] = df["split"].replace(
+        {"val": "validation"}
+    )
+
+    expected_counts = {
+        "train": 27805,
+        "validation": 3467,
+        "test": 3474,
+    }
+
+    actual_counts = df["split"].value_counts().to_dict()
+
+    if actual_counts != expected_counts:
+        raise ValueError(
+            f"Unexpected Homology60 population: {actual_counts}"
+        )
 
     categorical_columns = (
         get_context_columns(
@@ -320,7 +370,19 @@ def main() -> None:
     best_alpha = None
     best_validation_mae = np.inf
 
-    for ngram_range in KMER_CONFIGURATIONS:
+    candidate_ngrams = (
+        [tuple(args.ngram_range)]
+        if args.mode == "standard"
+        else KMER_CONFIGURATIONS
+    )
+
+    candidate_alphas = (
+        [args.alpha]
+        if args.mode == "standard"
+        else ALPHAS
+    )
+
+    for ngram_range in candidate_ngrams:
 
         print(
             "\n================================"
@@ -374,7 +436,7 @@ def main() -> None:
             f"{X_train.shape[1]:,}"
         )
 
-        for alpha in ALPHAS:
+        for alpha in candidate_alphas:
 
             model = Ridge(
                 alpha=alpha,
@@ -596,14 +658,31 @@ def main() -> None:
     # Save artifacts
     # --------------------------------------------------
 
+    solver = best_model.solver_
+
+    deterministic_solvers = {
+        "svd",
+        "cholesky",
+        "lsqr",
+        "sparse_cg",
+        "lbfgs",
+    }
+
+    if solver not in deterministic_solvers:
+        raise RuntimeError(
+            f"Unexpected non-deterministic solver: {solver}"
+        )
+
     output_dir = (
         args.output_root
+        / args.mode
+        / "kmer"
         / args.context
     )
 
     output_dir.mkdir(
         parents=True,
-        exist_ok=True,
+        exist_ok=False,
     )
 
     artifact_path = (
@@ -650,6 +729,12 @@ def main() -> None:
             best_ngram_range
         ),
         "best_alpha": best_alpha,
+        "mode": args.mode,
+        "solver": solver,
+        "deterministic": True,
+        "input_sha256": hashlib.sha256(
+            args.input.read_bytes()
+        ).hexdigest(),
         "search_results": search_results,
         "metrics": metrics,
     }
@@ -663,6 +748,90 @@ def main() -> None:
             file,
             indent=2,
         )
+
+    # Deterministic model: one fit at the selected configuration.
+    # Reference seed rows are not independent training runs.
+
+    validation_predictions = best_model.predict(
+        X_validation
+    )
+
+    prediction_columns = [
+        "dbaasp_id",
+        "sequence",
+        "ncbi_species_taxid",
+        "peptide_group_id",
+        TARGET_COLUMN,
+    ]
+
+    prediction_rows = validation_df[
+        prediction_columns
+    ].copy()
+
+    prediction_rows["prediction_mean"] = (
+        validation_predictions
+    )
+
+    prediction_rows["prediction_sd_across_seeds"] = 0.0
+
+    prediction_rows.to_csv(
+        output_dir / "validation_deep_ensemble_predictions.csv",
+        index=False,
+    )
+
+    pd.DataFrame([
+        {"seed": seed, **validation_metrics}
+        for seed in REFERENCE_SEEDS
+    ]).to_csv(
+        output_dir / "validation_metrics_by_seed.csv",
+        index=False,
+    )
+
+    metric_names = ("mae", "rmse", "r2", "spearman")
+
+    summary = {
+        "model_type": "kmer_tfidf_ridge",
+        "context": args.context,
+        "mode": args.mode,
+        "ngram_range": list(best_ngram_range),
+        "alpha": best_alpha,
+        "solver": solver,
+        "deterministic": True,
+        "seeds": REFERENCE_SEEDS,
+        "num_seeds": len(REFERENCE_SEEDS),
+        "unique_fits_at_selected_configuration": 1,
+        "total_model_fits": len(search_results),
+        "train_observations": len(train_df),
+        "validation_observations": len(validation_df),
+        "kmer_features": X_train_kmer.shape[1],
+        "total_features": X_train.shape[1],
+        "mean_validation_metrics": {
+            k: validation_metrics[k]
+            for k in metric_names
+        },
+        "sd_validation_metrics": {
+            k: 0.0
+            for k in metric_names
+        },
+        "mean_validation_mae": validation_metrics["mae"],
+        "sd_validation_mae_across_seeds": 0.0,
+        "ensemble_validation_metrics": validation_metrics,
+        "test_evaluated": False,
+        "note": (
+            "Deterministic TF-IDF Ridge regression. "
+            "Reference seed rows represent the same fitted model. "
+            "Zero seed variability does not imply zero "
+            "population uncertainty."
+        ),
+    }
+
+    (output_dir / "validation_summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n"
+    )
+
+    print("\nDeterministic solver:", solver)
+    print("Total model fits:", len(search_results))
+    print("Seed variability: 0.0")
 
     print(
         "\nSaved:"
