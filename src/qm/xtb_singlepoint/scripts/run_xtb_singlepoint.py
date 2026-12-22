@@ -162,6 +162,14 @@ def main():
         "runner_sha256": sha(Path(__file__)),
         "mpi_ranks": RANKS,
         "maxcore_mb": MAXCORE,
+        "slurm_mem_per_node_mb": os.environ.get(
+            "SLURM_MEM_PER_NODE", ""
+        ),
+        "slurm_array_job_id": os.environ.get(
+            "SLURM_ARRAY_JOB_ID", ""
+        ),
+        "slurm_array_task_id": TASK,
+        "node": os.environ.get("SLURMD_NODENAME", ""),
         "status": "FAILED",
         "exit_code": None,
         "error": "",
@@ -246,6 +254,9 @@ def main():
                     "orca.property.json",
                     "orca.engrad",
                     "orca.densities",
+                    "orca.densitiesinfo",
+                    "orca.xtbw",
+                    "orca.bibtex",
                 ):
 
                     path = work / name
@@ -307,6 +318,44 @@ def main():
 
             result["final_energy_Eh"] = float(energies[0])
 
+            cycles = re.search(
+                r"SCF CONVERGED AFTER\s+(\d+)\s+CYCLES?",
+                text,
+                re.I,
+            )
+
+            need(
+                cycles is not None,
+                "Explicit SCF convergence evidence missing",
+            )
+
+            result["scf_cycles"] = int(cycles.group(1))
+            result["scf_convergence"] = "PASS"
+
+            property_path = out / "orca.property.txt"
+
+            need(
+                property_path.is_file()
+                and property_path.stat().st_size > 0,
+                "Missing ORCA property file",
+            )
+
+            properties = property_path.read_text(
+                errors="replace"
+            )
+
+            need(
+                re.search(
+                    r"Choice of electric origin\s*"
+                    r"\.\.\.\s*Center of mass",
+                    text,
+                    re.I,
+                ),
+                "Unexpected electric origin",
+            )
+
+            result["dipole_origin"] = "CENTER_OF_MASS"
+
             result["orbital_table"] = True
 
             result["dipole_available"] = (
@@ -314,7 +363,11 @@ def main():
             )
 
             result["mulliken_available"] = (
-                "MULLIKEN ATOMIC CHARGES" in text
+                "$SCF_Mulliken_Population_Analysis"
+                in properties
+                and "&AtomicCharges" in properties.split(
+                    "$SCF_Mulliken_Population_Analysis", 1
+                )[1].split("$", 1)[0]
             )
 
             result["loewdin_available"] = (
@@ -328,6 +381,26 @@ def main():
             result["gbw_available"] = (
                 (out / "orca.gbw").is_file()
                 and (out / "orca.gbw").stat().st_size > 0
+            )
+
+            need(
+                all(
+                    result[key]
+                    for key in (
+                        "mulliken_available",
+                        "loewdin_available",
+                        "mayer_available",
+                        "dipole_available",
+                        "gbw_available",
+                    )
+                ),
+                "Required electronic properties missing",
+            )
+
+            need(
+                (out / "orca.densities").is_file()
+                and (out / "orca.densities").stat().st_size > 0,
+                "Density file missing",
             )
 
             result["status"] = "XTB_SP_RUN_PASS"
