@@ -825,13 +825,21 @@ their integration into predictive models.
 
 ### Computational workflows
 
-Quantum-chemical preparation, calculation,
-recovery and quality-control scripts are
-located under:
+Quantum-chemical workflows are organized by method:
 
-`src/qm/`
+- `src/gfn2_xtb/`: geometry optimization, single-point calculations and pilots.
+- `src/dft/`: DFT single-point calculations and pilots.
+- `src/quantum/`: planned quantum-chemical machine-learning models.
 
-`slurm/`
+The original validated QM workflows are preserved byte-identically in
+`archive/qm_workflows_v1/`, with `src/qm` retained as a compatibility
+symbolic link.
+
+The existing production SLURM scripts retain their validated historical
+paths. The reorganized QM modules are working copies requiring
+version-specific validation before new production runs.
+
+Historical manifests and checksum inventories remain unchanged.
 
 Frozen quantum-chemical audit records:
 
@@ -887,51 +895,42 @@ investigations.
 
 ```text
 Research-Project/
+├── archive/
+│   └── qm_workflows_v1/     # Frozen historical QM workflows
 ├── configs/
-│   └── model_selection/
-│
-├── data/
-│   ├── raw/
-│   ├── interim/
-│   └── processed/
-│
-├── dataset/                 # HPC storage; Git-ignored
-│   ├── xtb/                 # Frozen xTB dataset v1
-│   └── dft/                 # DFT production outputs
-│
+├── data/                   # Source and intermediate data
+├── dataset/                # Released datasets; HPC storage
+│   ├── xtb/
+│   └── dft/
 ├── src/
+│   ├── af3/
+│   ├── baseline/
 │   ├── data/
+│   ├── dft/
+│   │   ├── pilot/
+│   │   └── singlepoint/
 │   ├── evaluation/
 │   ├── features/
-│   ├── models/
-│   ├── structure/
-│   ├── gnn/
-│   └── qm/
-│
+│   ├── gfn2_xtb/
+│   │   ├── optimization/
+│   │   ├── pilot/
+│   │   └── singlepoint/
+│   ├── multimodal/
+│   ├── qm -> ../archive/qm_workflows_v1
+│   ├── quantum/
+│   ├── sequence/
+│   └── structure/
 ├── artifacts/
-│   ├── alphafold3/
-│   ├── qm_global/
-│   ├── baseline_*/
-│   ├── embeddings/
-│   ├── esm_*/
-│   └── hybrid_*/
-│
 ├── docs/
-│   ├── MATERIALS_AND_METHODS.md
-│   ├── qm/
-│   └── supplements/
-│
+├── figures/
+├── logs/
 ├── slurm/
 │   ├── af3/
-│   ├── xtb/
+│   ├── data/
 │   ├── dft/
 │   ├── sequence/
-│   └── gnn/
-│
-├── logs/
-├── notebooks/
-├── results/
-│
+│   ├── structure/
+│   └── xtb/
 ├── README.md
 ├── SETUP.md
 ├── pyproject.toml
