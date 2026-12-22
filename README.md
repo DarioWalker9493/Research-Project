@@ -588,7 +588,7 @@ Graph construction, model implementations,
 training workflows and evaluation scripts
 are located under:
 
-`src/gnn/`
+`src/structure/`
 
 ---
 
@@ -961,7 +961,7 @@ HPC submission scripts are organised by computational workflow:
 | `slurm/xtb/` | Molecular preparation, xTB production, recovery and chemistry QC |
 | `slurm/dft/` | Density-functional theory calculations |
 | `slurm/sequence/` | Sequence-based modelling and evaluation |
-| `slurm/gnn/` | Graph construction, GNN training and evaluation |
+| `slurm/structure/` | Graph construction, GNN training and evaluation |
 
 Submission commands are executed from the repository root
 unless explicitly specified otherwise.
