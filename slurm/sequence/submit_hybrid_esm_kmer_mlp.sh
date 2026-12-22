@@ -70,7 +70,7 @@ for CONTEXT in "${CONTEXTS[@]}"; do
 
     rm -rf "${OUTPUT_ROOT}/${CONTEXT}"
 
-    python src/models/hybrid_esm_kmer_mlp.py \
+    python src/sequence/hybrid_esm_kmer_mlp.py \
         --context "$CONTEXT" \
         --output-root "$OUTPUT_ROOT" \
         --kmer-size 4 \

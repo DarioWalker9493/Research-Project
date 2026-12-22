@@ -152,7 +152,7 @@ for LAYERS in "${LAYERS_VALUES[@]}"; do
         # Remove output from the previous sweep configuration.
         rm -rf "$BASE_OUTPUT"
 
-        python src/models/esm_finetune.py \
+        python src/sequence/esm_finetune.py \
             --context "$CONTEXT" \
             --unfreeze-last-n-layers "$LAYERS" \
             --attention-dimension 128 \

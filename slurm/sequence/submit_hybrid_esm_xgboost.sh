@@ -54,7 +54,7 @@ echo "Start:        $(date)"
 echo "=========================================="
 
 "$UV" run --frozen python \
-    src/models/hybrid_esm_xgboost.py \
+    src/sequence/hybrid_esm_xgboost.py \
     --feature-set "$FEATURE_SET" \
     --context "$CONTEXT" \
     --n-jobs "$SLURM_CPUS_PER_TASK"

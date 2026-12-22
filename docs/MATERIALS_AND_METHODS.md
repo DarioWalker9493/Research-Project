@@ -979,7 +979,7 @@ Evaluation metrics include **MAE**, **RMSE**, **R²** and **Spearman rank correl
 
 The established equal-weight species-aware ensemble `E043` combines four models: Random Forest, frozen ESM MLP, frozen ESM + k-mer MLP, and fine-tuned ESM + k-mer MLP. The existing README reports **validation MAE 0.3799, RMSE 0.5032, R² 0.4676 and Spearman 0.6571**. A Ridge-stacking comparison using grouped validation meta-features reports **MAE 0.3772, RMSE 0.5015, R² 0.4713 and Spearman 0.6584**. These are historical validation results—not yet metrics on a finalized homology-separated test set.
 
-**Verification pending for full journal methods:** Descriptor definitions, model-specific hyperparameters, ESM-2 checkpoint IDs and versions, pooling/normalization, optimizer/scheduler configurations, training epochs and early stopping, random seeds, confidence intervals and the precise stacking cross-validation protocol. These must be reproduced from the relevant `src/models/`, `src/features/`, `src/evaluation/` and `configs/` files.
+**Verification pending for full journal methods:** Descriptor definitions, model-specific hyperparameters, ESM-2 checkpoint IDs and versions, pooling/normalization, optimizer/scheduler configurations, training epochs and early stopping, random seeds, confidence intervals and the precise stacking cross-validation protocol. These must be reproduced from the relevant `src/baseline/`, `src/sequence/`, `src/features/`, `src/evaluation/` and `configs/` files.
 
 ---
 

@@ -44,7 +44,7 @@ for CONTEXT in "${CONTEXTS[@]}"; do
     echo "Start:   $(date)"
     echo "========================================"
 
-    python src/models/hybrid_esm_kmer_ridge.py \
+    python src/sequence/hybrid_esm_kmer_ridge.py \
         --context "$CONTEXT"
 
     echo

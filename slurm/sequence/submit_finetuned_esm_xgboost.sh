@@ -49,7 +49,7 @@ echo "Embeddings: $EMBEDDINGS"
 echo "CPUs: $SLURM_CPUS_PER_TASK"
 
 "$UV" run --frozen python \
-    src/models/hybrid_esm_xgboost.py \
+    src/sequence/hybrid_esm_xgboost.py \
     --embeddings "$EMBEDDINGS" \
     --feature-set "$FEATURE_SET" \
     --context "$CONTEXT" \

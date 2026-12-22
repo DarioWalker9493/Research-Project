@@ -39,7 +39,7 @@ echo "Embeddings: $EMBEDDINGS"
 echo "CPUs: $SLURM_CPUS_PER_TASK"
 
 "$UV" run --frozen python \
-    src/models/finetuned_esm_kmer_mlp.py \
+    src/sequence/finetuned_esm_kmer_mlp.py \
     --embeddings "$EMBEDDINGS" \
     --context "$CONTEXT" \
     --output-root artifacts/finetuned_esm_kmer_mlp \

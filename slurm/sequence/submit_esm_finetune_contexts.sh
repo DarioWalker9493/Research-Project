@@ -91,7 +91,7 @@ for CONTEXT in "${CONTEXTS[@]}"; do
     # Clean only the output of this final context run.
     rm -rf "${OUTPUT_ROOT}/${CONTEXT}"
 
-    python src/models/esm_finetune.py \
+    python src/sequence/esm_finetune.py \
         --model-name "$MODEL_NAME" \
         --output-root "$OUTPUT_ROOT" \
         --context "$CONTEXT" \

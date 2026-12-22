@@ -94,7 +94,7 @@ echo
 # Training
 # --------------------------------------------------
 
-python src/models/esm_finetune.py \
+python src/sequence/esm_finetune.py \
     --context "$CONTEXT" \
     --unfreeze-last-n-layers 4 \
     --attention-dimension 128 \

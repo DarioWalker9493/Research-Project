@@ -23,7 +23,7 @@ export NUMEXPR_NUM_THREADS="$SLURM_CPUS_PER_TASK"
 export TOKENIZERS_PARALLELISM=false
 
 "$UV" run --frozen python \
-    src/models/generate_finetuned_esm_embeddings.py \
+    src/sequence/generate_finetuned_esm_embeddings.py \
     --context species \
     --device cpu \
     --cpu-threads "$SLURM_CPUS_PER_TASK" \

@@ -83,7 +83,7 @@ for ESM_LR in "${LR_VALUES[@]}"; do
     echo "============================================================"
     echo
 
-    python src/models/esm_finetune.py \
+    python src/sequence/esm_finetune.py \
         --model-name "$MODEL_NAME" \
         --output-root "$RUN_ROOT" \
         --context "$CONTEXT" \

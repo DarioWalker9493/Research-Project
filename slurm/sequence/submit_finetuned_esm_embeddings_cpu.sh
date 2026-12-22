@@ -34,7 +34,7 @@ CONTEXT="${CONTEXTS[$SLURM_ARRAY_TASK_ID]}"
 echo "Context: $CONTEXT"
 
 "$UV" run --frozen python \
-    src/models/generate_finetuned_esm_embeddings.py \
+    src/sequence/generate_finetuned_esm_embeddings.py \
     --context "$CONTEXT" \
     --device cpu \
     --cpu-threads "$SLURM_CPUS_PER_TASK" \
