@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "production_population": 8982,
+  "method": "Native-GFN2-xTB",
+  "solvent": "ALPB(Water)",
+  "electron_count_definition": "VALENCE_ELECTRONS",
+  "frontier_definition": "NOMINAL_SINGLET_ELECTRON_COUNT",
+  "occupation_tolerance_e": 0.01,
+  "charge_tolerance_e": 0.0001,
+  "verified_shards": 32,
+  "molecular_records": 8982,
+  "orbital_records": 7305591,
+  "atomic_records": 3012016,
+  "bond_records": 3300144,
+  "manifest_sha256": "b7c130c2214fdb07be1f9eb67c45192296fd55977cab835ac7a109b741378bf6",
+  "script_sha256": "428fb4007c162feacb3ed646892ddb181b199cff34688d8a5d1a46c1a7d1ddfc",
+  "output_bytes": {
+    "molecular/molecular_features.csv": 8362927,
+    "orbitals/orbital_features.csv.gz": 176313304,
+    "atomic/atomic_features.csv.gz": 146336846,
+    "bonds/mayer_bond_orders.csv.gz": 49135937
+  }
+}
