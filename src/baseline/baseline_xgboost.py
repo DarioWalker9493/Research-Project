@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,16 +20,18 @@ from xgboost import XGBRegressor
 
 
 DEFAULT_INPUT = Path(
-    "data/processed/mic_gram_canonical_sequence_split.csv"
+    "dataset/split/homology_split/mic_observations.csv"
 )
 
 DEFAULT_OUTPUT_ROOT = Path(
-    "artifacts/baseline_xgboost"
+    "artifacts/baseline/homology60_v1"
 )
 
 TARGET_COLUMN = "log10_mic_ug_ml"
 
 RANDOM_STATE = 42
+
+REFERENCE_SEEDS = [42, 123, 456, 789, 2026]
 
 AMINO_ACIDS = list(
     "ACDEFGHIKLMNPQRSTVWY"
@@ -183,7 +186,8 @@ def build_preprocessor(
                 ),
                 categorical_features,
             ),
-        ]
+        ],
+        sparse_threshold=0.0,
     )
 
 
@@ -268,7 +272,21 @@ def main() -> None:
         action="store_true",
     )
 
+    parser.add_argument(
+        "--mode",
+        choices=["standard", "sweep"],
+        default="standard",
+    )
+
     args = parser.parse_args()
+
+    if args.include_test:
+        parser.error(
+            "Test evaluation is reserved for the final benchmark."
+        )
+
+    if args.n_estimators < 1:
+        parser.error("Number of estimators must be positive.")
 
     n_jobs = (
         args.n_jobs
@@ -284,6 +302,23 @@ def main() -> None:
         args.input,
         low_memory=False,
     )
+
+    df["split"] = df["split"].replace(
+        {"val": "validation"}
+    )
+
+    expected_counts = {
+        "train": 27805,
+        "validation": 3467,
+        "test": 3474,
+    }
+
+    actual_counts = df["split"].value_counts().to_dict()
+
+    if actual_counts != expected_counts:
+        raise ValueError(
+            f"Unexpected Homology60 population: {actual_counts}"
+        )
 
     df = add_amino_acid_composition(
         df
@@ -384,6 +419,248 @@ def main() -> None:
         f"Transformed feature count: "
         f"{X_train.shape[1]}"
     )
+
+    if args.mode == "standard":
+
+        parameters = PARAMETER_GRID[0].copy()
+
+        output_dir = (
+            args.output_root
+            / "standard"
+            / "xgboost"
+            / args.context
+        )
+
+        output_dir.mkdir(
+            parents=True,
+            exist_ok=False,
+        )
+
+        config = {
+            "model_type": "xgboost",
+            "mode": "standard",
+            "context": args.context,
+            "seeds": REFERENCE_SEEDS,
+            "n_estimators": args.n_estimators,
+            "parameters": parameters,
+            "objective": "reg:squarederror",
+            "eval_metric": "mae",
+            "tree_method": "hist",
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "feature_matrix": "dense",
+            "n_jobs": n_jobs,
+            "input_dataset": str(args.input),
+            "input_sha256": hashlib.sha256(
+                args.input.read_bytes()
+            ).hexdigest(),
+            "script_sha256": hashlib.sha256(
+                Path(__file__).read_bytes()
+            ).hexdigest(),
+            "numeric_features": numeric_features,
+            "categorical_features": categorical_features,
+            "transformed_feature_count": int(
+                X_train.shape[1]
+            ),
+        }
+
+        (output_dir / "run_config.json").write_text(
+            json.dumps(config, indent=2) + "\n"
+        )
+
+        runs = []
+        train_runs = []
+        predictions = []
+        train_predictions = []
+
+        for seed in REFERENCE_SEEDS:
+
+            print(
+                f"\n===== XGBOOST SEED {seed} =====",
+                flush=True,
+            )
+
+            model = XGBRegressor(
+                n_estimators=args.n_estimators,
+                objective="reg:squarederror",
+                eval_metric="mae",
+                tree_method="hist",
+                reg_alpha=0.0,
+                reg_lambda=1.0,
+                random_state=seed,
+                n_jobs=n_jobs,
+                **parameters,
+            )
+
+            model.fit(
+                X_train,
+                y_train,
+                verbose=False,
+            )
+
+            pred_train = model.predict(X_train)
+            pred_val = model.predict(X_validation)
+
+            train_metrics = calculate_metrics(
+                y_train,
+                pred_train,
+            )
+
+            val_metrics = calculate_metrics(
+                y_validation,
+                pred_val,
+            )
+
+            train_runs.append({
+                "seed": seed,
+                **train_metrics,
+            })
+
+            runs.append({
+                "seed": seed,
+                **val_metrics,
+            })
+
+            predictions.append(pred_val)
+            train_predictions.append(pred_train)
+
+            fitted_pipeline = Pipeline([
+                ("preprocessor", preprocessor),
+                ("model", model),
+            ])
+
+            joblib.dump(
+                fitted_pipeline,
+                output_dir / f"seed_{seed}.joblib",
+                compress=3,
+            )
+
+            print(
+                json.dumps(val_metrics, indent=2),
+                flush=True,
+            )
+
+            model.save_model(
+                output_dir / f"seed_{seed}.json"
+            )
+
+            del fitted_pipeline, model
+
+        metrics_df = pd.DataFrame(runs)
+
+        metrics_df.to_csv(
+            output_dir / "validation_metrics_by_seed.csv",
+            index=False,
+        )
+
+        pd.DataFrame(train_runs).to_csv(
+            output_dir / "train_metrics_by_seed.csv",
+            index=False,
+        )
+
+        prediction_matrix = np.stack(
+            predictions,
+            axis=0,
+        )
+
+        ensemble_prediction = prediction_matrix.mean(
+            axis=0
+        )
+
+        ensemble_metrics = calculate_metrics(
+            y_validation,
+            ensemble_prediction,
+        )
+
+        prediction_rows = validation_df[[
+            "dbaasp_id",
+            "sequence",
+            "ncbi_species_taxid",
+            "peptide_group_id",
+            TARGET_COLUMN,
+        ]].copy()
+
+        for seed, pred in zip(
+            REFERENCE_SEEDS,
+            predictions,
+        ):
+            prediction_rows[f"prediction_seed_{seed}"] = pred
+
+        prediction_rows["prediction_mean"] = (
+            ensemble_prediction
+        )
+
+        prediction_rows["prediction_sd_across_seeds"] = (
+            prediction_matrix.std(axis=0, ddof=1)
+        )
+
+        prediction_rows.to_csv(
+            output_dir / "validation_deep_ensemble_predictions.csv",
+            index=False,
+        )
+
+        metric_names = ("mae", "rmse", "r2", "spearman")
+
+        summary = {
+            **config,
+            "deterministic": False,
+            "num_seeds": len(REFERENCE_SEEDS),
+            "unique_fits": len(runs),
+            "train_observations": len(train_df),
+            "validation_observations": len(validation_df),
+            "mean_validation_metrics": {
+                k: float(metrics_df[k].mean())
+                for k in metric_names
+            },
+            "sd_validation_metrics": {
+                k: float(metrics_df[k].std(ddof=1))
+                for k in metric_names
+            },
+            "mean_validation_mae": float(
+                metrics_df["mae"].mean()
+            ),
+            "sd_validation_mae_across_seeds": float(
+                metrics_df["mae"].std(ddof=1)
+            ),
+            "ensemble_validation_metrics": ensemble_metrics,
+            "test_evaluated": False,
+            "note": (
+                "Five separately fitted forests under fixed "
+                "hyperparameters and a fixed dataset split. "
+                "Seed variability is not population uncertainty."
+            ),
+        }
+
+        results = {
+            **config,
+            "seed_metrics": runs,
+            "metrics": {
+                "train": calculate_metrics(
+                    y_train,
+                    np.stack(train_predictions).mean(axis=0),
+                ),
+                "validation": ensemble_metrics,
+            },
+        }
+
+        (output_dir / "metrics.json").write_text(
+            json.dumps(results, indent=2) + "\n"
+        )
+
+        (output_dir / "validation_summary.json").write_text(
+            json.dumps(summary, indent=2) + "\n"
+        )
+
+        print("\n===== FIVE-SEED RESULTS =====")
+
+        print(
+            json.dumps(summary, indent=2),
+            flush=True,
+        )
+
+        print("XGB_FIVE_SEED_VALIDATION: PASS")
+
+        return
 
     # --------------------------------------------------
     # Hyperparameter search
@@ -571,12 +848,14 @@ def main() -> None:
 
     output_dir = (
         args.output_root
+        / args.mode
+        / "xgboost"
         / args.context
     )
 
     output_dir.mkdir(
         parents=True,
-        exist_ok=True,
+        exist_ok=False,
     )
 
     pipeline_path = (
