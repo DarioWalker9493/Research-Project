@@ -301,7 +301,7 @@ def main() -> None:
 
     parser.add_argument(
         "--mode",
-        choices=["standard", "sweep"],
+        choices=["standard", "sweep", "refine"],
         default="standard",
     )
 
@@ -426,6 +426,8 @@ def main() -> None:
     candidate_alphas = (
         [args.alpha]
         if args.mode == "standard"
+        else [0.0001, 0.001, 0.01]
+        if args.mode == "refine"
         else ALPHAS
     )
 

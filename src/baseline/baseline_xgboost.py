@@ -274,11 +274,24 @@ def main() -> None:
 
     parser.add_argument(
         "--mode",
-        choices=["standard", "sweep"],
+        choices=["standard", "sweep", "refine"],
         default="standard",
     )
 
+    parser.add_argument(
+        "--candidate-rank",
+        type=int,
+        choices=[1, 2, 3],
+        default=None,
+    )
+
     args = parser.parse_args()
+
+    if args.mode == "refine" and args.candidate_rank is None:
+        parser.error("Refine mode requires --candidate-rank.")
+
+    if args.mode != "refine" and args.candidate_rank is not None:
+        parser.error("--candidate-rank is only for refine mode.")
 
     if args.include_test:
         parser.error(
@@ -420,16 +433,59 @@ def main() -> None:
         f"{X_train.shape[1]}"
     )
 
-    if args.mode == "standard":
+    if args.mode in ("standard", "refine"):
 
         parameters = PARAMETER_GRID[0].copy()
+        selection = {}
+
+        if args.mode == "refine":
+
+            source = (
+                args.output_root
+                / "sweep"
+                / "xgboost"
+                / args.context
+                / "metrics.json"
+            )
+
+            source_bytes = source.read_bytes()
+            stage1 = json.loads(source_bytes)
+
+            assert stage1["random_state"] == 42
+            assert "test" not in stage1["metrics"]
+
+            ranked = sorted(
+                stage1["parameter_search"],
+                key=lambda row: row["mae"],
+            )
+
+            candidate = ranked[args.candidate_rank - 1]
+
+            parameters = {
+                key: candidate[key]
+                for key in PARAMETER_GRID[0]
+            }
+
+            assert parameters in PARAMETER_GRID
+
+            selection = {
+                "candidate_rank": args.candidate_rank,
+                "stage1_seed": 42,
+                "stage1_validation_mae": candidate["mae"],
+                "stage1_metrics_sha256": hashlib.sha256(
+                    source_bytes
+                ).hexdigest(),
+            }
 
         output_dir = (
             args.output_root
-            / "standard"
+            / args.mode
             / "xgboost"
             / args.context
         )
+
+        if args.mode == "refine":
+            output_dir = output_dir / f"rank_{args.candidate_rank}"
 
         output_dir.mkdir(
             parents=True,
@@ -438,7 +494,8 @@ def main() -> None:
 
         config = {
             "model_type": "xgboost",
-            "mode": "standard",
+            "mode": args.mode,
+            **selection,
             "context": args.context,
             "seeds": REFERENCE_SEEDS,
             "n_estimators": args.n_estimators,
