@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='324.00pt' height='280.80pt' viewBox='0 0 324.00 280.80'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzMjQuMDB8MC4wMHwyODAuODA='>
+    <rect x='0.00' y='0.00' width='324.00' height='280.80' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzMjQuMDB8MC4wMHwyODAuODA=)'>
+<rect x='0.000000000000032' y='-0.000000000000057' width='324.00' height='280.80' style='stroke-width: 0.97; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDUuNDJ8MjE4LjQxfDM2LjczfDI1My4yMQ=='>
+    <rect x='45.42' y='36.73' width='172.99' height='216.47' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDUuNDJ8MjE4LjQxfDM2LjczfDI1My4yMQ==)'>
+<rect x='45.42' y='36.73' width='172.99' height='216.47' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
+<polyline points='45.42,248.01 218.41,248.01 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<polyline points='45.42,188.43 218.41,188.43 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<polyline points='45.42,128.85 218.41,128.85 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<polyline points='45.42,69.27 218.41,69.27 ' style='stroke-width: 0.53; stroke: #E6E6E6; stroke-linecap: butt;' />
+<line x1='45.42' y1='80.32' x2='218.41' y2='80.32' style='stroke-width: 0.96; stroke: #999999; stroke-dasharray: 5.12,5.12; stroke-linecap: butt;' />
+<circle cx='65.38' cy='80.32' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #333333;' />
+<circle cx='157.97' cy='104.76' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #4477AA;' />
+<circle cx='165.18' cy='114.68' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #228833;' />
+<circle cx='172.39' cy='204.99' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #CCBB44;' />
+<circle cx='191.24' cy='63.45' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #4477AA;' />
+<circle cx='198.45' cy='74.15' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #228833;' />
+<circle cx='205.65' cy='128.57' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #CCBB44;' />
+<circle cx='91.44' cy='149.55' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #4477AA;' />
+<circle cx='98.65' cy='157.97' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #228833;' />
+<circle cx='105.85' cy='224.34' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #CCBB44;' />
+<circle cx='124.70' cy='69.10' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #4477AA;' />
+<circle cx='131.91' cy='68.69' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #228833;' />
+<circle cx='139.12' cy='202.41' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #CCBB44;' />
+<polyline points='90.88,145.92 91.99,145.92 ' style='stroke-width: 0.96; stroke: #4477AA; stroke-linecap: butt;' />
+<polyline points='91.44,145.92 91.44,153.18 ' style='stroke-width: 0.96; stroke: #4477AA; stroke-linecap: butt;' />
+<polyline points='90.88,153.18 91.99,153.18 ' style='stroke-width: 0.96; stroke: #4477AA; stroke-linecap: butt;' />
+<polyline points='98.09,153.29 99.20,153.29 ' style='stroke-width: 0.96; stroke: #228833; stroke-linecap: butt;' />
+<polyline points='98.65,153.29 98.65,162.65 ' style='stroke-width: 0.96; stroke: #228833; stroke-linecap: butt;' />
+<polyline points='98.09,162.65 99.20,162.65 ' style='stroke-width: 0.96; stroke: #228833; stroke-linecap: butt;' />
+<polyline points='105.30,216.42 106.41,216.42 ' style='stroke-width: 0.96; stroke: #CCBB44; stroke-linecap: butt;' />
+<polyline points='105.85,216.42 105.85,232.26 ' style='stroke-width: 0.96; stroke: #CCBB44; stroke-linecap: butt;' />
+<polyline points='105.30,232.26 106.41,232.26 ' style='stroke-width: 0.96; stroke: #CCBB44; stroke-linecap: butt;' />
+<polyline points='124.15,57.68 125.26,57.68 ' style='stroke-width: 0.96; stroke: #4477AA; stroke-linecap: butt;' />
+<polyline points='124.70,57.68 124.70,80.52 ' style='stroke-width: 0.96; stroke: #4477AA; stroke-linecap: butt;' />
+<polyline points='124.15,80.52 125.26,80.52 ' style='stroke-width: 0.96; stroke: #4477AA; stroke-linecap: butt;' />
+<polyline points='131.36,61.16 132.47,61.16 ' style='stroke-width: 0.96; stroke: #228833; stroke-linecap: butt;' />
+<polyline points='131.91,61.16 131.91,76.22 ' style='stroke-width: 0.96; stroke: #228833; stroke-linecap: butt;' />
+<polyline points='131.36,76.22 132.47,76.22 ' style='stroke-width: 0.96; stroke: #228833; stroke-linecap: butt;' />
+<polyline points='138.57,189.49 139.67,189.49 ' style='stroke-width: 0.96; stroke: #CCBB44; stroke-linecap: butt;' />
+<polyline points='139.12,189.49 139.12,215.33 ' style='stroke-width: 0.96; stroke: #CCBB44; stroke-linecap: butt;' />
+<polyline points='138.57,215.33 139.67,215.33 ' style='stroke-width: 0.96; stroke: #CCBB44; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHwzMjQuMDB8MC4wMHwyODAuODA=)'>
+<polyline points='45.42,253.21 45.42,36.73 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<text x='40.94' y='250.93' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='17.83px' lengthAdjust='spacingAndGlyphs'>0.52</text>
+<text x='40.94' y='191.35' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='17.83px' lengthAdjust='spacingAndGlyphs'>0.53</text>
+<text x='40.94' y='131.77' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='17.83px' lengthAdjust='spacingAndGlyphs'>0.54</text>
+<text x='40.94' y='72.19' text-anchor='end' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='17.83px' lengthAdjust='spacingAndGlyphs'>0.55</text>
+<polyline points='42.93,248.01 45.42,248.01 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='42.93,188.43 45.42,188.43 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='42.93,128.85 45.42,128.85 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='42.93,69.27 45.42,69.27 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='45.42,253.21 218.41,253.21 ' style='stroke-width: 0.75; stroke-linecap: butt;' />
+<polyline points='65.38,255.70 65.38,253.21 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='98.65,255.70 98.65,253.21 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='131.91,255.70 131.91,253.21 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='165.18,255.70 165.18,253.21 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='198.45,255.70 198.45,253.21 ' style='stroke-width: 0.75; stroke: #333333; stroke-linecap: butt;' />
+<text x='65.38' y='263.52' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='25.52px' lengthAdjust='spacingAndGlyphs'>Global</text>
+<text x='65.38' y='272.16' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='21.81px' lengthAdjust='spacingAndGlyphs'>Mean</text>
+<text x='98.65' y='263.52' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='33.14px' lengthAdjust='spacingAndGlyphs'>Random</text>
+<text x='98.65' y='272.16' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='24.58px' lengthAdjust='spacingAndGlyphs'>Forest</text>
+<text x='131.91' y='263.52' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='34.27px' lengthAdjust='spacingAndGlyphs'>XGBoost</text>
+<text x='165.18' y='263.52' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='22.86px' lengthAdjust='spacingAndGlyphs'>Ridge</text>
+<text x='198.45' y='263.52' text-anchor='middle' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='23.55px' lengthAdjust='spacingAndGlyphs'>k-mer</text>
+<text transform='translate(16.46,183.69) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='8.62px' lengthAdjust='spacingAndGlyphs'>M</text>
+<text transform='translate(16.46,175.06) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='6.84px' lengthAdjust='spacingAndGlyphs'>A</text>
+<text transform='translate(16.46,168.22) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='6.31px' lengthAdjust='spacingAndGlyphs'>E</text>
+<text transform='translate(16.46,161.90) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='3.17px' lengthAdjust='spacingAndGlyphs'> </text>
+<text transform='translate(16.46,158.72) rotate(-90)' style='font-size: 12.50px; font-family: "DejaVu Sans";' textLength='4.88px' lengthAdjust='spacingAndGlyphs'>(</text>
+<text transform='translate(16.46,153.85) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='2.78px' lengthAdjust='spacingAndGlyphs'>l</text>
+<text transform='translate(16.46,151.07) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='6.12px' lengthAdjust='spacingAndGlyphs'>o</text>
+<text transform='translate(16.46,144.95) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='6.34px' lengthAdjust='spacingAndGlyphs'>g</text>
+<text transform='translate(18.37,138.60) rotate(-90)' style='font-size: 7.00px; font-family: "DejaVu Sans";' textLength='8.91px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text transform='translate(16.46,129.69) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='8.62px' lengthAdjust='spacingAndGlyphs'>M</text>
+<text transform='translate(16.46,121.06) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='2.95px' lengthAdjust='spacingAndGlyphs'>I</text>
+<text transform='translate(16.46,118.11) rotate(-90)' style='font-size: 10.00px; font-family: "DejaVu Sans";' textLength='6.98px' lengthAdjust='spacingAndGlyphs'>C</text>
+<text transform='translate(16.46,111.13) rotate(-90)' style='font-size: 12.50px; font-family: "DejaVu Sans";' textLength='4.88px' lengthAdjust='spacingAndGlyphs'>)</text>
+<rect x='228.37' y='107.36' width='86.67' height='75.22' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
+<text x='233.35' y='119.84' style='font-size: 9.00px; font-family: "DejaVu Sans";' textLength='76.70px' lengthAdjust='spacingAndGlyphs'>Bacterial context</text>
+<rect x='233.35' y='125.76' width='17.28' height='17.28' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
+<circle cx='241.99' cy='134.40' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #4477AA;' />
+<rect x='233.35' y='143.04' width='17.28' height='17.28' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
+<circle cx='241.99' cy='151.68' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #228833;' />
+<rect x='233.35' y='160.32' width='17.28' height='17.28' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
+<circle cx='241.99' cy='168.96' r='2.81' style='stroke-width: 0.71; stroke: none; fill: #CCBB44;' />
+<text x='255.61' y='137.31' style='font-size: 8.00px; font-family: "DejaVu Sans";' textLength='20.88px' lengthAdjust='spacingAndGlyphs'>None</text>
+<text x='255.61' y='154.59' style='font-size: 8.00px; font-family: "DejaVu Sans";' textLength='22.20px' lengthAdjust='spacingAndGlyphs'>Gram</text>
+<text x='255.61' y='171.87' style='font-size: 8.00px; font-family: "DejaVu Sans";' textLength='30.80px' lengthAdjust='spacingAndGlyphs'>Species</text>
+<text x='45.42' y='28.10' style='font-size: 8.00px;fill: #333333; font-family: "DejaVu Sans";' textLength='126.64px' lengthAdjust='spacingAndGlyphs'>Global mean baseline = 0.5481</text>
+<text x='45.42' y='14.99' style='font-size: 11.00px; font-family: "DejaVu Sans";' textLength='110.88px' lengthAdjust='spacingAndGlyphs'>Mean absolute error</text>
+</g>
+</g>
+</svg>
