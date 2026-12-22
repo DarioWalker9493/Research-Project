@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,7 +23,7 @@ from xgboost import XGBRegressor
 
 
 DEFAULT_INPUT = Path(
-    "data/processed/mic_gram_canonical_sequence_split.csv"
+    "dataset/split/homology_split/mic_observations.csv"
 )
 
 DEFAULT_EMBEDDINGS = Path(
@@ -30,11 +31,12 @@ DEFAULT_EMBEDDINGS = Path(
 )
 
 DEFAULT_OUTPUT_ROOT = Path(
-    "artifacts/hybrid_esm_xgboost"
+    "artifacts/sequence/homology60_v1"
 )
 
 TARGET_COLUMN = "log10_mic_ug_ml"
 RANDOM_STATE = 42
+REFERENCE_SEEDS = [42, 123, 456, 789, 2026]
 
 AMINO_ACIDS = list(
     "ACDEFGHIKLMNPQRSTVWY"
@@ -207,6 +209,7 @@ def prepare_categorical_frame(
     for column in columns:
         categorical[column] = (
             categorical[column]
+            .astype("string")
             .fillna("MISSING")
             .astype(str)
         )
@@ -387,7 +390,28 @@ def main() -> None:
         ),
     )
 
+    parser.add_argument(
+        "--mode",
+        choices=["standard", "sweep", "refine"],
+        default="standard",
+    )
+
+    parser.add_argument(
+        "--candidate-rank",
+        type=int,
+        choices=[1, 2, 3],
+        default=1,
+    )
+
     args = parser.parse_args()
+
+    if args.mode != "standard" and args.context != "species":
+        parser.error("Optimize only the species context.")
+
+    if args.include_test:
+        parser.error(
+            "Test evaluation is disabled during model selection."
+        )
 
     n_jobs = (
         args.n_jobs
@@ -404,9 +428,17 @@ def main() -> None:
         low_memory=False,
     )
 
-    df = add_amino_acid_composition(
-        df
+    df["split"] = df["split"].replace(
+        {"val": "validation"}
     )
+
+    assert df["split"].value_counts().to_dict() == {
+        "train": 27805,
+        "validation": 3467,
+        "test": 3474,
+    }
+
+    df = add_amino_acid_composition(df)
 
     numeric_columns = (
         get_numeric_columns()
@@ -806,6 +838,295 @@ def main() -> None:
     # Hyperparameter search
     # --------------------------------------------------
 
+    model_id = "S7" if args.feature_set == "esm" else "S11"
+
+    model_key = (
+        "esm_xgb"
+        if args.feature_set == "esm"
+        else "esm_kmer_xgb"
+    )
+
+    # ESM matrices are predominantly dense.
+    # Preserve explicit zero values for XGBoost.
+    X_train = X_train.toarray()
+    X_validation = X_validation.toarray()
+
+    if args.mode in ("standard", "refine"):
+
+        parameters = PARAMETER_GRID[0].copy()
+        selection = {}
+
+        if args.mode == "refine":
+
+            sweep_file = (
+                args.output_root / "sweep" /
+                model_key / args.context / "metrics.json"
+            )
+
+            sweep = json.loads(sweep_file.read_text())
+
+            assert sweep["model_id"] == model_id
+            assert sweep["context"] == args.context
+            assert sweep["feature_set"] == args.feature_set
+            assert sweep["test_evaluated"] is False
+            assert sweep["random_state"] == 42
+            assert sweep["n_estimators"] == args.n_estimators
+
+            assert sweep["input_sha256"] == hashlib.sha256(
+                args.input.read_bytes()
+            ).hexdigest()
+
+            assert sweep["embedding_sha256"] == hashlib.sha256(
+                args.embeddings.read_bytes()
+            ).hexdigest()
+
+            if args.feature_set == "esm_kmer":
+                assert sweep["kmer_size"] == args.kmer_size
+                assert sweep["kmer_components"] == args.kmer_components
+
+            ranked = sorted(
+                sweep["parameter_search"],
+                key=lambda row: row["mae"],
+            )
+
+            row = ranked[args.candidate_rank - 1]
+
+            parameters = {
+                key: row[key]
+                for key in PARAMETER_GRID[0]
+            }
+
+            assert parameters in PARAMETER_GRID
+            assert row["n"] == 3467
+
+            selection = {
+                "candidate_rank": args.candidate_rank,
+                "stage1_seed42_mae": row["mae"],
+                "stage1_metrics_sha256": hashlib.sha256(
+                    sweep_file.read_bytes()
+                ).hexdigest(),
+            }
+
+        output_dir = (
+            args.output_root / args.mode /
+            model_key / args.context
+        )
+
+        if args.mode == "refine":
+            output_dir /= f"rank_{args.candidate_rank}"
+
+        output_dir.mkdir(
+            parents=True,
+            exist_ok=False,
+        )
+
+        config = {
+            "model_id": model_id,
+            "model_type": "frozen_esm2_xgboost",
+            "feature_set": args.feature_set,
+            "context": args.context,
+            "mode": args.mode,
+            **selection,
+            "parameters": parameters,
+            "n_estimators": args.n_estimators,
+            "objective": "reg:squarederror",
+            "eval_metric": "mae",
+            "tree_method": "hist",
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "seeds": REFERENCE_SEEDS,
+            "embedding_dimension": embedding_dimension,
+            "embedding_file": str(args.embeddings),
+            "input_dataset": str(args.input),
+            "numeric_features": numeric_columns,
+            "categorical_columns": categorical_columns,
+            "feature_matrix": "dense",
+            "total_model_features": X_train.shape[1],
+            "kmer_size": (
+                args.kmer_size
+                if args.feature_set == "esm_kmer"
+                else None
+            ),
+            "kmer_components": (
+                args.kmer_components
+                if args.feature_set == "esm_kmer"
+                else None
+            ),
+            "input_sha256": hashlib.sha256(
+                args.input.read_bytes()
+            ).hexdigest(),
+            "embedding_sha256": hashlib.sha256(
+                args.embeddings.read_bytes()
+            ).hexdigest(),
+            "script_sha256": hashlib.sha256(
+                Path(__file__).read_bytes()
+            ).hexdigest(),
+        }
+
+        runs = []
+        train_runs = []
+        predictions = []
+        train_predictions = []
+
+        for seed in REFERENCE_SEEDS:
+
+            print("Training seed:", seed, flush=True)
+
+            model = XGBRegressor(
+                n_estimators=args.n_estimators,
+                **parameters,
+                objective="reg:squarederror",
+                eval_metric="mae",
+                tree_method="hist",
+                reg_alpha=0.0,
+                reg_lambda=1.0,
+                random_state=seed,
+                n_jobs=n_jobs,
+            )
+
+            model.fit(X_train, y_train, verbose=False)
+
+            pred_train = model.predict(X_train)
+            pred_val = model.predict(X_validation)
+
+            train_runs.append({
+                "seed": seed,
+                **calculate_metrics(y_train, pred_train),
+            })
+
+            runs.append({
+                "seed": seed,
+                **calculate_metrics(y_validation, pred_val),
+            })
+
+            predictions.append(pred_val)
+            train_predictions.append(pred_train)
+
+            artifact = {
+                **config,
+                "model": model,
+                "seed": seed,
+                "categorical_encoder": encoder,
+                "kmer_vectorizer": kmer_vectorizer,
+                "kmer_svd": kmer_svd,
+                "best_parameters": parameters,
+            }
+
+            joblib.dump(
+                artifact,
+                output_dir / f"seed_{seed}.joblib",
+                compress=3,
+            )
+
+            print(
+                json.dumps(runs[-1], indent=2),
+                flush=True,
+            )
+
+            del artifact, model
+
+        metrics_df = pd.DataFrame(runs)
+
+        metrics_df.to_csv(
+            output_dir / "validation_metrics_by_seed.csv",
+            index=False,
+        )
+
+        pd.DataFrame(train_runs).to_csv(
+            output_dir / "train_metrics_by_seed.csv",
+            index=False,
+        )
+
+        prediction_matrix = np.stack(predictions)
+
+        ensemble_prediction = prediction_matrix.mean(axis=0)
+
+        ensemble_metrics = calculate_metrics(
+            y_validation,
+            ensemble_prediction,
+        )
+
+        prediction_rows = validation_df[[
+            "dbaasp_id",
+            "sequence",
+            "ncbi_species_taxid",
+            "peptide_group_id",
+            TARGET_COLUMN,
+        ]].copy()
+
+        for seed, pred in zip(REFERENCE_SEEDS, predictions):
+            prediction_rows[f"prediction_seed_{seed}"] = pred
+
+        prediction_rows["prediction_mean"] = ensemble_prediction
+
+        prediction_rows["prediction_sd_across_seeds"] = (
+            prediction_matrix.std(axis=0, ddof=1)
+        )
+
+        prediction_rows.to_csv(
+            output_dir / "validation_deep_ensemble_predictions.csv",
+            index=False,
+        )
+
+        metric_names = (
+            "mae", "rmse", "r2", "spearman"
+        )
+
+        summary = {
+            **config,
+            "deterministic": False,
+            "num_seeds": len(REFERENCE_SEEDS),
+            "unique_fits": len(runs),
+            "train_observations": len(train_df),
+            "validation_observations": len(validation_df),
+            "mean_validation_metrics": {
+                k: float(metrics_df[k].mean())
+                for k in metric_names
+            },
+            "sd_validation_metrics": {
+                k: float(metrics_df[k].std(ddof=1))
+                for k in metric_names
+            },
+            "mean_validation_mae": float(
+                metrics_df["mae"].mean()
+            ),
+            "sd_validation_mae_across_seeds": float(
+                metrics_df["mae"].std(ddof=1)
+            ),
+            "ensemble_validation_metrics": ensemble_metrics,
+            "test_evaluated": False,
+        }
+
+        results = {
+            **config,
+            "seed_metrics": runs,
+            "metrics": {
+                "train": calculate_metrics(
+                    y_train,
+                    np.stack(train_predictions).mean(axis=0),
+                ),
+                "validation": ensemble_metrics,
+            },
+        }
+
+        for name, content in (
+            ("run_config.json", config),
+            ("metrics.json", results),
+            ("validation_summary.json", summary),
+        ):
+            path = output_dir / name
+
+            path.write_text(
+                json.dumps(content, indent=2) + chr(10)
+            )
+
+            json.loads(path.read_text())
+
+        print(json.dumps(summary, indent=2))
+        print("FIVE_SEED_TRAINING: PASS")
+
+        return
+
     search_results = []
 
     best_model = None
@@ -1072,13 +1393,14 @@ def main() -> None:
 
     output_dir = (
         args.output_root
-        / args.feature_set
+        / args.mode
+        / model_key
         / args.context
     )
 
     output_dir.mkdir(
         parents=True,
-        exist_ok=True,
+        exist_ok=False,
     )
 
     model_path = (
@@ -1170,6 +1492,19 @@ def main() -> None:
     )
 
     results = {
+        "model_id": model_id,
+        "mode": args.mode,
+        "test_evaluated": False,
+        "feature_matrix": "dense",
+        "input_sha256": hashlib.sha256(
+            args.input.read_bytes()
+        ).hexdigest(),
+        "embedding_sha256": hashlib.sha256(
+            args.embeddings.read_bytes()
+        ).hexdigest(),
+        "script_sha256": hashlib.sha256(
+            Path(__file__).read_bytes()
+        ).hexdigest(),
         "model_type": "xgboost",
         "feature_set": args.feature_set,
         "context": args.context,
