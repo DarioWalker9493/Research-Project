@@ -1,4 +1,6 @@
 import argparse
+import hashlib
+import os
 import copy
 import json
 import random
@@ -25,7 +27,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 
 DEFAULT_INPUT = Path(
-    "data/processed/mic_gram_canonical_sequence_split.csv"
+    "dataset/split/homology_split/mic_observations.csv"
 )
 
 DEFAULT_EMBEDDINGS = Path(
@@ -33,12 +35,13 @@ DEFAULT_EMBEDDINGS = Path(
 )
 
 DEFAULT_OUTPUT_ROOT = Path(
-    "artifacts/hybrid_esm_kmer_mlp"
+    "artifacts/sequence/homology60_v1"
 )
 
 TARGET_COLUMN = "log10_mic_ug_ml"
 
 RANDOM_STATE = 42
+REFERENCE_SEEDS = [42, 123, 456, 789, 2026]
 
 
 NUMERIC_PEPTIDE_FEATURES = [
@@ -229,6 +232,7 @@ def prepare_categorical_frame(
     for column in columns:
         categorical[column] = (
             categorical[column]
+            .astype("string")
             .fillna("MISSING")
             .astype(str)
         )
@@ -394,30 +398,63 @@ def main() -> None:
         ),
     )
 
+    parser.add_argument(
+        "--mode",
+        choices=["standard", "sweep", "refine"],
+        default="standard",
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        choices=REFERENCE_SEEDS,
+        default=42,
+    )
+
+    parser.add_argument(
+        "--config-index",
+        type=int,
+        default=1,
+    )
+
+    parser.add_argument(
+        "--device",
+        choices=["cpu", "cuda"],
+        default="cuda",
+    )
+
     args = parser.parse_args()
 
-    if not torch.cuda.is_available():
-        raise RuntimeError(
-            "CUDA GPU is required for MLP training."
+    if args.include_test:
+        parser.error("Test evaluation is disabled.")
+
+    if args.mode != "standard" and args.context != "species":
+        parser.error("Optimize only the species context.")
+
+    if args.mode == "sweep" and args.seed != 42:
+        parser.error("Stage 1 uses seed 42.")
+
+    if not 1 <= args.config_index <= len(CONFIGURATIONS):
+        parser.error("Invalid configuration index.")
+
+    if args.mode == "standard" and args.config_index != 1:
+        parser.error("Standard mode uses configuration 1.")
+
+    if args.device == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA unavailable.")
+
+    device = torch.device(args.device)
+
+    if device.type == "cpu":
+        torch.set_num_threads(
+            int(os.environ.get("SLURM_CPUS_PER_TASK", "4"))
         )
+        torch.set_num_interop_threads(1)
 
-    if args.kmer_size < 1:
-        raise ValueError(
-            "--kmer-size must be at least 1."
-        )
+    set_seed(args.seed)
 
-    if args.kmer_components < 1:
-        raise ValueError(
-            "--kmer-components must be at least 1."
-        )
-
-    device = torch.device(
-        "cuda"
-    )
-
-    set_seed(
-        RANDOM_STATE
-    )
+    if args.kmer_size < 1 or args.kmer_components < 1:
+        parser.error("Invalid k-mer configuration.")
 
     # --------------------------------------------------
     # Load data
@@ -427,6 +464,16 @@ def main() -> None:
         args.input,
         low_memory=False,
     )
+
+    df["split"] = df["split"].replace(
+        {"val": "validation"}
+    )
+
+    assert df["split"].value_counts().to_dict() == {
+        "train": 27805,
+        "validation": 3467,
+        "test": 3474,
+    }
 
     categorical_columns = (
         get_categorical_columns(
@@ -787,7 +834,7 @@ def main() -> None:
     )
 
     print(
-        f"GPU: {torch.cuda.get_device_name(0)}"
+        f"Device: {device}"
     )
 
     print(
@@ -859,14 +906,20 @@ def main() -> None:
     best_overall_epoch = None
     best_overall_mae = np.inf
 
-    for config_index, config in enumerate(
-        CONFIGURATIONS,
-        start=1,
-    ):
-        seed = (
-            RANDOM_STATE
-            + config_index
-        )
+    candidates = (
+        list(enumerate(CONFIGURATIONS, start=1))
+        if args.mode == "sweep"
+        else [
+            (
+                args.config_index,
+                CONFIGURATIONS[args.config_index - 1]
+            )
+        ]
+    )
+
+    for config_index, config in candidates:
+
+        seed = args.seed
 
         set_seed(
             seed
@@ -910,7 +963,7 @@ def main() -> None:
             shuffle=True,
             generator=generator,
             num_workers=0,
-            pin_memory=True,
+            pin_memory=(device.type == "cuda"),
         )
 
         model = MLPRegressor(
@@ -1130,6 +1183,7 @@ def main() -> None:
         search_results.append(
             {
                 **config,
+                "config_index": config_index,
                 "best_epoch": (
                     best_config_epoch
                 ),
@@ -1400,12 +1454,20 @@ def main() -> None:
 
     output_dir = (
         args.output_root
+        / args.mode
+        / "esm_kmer_mlp"
         / args.context
     )
 
+    if args.mode == "refine":
+        output_dir /= f"config_{args.config_index}"
+
+    if args.mode != "sweep":
+        output_dir /= f"seed_{args.seed}"
+
     output_dir.mkdir(
         parents=True,
-        exist_ok=True,
+        exist_ok=False,
     )
 
     model_path = (
@@ -1500,6 +1562,25 @@ def main() -> None:
     )
 
     results = {
+        "model_id": "S12",
+        "mode": args.mode,
+        "seed": args.seed,
+        "device": str(device),
+        "torch_version": str(torch.__version__),
+        "batch_size": args.batch_size,
+        "max_epochs": args.max_epochs,
+        "patience": args.patience,
+        "embedding_dimension": embedding_dimension,
+        "input_sha256": hashlib.sha256(
+            args.input.read_bytes()
+        ).hexdigest(),
+        "embedding_sha256": hashlib.sha256(
+            args.embeddings.read_bytes()
+        ).hexdigest(),
+        "script_sha256": hashlib.sha256(
+            Path(__file__).read_bytes()
+        ).hexdigest(),
+        "test_evaluated": False,
         "model_type": (
             "frozen_esm2_mean_kmer_svd_mlp"
         ),
@@ -1559,8 +1640,8 @@ def main() -> None:
             [
                 "dbaasp_id",
                 "sequence",
-                "ncbi_species",
-                "gram_stain",
+                "ncbi_species_taxid",
+                "peptide_group_id",
                 TARGET_COLUMN,
             ]
         ]
@@ -1571,25 +1652,13 @@ def main() -> None:
         "prediction"
     ] = validation_predictions
 
-    validation_predictions_df[
-        "residual"
-    ] = (
-        validation_predictions_df[
-            TARGET_COLUMN
-        ]
-        - validation_predictions_df[
-            "prediction"
-        ]
-    )
-
     validation_predictions_df.to_csv(
         validation_predictions_path,
         index=False,
     )
 
-    print(
-        "\nSaved:"
-    )
+    print("ESM_KMER_MLP_FIT: PASS")
+    print("Saved:")
 
     print(
         f"  {model_path}"
