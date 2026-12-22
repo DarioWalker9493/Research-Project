@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "population": 8982,
+  "geometry_match": "PASS",
+  "difference_definition": "XTB_MINUS_DFT",
+  "xtb_method": "Native-GFN2-xTB/ALPB(Water)",
+  "dipole_origin": "CENTER_OF_MASS",
+  "dft_release_sha256": "53330cd1f5c29ad51c7c812928a460aad88b2d54c867b75d4bcb4c13d6b4e59d",
+  "xtb_release_sha256": "a381d8d583e585afb33a6d1227660b6808cec94b682b7b2a06ec4e46ab80b2c2",
+  "dft_manifest_sha256": "9213a5f3d4f0d6fa4afb6ca0d0e52ce37ea7d81efe097c867c33a75065ea759f",
+  "xtb_manifest_sha256": "bef9b1e53299ef86b85a21ba215a908ecd8c88f4d4fb09eed440bfb01b5a1543",
+  "master_population_sha256": "c9fd905188edcc6ba5f0b10c11076909983073782416f6e340ebfef48e24b32f",
+  "af3_metadata_sha256": "f0401419167ffb174bab0bb72114564be28a250df37506f3d8636ed4c972653e",
+  "script_sha256": "62d8bc97fb2f9cd137222b03af5c446d3592b9b30e0340a55f6eeabeefda3fa4",
+  "output_sha256": {
+    "frontier_orbital_comparison.csv": "b7910cdd5e9c172ed94b2cd2a7ef80e5702ef41cb1d4d2b54e42a091c608aec6",
+    "method_comparison_statistics.csv": "f468f6f2aefeb325ee27e35692b388ce92ed9a6775b6bcc2ed7c29e8f0254061",
+    "paired_molecular_properties.csv": "472fbbed2fd0787fb21553f9e6219c071a5909704d3cd4e394e789d397790fdc"
+  }
+}
