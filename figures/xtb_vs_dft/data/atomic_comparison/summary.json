@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "peptides": 8982,
+  "matched_atoms": 3012016,
+  "difference_definition": "XTB_MINUS_DFT",
+  "bond_comparison": "COMMON_PRINTED_PAIRS_ONLY",
+  "bond_print_threshold": 0.1,
+  "density_bin_width": 0.01,
+  "release_sha256": {
+    "dft": "50366dd36753fa9f58c34d78baacc4e2ddd6ecc64328d63363141e1fee8dbec8",
+    "xtb": "2ebd8876e7451ee1e6e615d4ef4e26506f3e3ea793f55996d6cd85f9a37dc9dd"
+  },
+  "molecular_comparison_sha256": "6b1d133ccb1d14406ffac72650ae0091e6287a2ee5904e9b6cea02cb62c19824",
+  "script_sha256": "abdf4fc285dce2c4e09e470329897fabccc015a60618b45f4372c357f686bf8b",
+  "elapsed_seconds": 59.393
+}
