@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from sklearn.preprocessing import (
 
 
 DEFAULT_INPUT = Path(
-    "data/processed/mic_gram_canonical_sequence_split.csv"
+    "dataset/split/homology_split/mic_observations.csv"
 )
 
 DEFAULT_EMBEDDINGS = Path(
@@ -29,10 +30,11 @@ DEFAULT_EMBEDDINGS = Path(
 )
 
 DEFAULT_OUTPUT_ROOT = Path(
-    "artifacts/hybrid_esm_kmer_ridge"
+    "artifacts/sequence/homology60_v1"
 )
 
 TARGET_COLUMN = "log10_mic_ug_ml"
+REFERENCE_SEEDS = [42, 123, 456, 789, 2026]
 
 
 KMER_CONFIGURATIONS = [
@@ -165,6 +167,7 @@ def prepare_categorical_frame(
     for column in columns:
         categorical[column] = (
             categorical[column]
+            .astype("string")
             .fillna("MISSING")
             .astype(str)
         )
@@ -255,7 +258,43 @@ def main() -> None:
         ),
     )
 
+    parser.add_argument(
+        "--mode",
+        choices=["standard", "sweep", "refine"],
+        default="standard",
+    )
+
+    parser.add_argument(
+        "--alpha",
+        type=float,
+        default=1.0,
+    )
+
+    parser.add_argument(
+        "--ngram-min",
+        type=int,
+        default=4,
+    )
+
+    parser.add_argument(
+        "--ngram-max",
+        type=int,
+        default=4,
+    )
+
     args = parser.parse_args()
+
+    if args.include_test:
+        parser.error("Test evaluation is disabled.")
+
+    if args.mode != "standard" and args.context != "species":
+        parser.error("Optimize only the species context.")
+
+    if not np.isfinite(args.alpha) or args.alpha <= 0:
+        parser.error("Alpha must be finite and positive.")
+
+    if (args.ngram_min, args.ngram_max) not in KMER_CONFIGURATIONS:
+        parser.error("Invalid k-mer configuration.")
 
     # --------------------------------------------------
     # Load dataset
@@ -265,6 +304,16 @@ def main() -> None:
         args.input,
         low_memory=False,
     )
+
+    df["split"] = df["split"].replace(
+        {"val": "validation"}
+    )
+
+    assert df["split"].value_counts().to_dict() == {
+        "train": 27805,
+        "validation": 3467,
+        "test": 3474,
+    }
 
     categorical_columns = (
         get_categorical_columns(
@@ -547,7 +596,21 @@ def main() -> None:
     best_alpha = None
     best_validation_mae = np.inf
 
-    for ngram_range in KMER_CONFIGURATIONS:
+    candidate_ngrams = (
+        [(args.ngram_min, args.ngram_max)]
+        if args.mode == "standard"
+        else KMER_CONFIGURATIONS
+    )
+
+    candidate_alphas = (
+        [args.alpha]
+        if args.mode == "standard"
+        else [300.0, 1000.0, 2000.0, 3000.0, 5000.0, 10000.0, 30000.0, 100000.0, 300000.0, 1000000.0]
+        if args.mode == "refine"
+        else ALPHAS
+    )
+
+    for ngram_range in candidate_ngrams:
 
         print()
         print(
@@ -628,7 +691,7 @@ def main() -> None:
             f"{X_train.shape[1]:,}"
         )
 
-        for alpha in ALPHAS:
+        for alpha in candidate_alphas:
 
             model = Ridge(
                 alpha=alpha,
@@ -941,12 +1004,14 @@ def main() -> None:
 
     output_dir = (
         args.output_root
+        / args.mode
+        / "esm_kmer_ridge"
         / args.context
     )
 
     output_dir.mkdir(
         parents=True,
-        exist_ok=True,
+        exist_ok=False,
     )
 
     model_path = (
@@ -1000,6 +1065,19 @@ def main() -> None:
     )
 
     results = {
+        "model_id": "S9",
+        "mode": args.mode,
+        "test_evaluated": False,
+        "solver": "lsqr",
+        "input_sha256": hashlib.sha256(
+            args.input.read_bytes()
+        ).hexdigest(),
+        "embedding_sha256": hashlib.sha256(
+            args.embeddings.read_bytes()
+        ).hexdigest(),
+        "script_sha256": hashlib.sha256(
+            Path(__file__).read_bytes()
+        ).hexdigest(),
         "model_type": (
             "frozen_esm2_mean_kmer_tfidf_ridge"
         ),
@@ -1055,8 +1133,8 @@ def main() -> None:
             [
                 "dbaasp_id",
                 "sequence",
-                "ncbi_species",
-                "gram_stain",
+                "ncbi_species_taxid",
+                "peptide_group_id",
                 TARGET_COLUMN,
             ]
         ]
@@ -1083,9 +1161,73 @@ def main() -> None:
         index=False,
     )
 
-    print(
-        "\nSaved:"
+    prediction_rows = validation_predictions_df[[
+        "dbaasp_id",
+        "sequence",
+        "ncbi_species_taxid",
+        "peptide_group_id",
+        TARGET_COLUMN,
+    ]].copy()
+
+    prediction_rows["prediction_mean"] = validation_predictions
+    prediction_rows["prediction_sd_across_seeds"] = 0.0
+
+    prediction_rows.to_csv(
+        output_dir / "validation_deep_ensemble_predictions.csv",
+        index=False,
     )
+
+    pd.DataFrame([
+        {"seed": seed, **validation_metrics}
+        for seed in REFERENCE_SEEDS
+    ]).to_csv(
+        output_dir / "validation_metrics_by_seed.csv",
+        index=False,
+    )
+
+    metric_names = ("mae", "rmse", "r2", "spearman")
+
+    summary = {
+        "model_id": "S9",
+        "model_type": "frozen_esm2_mean_kmer_tfidf_ridge",
+        "mode": args.mode,
+        "context": args.context,
+        "alpha": best_alpha,
+        "ngram_range": list(best_ngram_range),
+        "solver": "lsqr",
+        "deterministic": True,
+        "seeds": REFERENCE_SEEDS,
+        "num_seeds": 5,
+        "unique_fits": 1,
+        "total_model_fits": len(search_results),
+        "embedding_dimension": embedding_dimension,
+        "train_observations": len(train_df),
+        "validation_observations": len(validation_df),
+        "input_sha256": results["input_sha256"],
+        "embedding_sha256": results["embedding_sha256"],
+        "script_sha256": results["script_sha256"],
+        "mean_validation_metrics": {
+            k: validation_metrics[k]
+            for k in metric_names
+        },
+        "sd_validation_metrics": {
+            k: 0.0 for k in metric_names
+        },
+        "mean_validation_mae": validation_metrics["mae"],
+        "sd_validation_mae_across_seeds": 0.0,
+        "ensemble_validation_metrics": validation_metrics,
+        "test_evaluated": False,
+        "note": (
+            "Deterministic Ridge predictor. Reference seed "
+            "rows represent the same fitted model."
+        ),
+    }
+
+    (output_dir / "validation_summary.json").write_text(
+        json.dumps(summary, indent=2) + chr(10)
+    )
+
+    print("Saved:")
 
     print(
         f"  {model_path}"
