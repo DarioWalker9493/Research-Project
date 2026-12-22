@@ -896,7 +896,8 @@ investigations.
 ```text
 Research-Project/
 ├── archive/
-│   └── qm_workflows_v1/     # Frozen historical QM workflows
+│   ├── qm_workflows_v1/     # Frozen historical QM workflows
+│   └── sequence_workflows_v1/  # Historical sequence workflows
 ├── configs/
 ├── data/                   # Source and intermediate data
 ├── dataset/                # Released datasets; HPC storage
@@ -909,7 +910,6 @@ Research-Project/
 │   ├── dft/
 │   │   ├── pilot/
 │   │   └── singlepoint/
-│   ├── evaluation/
 │   ├── features/
 │   ├── gfn2_xtb/
 │   │   ├── optimization/
@@ -936,6 +936,11 @@ Research-Project/
 ├── pyproject.toml
 └── uv.lock
 ```
+
+The historical exact-sequence evaluation, ESM-2 fine-tuning
+and ensemble workflows are preserved in
+`archive/sequence_workflows_v1/`. The active sequence modelling
+workflows use the Homology60 benchmark without fine-tuning.
 
 `artifacts/` contains trained models, validation predictions, preprocessing objects, embeddings, model-selection outputs, and structure-processing metadata.
 
