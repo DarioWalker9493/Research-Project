@@ -83,6 +83,38 @@ performance <- read_data(
   "sequence_validation_metrics.csv"
 )
 
+bootstrap <- read_data(
+  "sequence_bootstrap_ci.csv"
+)
+
+bootstrap_manifest <- fromJSON(
+  file.path(DATA, "bootstrap_manifest.json")
+)
+
+stopifnot(
+  bootstrap_manifest$status == "PASS",
+  bootstrap_manifest$evaluation_split == "validation",
+  !bootstrap_manifest$test_evaluated,
+  bootstrap_manifest$homology_clusters == 336,
+  bootstrap_manifest$bootstrap_replicates == 2000,
+  bootstrap_manifest$confidence_level == 0.95,
+  bootstrap_manifest$paired_resampling,
+  !bootstrap_manifest$models_refitted,
+
+  nrow(bootstrap) == 72,
+
+  !anyDuplicated(
+    bootstrap[c("model_id", "metric")]
+  ),
+
+  all(
+    bootstrap$valid_replicates[
+      !(bootstrap$model_id == "S0" &
+        bootstrap$metric == "spearman")
+    ] == 2000
+  )
+)
+
 optimization <- read_data(
   "sequence_optimization.csv"
 )
@@ -239,11 +271,36 @@ performance_plot <- function(
 ) {
 
   dat <- performance
-  dat$value <- dat[[metric]]
 
-  ref <- reference[[metric]]
+  ci <- bootstrap[
+    bootstrap$metric == metric,
+  ]
+
+  idx <- match(
+    as.character(dat$model_id),
+    ci$model_id
+  )
+
+  stopifnot(
+    nrow(ci) == 18,
+    !anyNA(idx)
+  )
+
+  dat$value <- ci$estimate[idx]
+  dat$lower <- ci$ci_lower[idx]
+  dat$upper <- ci$ci_upper[idx]
+
+  ref <- dat$value[
+    dat$model_id == "S0"
+  ]
 
   valid <- dat[is.finite(dat$value), ]
+
+  stopifnot(
+    all(is.finite(valid$lower)),
+    all(is.finite(valid$upper)),
+    all(valid$lower <= valid$upper)
+  )
 
   p <- ggplot(
     valid,
@@ -255,6 +312,26 @@ performance_plot <- function(
   ) +
     geom_col(
       width = 0.72
+    ) +
+
+    geom_errorbar(
+      aes(
+        ymin = lower,
+        ymax = upper
+      ),
+      width = 0.28,
+      linewidth = 0.5,
+      colour = "#999999",
+      show.legend = FALSE
+    ) +
+
+    geom_point(
+      shape = 21,
+      size = 2,
+      stroke = 0.35,
+      fill = "#DDDDDD",
+      colour = "#777777",
+      show.legend = FALSE
     )
 
   if (is.finite(ref)) {
@@ -366,7 +443,15 @@ figure_A <- (
 
     caption = paste0(
       "Homology60 validation set: 3,467 MIC ",
-      "observations from 898 peptides.\n",
+      "observations from 898 peptides ",
+      "and 336 homology clusters.\n",
+
+      "Bars and points: full-validation point estimates; ",
+      "error bars: 95% homology-cluster bootstrap ",
+      "confidence intervals (2,000 paired resamples).\n",
+
+      "Intervals are conditional on the fitted ",
+      "and previously selected models.\n",
 
       "S0: global mean; S1-S12: optimized ",
       "base models using seed-averaged predictions; ",
@@ -811,6 +896,14 @@ save_figure(
   width = 13,
   height = 12
 )
+
+if ("--performance-only" %in%
+    commandArgs(trailingOnly = TRUE)) {
+
+  cat("\nSEQUENCE_PERFORMANCE_BOOTSTRAP_FIGURE: PASS\n")
+
+  quit(save = "no", status = 0)
+}
 
 save_figure(
   figure_B,
