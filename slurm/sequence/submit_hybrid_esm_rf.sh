@@ -151,7 +151,7 @@ for FEATURE_SET in "${FEATURE_SETS[@]}"; do
         echo "Start: $(date)"
         echo
 
-        python src/sequence/hybrid_esm_rf.py \
+        python src/sequence/hybrid/hybrid_esm_rf.py \
             --feature-set "$FEATURE_SET" \
             --context "$CONTEXT" \
             --output-root "$OUTPUT_ROOT" \

@@ -63,7 +63,7 @@ echo "70128feae8427451498ba12835879e73c1a72a5f2b30154a01d09711d52f1567  $EMBEDDI
 
 
 "$PYTHON" -B -u \
-    src/sequence/esm_mlp.py \
+    src/sequence/esm/esm_mlp.py \
     --input "$DATASET" \
     --embeddings "$EMBEDDINGS" \
     --context species \

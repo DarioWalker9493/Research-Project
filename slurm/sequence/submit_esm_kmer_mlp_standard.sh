@@ -67,7 +67,7 @@ for SEED in "${SEEDS[@]}"; do
     echo "===== SEED $SEED ====="
 
     "$PYTHON" -B -u \
-        src/sequence/hybrid_esm_kmer_mlp.py \
+        src/sequence/hybrid/hybrid_esm_kmer_mlp.py \
         --input "$DATASET" \
         --embeddings "$EMBEDDINGS" \
         --context "$CONTEXT" \
@@ -90,7 +90,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from src.sequence.hybrid_esm_kmer_mlp import calculate_metrics
+from src.sequence.hybrid.hybrid_esm_kmer_mlp import calculate_metrics
 
 out = Path(sys.argv[1])
 context = sys.argv[2]

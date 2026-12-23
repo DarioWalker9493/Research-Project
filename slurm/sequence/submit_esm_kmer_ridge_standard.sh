@@ -45,7 +45,7 @@ echo "70128feae8427451498ba12835879e73c1a72a5f2b30154a01d09711d52f1567  $EMBEDDI
     sha256sum --check --strict
 
 "$PYTHON" -B -u \
-    src/sequence/hybrid_esm_kmer_ridge.py \
+    src/sequence/hybrid/hybrid_esm_kmer_ridge.py \
     --input "$DATASET" \
     --embeddings "$EMBEDDINGS" \
     --context "$CONTEXT" \
