@@ -1,0 +1,230 @@
+{
+  "base_manifest": "configs/model_selection/homology60_sequence_base_models.json",
+  "base_manifest_sha256": "b09d9b6fe99412c84cd13476e2193c5145b81a3a50e1606749655872a55c1fab",
+  "dataset_sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+  "context": "species",
+  "test_evaluated": false,
+  "selection_metric": "mae",
+  "validation_observations": 3467,
+  "group_column": "homology_cluster_id",
+  "homology_clusters": 336,
+  "candidate_sizes": [
+    2,
+    3,
+    4
+  ],
+  "number_of_candidates": 781,
+  "prediction_path": "artifacts/sequence/homology60_v1/ensembles/species/equal_weight/validation_predictions.csv",
+  "prediction_sha256": "e40a8461d0459c0dbc5d0f0bf934b5a8ea3f6c79b17d3af32161b3d4af6baa93",
+  "results": {
+    "S13": {
+      "members": [
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "weights": {
+        "S5": 0.25,
+        "S6": 0.25,
+        "S7": 0.25,
+        "S8": 0.25
+      },
+      "validation_metrics": {
+        "n": 3467,
+        "mae": 0.5146046308945759,
+        "rmse": 0.6712927002477221,
+        "r2": 0.10144576354347346,
+        "spearman": 0.36680789991165896
+      }
+    },
+    "S14": {
+      "members": [
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "weights": {
+        "S9": 0.25,
+        "S10": 0.25,
+        "S11": 0.25,
+        "S12": 0.25
+      },
+      "validation_metrics": {
+        "n": 3467,
+        "mae": 0.5208368450868961,
+        "rmse": 0.6777426117126297,
+        "r2": 0.0840958418909411,
+        "spearman": 0.34592613677794076
+      }
+    },
+    "S15": {
+      "members": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "weights": {
+        "S1": 0.08333333333333333,
+        "S2": 0.08333333333333333,
+        "S3": 0.08333333333333333,
+        "S4": 0.08333333333333333,
+        "S5": 0.08333333333333333,
+        "S6": 0.08333333333333333,
+        "S7": 0.08333333333333333,
+        "S8": 0.08333333333333333,
+        "S9": 0.08333333333333333,
+        "S10": 0.08333333333333333,
+        "S11": 0.08333333333333333,
+        "S12": 0.08333333333333333
+      },
+      "validation_metrics": {
+        "n": 3467,
+        "mae": 0.5144250872780972,
+        "rmse": 0.6689370307166458,
+        "r2": 0.10774102916566541,
+        "spearman": 0.36821294378642383
+      }
+    },
+    "S16": {
+      "selected_candidate": "E107",
+      "members": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "weights": {
+        "S1": 0.3333333333333333,
+        "S7": 0.3333333333333333,
+        "S8": 0.3333333333333333
+      },
+      "number_of_candidates": 781,
+      "selected_validation_metrics": {
+        "n": 3467,
+        "mae": 0.5063002859079464,
+        "rmse": 0.6664109948159471,
+        "r2": 0.11446699154856255,
+        "spearman": 0.38438245118185704
+      },
+      "grouped_oof_validation_metrics": {
+        "n": 3467,
+        "mae": 0.508125435429459,
+        "rmse": 0.6714010079527355,
+        "r2": 0.1011557910826546,
+        "spearman": 0.3722365486220688
+      },
+      "group_column": "homology_cluster_id",
+      "n_folds": 5,
+      "folds": [
+        {
+          "fold": 1,
+          "selected_candidate": "E007",
+          "selected_members": [
+            "S1",
+            "S8"
+          ],
+          "train_observations": 2773,
+          "validation_observations": 694,
+          "train_groups": 282,
+          "validation_groups": 54,
+          "metrics": {
+            "n": 694,
+            "mae": 0.5207925940781144,
+            "rmse": 0.6606793575291996,
+            "r2": 5.006145115116212e-05,
+            "spearman": 0.1966161647302312
+          }
+        },
+        {
+          "fold": 2,
+          "selected_candidate": "E107",
+          "selected_members": [
+            "S1",
+            "S7",
+            "S8"
+          ],
+          "train_observations": 2773,
+          "validation_observations": 694,
+          "train_groups": 266,
+          "validation_groups": 70,
+          "metrics": {
+            "n": 694,
+            "mae": 0.45861563663196525,
+            "rmse": 0.6191888517707759,
+            "r2": -0.13576027724191264,
+            "spearman": 0.275591498119901
+          }
+        },
+        {
+          "fold": 3,
+          "selected_candidate": "E107",
+          "selected_members": [
+            "S1",
+            "S7",
+            "S8"
+          ],
+          "train_observations": 2774,
+          "validation_observations": 693,
+          "train_groups": 266,
+          "validation_groups": 70,
+          "metrics": {
+            "n": 693,
+            "mae": 0.5166607522057228,
+            "rmse": 0.6886230841354164,
+            "r2": 0.1742130436604159,
+            "spearman": 0.4591200039473673
+          }
+        },
+        {
+          "fold": 4,
+          "selected_candidate": "E007",
+          "selected_members": [
+            "S1",
+            "S8"
+          ],
+          "train_observations": 2774,
+          "validation_observations": 693,
+          "train_groups": 265,
+          "validation_groups": 71,
+          "metrics": {
+            "n": 693,
+            "mae": 0.540013097984876,
+            "rmse": 0.7290409983566678,
+            "r2": 0.06922661919715445,
+            "spearman": 0.3369892826696715
+          }
+        },
+        {
+          "fold": 5,
+          "selected_candidate": "E026",
+          "selected_members": [
+            "S3",
+            "S8"
+          ],
+          "train_observations": 2774,
+          "validation_observations": 693,
+          "train_groups": 265,
+          "validation_groups": 71,
+          "metrics": {
+            "n": 693,
+            "mae": 0.5045982602295155,
+            "rmse": 0.6545378793317524,
+            "r2": 0.15660536212906206,
+            "spearman": 0.3821999089423777
+          }
+        }
+      ]
+    }
+  },
+  "note": "Grouped OOF evaluates ensemble selection conditional on base models already optimized on the validation set. The untouched test set provides final external evaluation."
+}
