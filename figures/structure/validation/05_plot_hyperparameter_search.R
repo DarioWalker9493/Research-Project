@@ -5,7 +5,10 @@ stopifnot(
   requireNamespace("svglite", quietly = TRUE)
 )
 
-OUT <- "figures/structure/validation"
+OUT <- Sys.getenv(
+  "AMP_STRUCTURE_FIGURE_DIR",
+  unset = "figures/structure/validation"
+)
 DATA <- file.path(OUT, "data")
 
 # ==================================================
@@ -40,7 +43,7 @@ manifest <- fromJSON(
 
 stopifnot(
   manifest$status == "PASS",
-  manifest$total_configurations == 432,
+  manifest$total_configurations == 504,
   manifest$configurations_per_model == 72,
   manifest$seed == 42,
   !manifest$test_evaluated
@@ -52,10 +55,10 @@ dat <- read.csv(
 )
 
 stopifnot(
-  nrow(dat) == 432,
+  nrow(dat) == 504,
   all(table(dat$model_id) == 72),
-  sum(dat$best_seed42) == 6,
-  sum(dat$final_selected) == 6,
+  sum(dat$best_seed42) == 7,
+  sum(dat$final_selected) == 7,
   all(is.finite(dat$mae))
 )
 
@@ -81,7 +84,7 @@ dat$stage <- factor(
   levels = names(STAGE_COLORS)
 )
 
-model_ids <- paste0("G", 1:6)
+model_ids <- paste0("G", 1:7)
 
 panel_labels <- sapply(model_ids, function(id) {
 
@@ -271,7 +274,7 @@ figure <- ggplot(
 # Export
 # ==================================================
 
-NAME <- "structure_hyperparameter_search_v1"
+NAME <- "structure_hyperparameter_search_v2"
 
 pdf_device <- if (capabilities("cairo")) {
   grDevices::cairo_pdf
@@ -283,7 +286,7 @@ ggsave(
   file.path(OUT, paste0(NAME, ".pdf")),
   figure,
   width = 13,
-  height = 10,
+  height = 13,
   device = pdf_device,
   bg = "white"
 )
@@ -292,7 +295,7 @@ ggsave(
   file.path(OUT, paste0(NAME, ".svg")),
   figure,
   width = 13,
-  height = 10,
+  height = 13,
   device = svglite::svglite,
   bg = "white"
 )
@@ -301,10 +304,10 @@ ggsave(
   file.path(OUT, paste0(NAME, ".png")),
   figure,
   width = 13,
-  height = 10,
+  height = 13,
   dpi = 600,
   bg = "white"
 )
 
-cat("ALL_432_CONFIGURATIONS: PASS\n")
+cat("ALL_504_CONFIGURATIONS: PASS\n")
 cat("STRUCTURE_HYPERPARAMETER_SEARCH_FIGURE: PASS\n")

@@ -1,3 +1,4 @@
+import os
 import hashlib
 import json
 from pathlib import Path
@@ -8,13 +9,18 @@ import pandas as pd
 from scipy.stats import rankdata
 
 
-DATA = Path("figures/structure/validation/data")
+DATA = Path(
+    os.environ.get(
+        "AMP_STRUCTURE_FIGURE_DIR",
+        "figures/structure/validation",
+    )
+) / "data"
 CONFIG = Path("configs/model_selection")
 
 N_BOOTSTRAP = 2000
 SEED = 42
 
-IDS = [f"G{i}" for i in range(12)]
+IDS = [f"G{i}" for i in range(13)]
 METRICS = ["mae", "rmse", "r2", "spearman"]
 
 KEYS = [
@@ -64,7 +70,7 @@ for line in previous_checksums.splitlines():
 selection = read(DATA / "selection_manifest.json")
 
 assert selection["test_evaluated"] is False
-assert selection["model_count"] == 12
+assert selection["model_count"] == 13
 
 sources = {}
 
@@ -92,15 +98,15 @@ def verified_json(path):
 
 
 base = verified_json(
-    CONFIG / "homology60_structure_base_models.json"
+    CONFIG / "homology60_structure_base_models_v2.json"
 )
 
 equal = verified_json(
-    CONFIG / "homology60_structure_equal_weight_ensembles.json"
+    CONFIG / "homology60_structure_equal_weight_ensembles_v2.json"
 )
 
 stack = verified_json(
-    CONFIG / "homology60_structure_ridge_stacking_refined.json"
+    CONFIG / "homology60_structure_ridge_stacking_refined_v2.json"
 )
 
 baseline = verified_json(
@@ -220,9 +226,9 @@ predictions = {
     "G0": np.full(len(y), constant)
 }
 
-# G1-G6: seed-averaged base-model predictions
+# G1-G7: seed-averaged base-model predictions
 
-for i in range(1, 7):
+for i in range(1, 8):
 
     model_id = f"G{i}"
 
@@ -230,9 +236,9 @@ for i in range(1, 7):
         matrix[model_id].astype(float).to_numpy()
     )
 
-# G7-G9: predefined ensembles
+# G8-G10: predefined ensembles
 
-for i in range(7, 10):
+for i in range(8, 11):
 
     model_id = f"G{i}"
 
@@ -240,21 +246,21 @@ for i in range(7, 10):
         equal_predictions[model_id].astype(float).to_numpy()
     )
 
-# G10-G11: grouped out-of-fold predictions
-
-predictions["G10"] = (
-    equal_predictions["G10_grouped_oof"].astype(float).to_numpy()
-)
+# G11-G12: grouped out-of-fold predictions
 
 predictions["G11"] = (
-    stack_predictions["G11_nested_oof"].astype(float).to_numpy()
+    equal_predictions["G11_grouped_oof"].astype(float).to_numpy()
+)
+
+predictions["G12"] = (
+    stack_predictions["G12_nested_oof"].astype(float).to_numpy()
 )
 
 P = np.column_stack(
     [predictions[model_id] for model_id in IDS]
 )
 
-assert P.shape == (3467, 12)
+assert P.shape == (3467, 13)
 assert np.isfinite(P).all()
 
 print("PREDICTION_ALIGNMENT: PASS")
@@ -393,7 +399,7 @@ for b in range(N_BOOTSTRAP):
         for i in sampled_clusters
     ])
 
-    # Same sampled observations for all 12 models.
+    # Same sampled observations for all 13 models.
 
     bootstrap[b] = calculate_metrics(
         y[indices],
@@ -453,7 +459,7 @@ for i, model_id in enumerate(IDS):
 
 results = pd.DataFrame(rows)
 
-assert len(results) == 48
+assert len(results) == 52
 assert not results.duplicated(
     ["model_id", "metric"]
 ).any()
@@ -471,7 +477,7 @@ metadata = {
     "observations": 3467,
     "peptides": 898,
     "homology_clusters": 336,
-    "model_count": 12,
+    "model_count": 13,
     "method": "homology_cluster_percentile_bootstrap",
     "resampling_unit": GROUP,
     "clusters_per_replicate": 336,
@@ -486,8 +492,8 @@ metadata = {
     "spearman_precision_adjusted_models": [
         IDS[i] for i in affected
     ],
-    "g10_evaluation": "grouped_oof",
-    "g11_evaluation": "nested_grouped_oof",
+    "g11_evaluation": "grouped_oof",
+    "g12_evaluation": "nested_grouped_oof",
     "metrics_sha256": sha(CI_PATH),
     "original_metrics_sha256": sha(
         DATA / "structure_validation_metrics.csv"

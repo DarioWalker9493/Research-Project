@@ -1,15 +1,21 @@
+import os
 import csv
 import hashlib
 import json
 import math
 from pathlib import Path
 
-OUT = Path("figures/structure/validation/data")
+OUT = Path(
+    os.environ.get(
+        "AMP_STRUCTURE_FIGURE_DIR",
+        "figures/structure/validation",
+    )
+) / "data"
 CONFIG = Path("configs/model_selection")
 
-BASE = CONFIG / "homology60_structure_base_models.json"
-EQUAL = CONFIG / "homology60_structure_equal_weight_ensembles.json"
-STACK = CONFIG / "homology60_structure_ridge_stacking_refined.json"
+BASE = CONFIG / "homology60_structure_base_models_v2.json"
+EQUAL = CONFIG / "homology60_structure_equal_weight_ensembles_v2.json"
+STACK = CONFIG / "homology60_structure_ridge_stacking_refined_v2.json"
 
 BASELINE = Path(
     "figures/baseline/validation/data/selection_manifest.json"
@@ -63,7 +69,7 @@ def group(i):
     if i == 0:
         return "Global Mean"
 
-    if i in (1, 2, 4):
+    if i in (1, 2, 4, 7):
         return "GNN"
 
     if i in (3, 5, 6):
@@ -159,7 +165,7 @@ results = [
 ]
 
 # ==================================================
-# G1-G6: Optimized base models
+# G1-G7: Optimized base models
 # ==================================================
 
 optimization = []
@@ -170,7 +176,7 @@ selected_models = sorted(
 )
 
 assert [r["model_id"] for r in selected_models] == [
-    f"G{i}" for i in range(1, 7)
+    f"G{i}" for i in range(1, 8)
 ]
 
 for row in selected_models:
@@ -276,21 +282,21 @@ for row in selected_models:
         })
 
 # ==================================================
-# G7-G10: Equal-weight ensembles
+# G8-G11: Equal-weight ensembles
 # ==================================================
 
 ensemble_names = {
-    7: "GNN Ensemble",
-    8: "EGNN Ensemble",
-    9: "All-graph Ensemble",
-    10: "Selected Ensemble",
+    8: "GNN Ensemble",
+    9: "EGNN Ensemble",
+    10: "All-graph Ensemble",
+    11: "Selected Ensemble",
 }
 
-for i in range(7, 11):
+for i in range(8, 12):
 
     r = equal["results"][f"G{i}"]
 
-    if i == 10:
+    if i == 11:
         metrics = r["grouped_oof_validation_metrics"]
         evaluation = "grouped_oof"
     else:
@@ -309,7 +315,7 @@ for i in range(7, 11):
     )
 
 # ==================================================
-# G11: Refined ridge stacking
+# G12: Refined ridge stacking
 # ==================================================
 
 metrics = stack["nested_grouped_oof_metrics"]
@@ -318,7 +324,7 @@ assert metrics["n"] == 3467
 
 results.append(
     metric_row(
-        11,
+        12,
         "Ridge Stacking",
         "nested_grouped_oof",
         metrics,
@@ -351,9 +357,9 @@ assert min(
 # Quality control
 # ==================================================
 
-assert len(results) == 12
-assert len(optimization) == 18
-assert len(coefficients) == 6
+assert len(results) == 13
+assert len(optimization) == 21
+assert len(coefficients) == 7
 
 for row in results:
 
@@ -383,6 +389,7 @@ def write_csv(name, rows):
         writer = csv.DictWriter(
             f,
             fieldnames=list(rows[0]),
+            lineterminator="\n",
         )
 
         writer.writeheader()
@@ -417,10 +424,10 @@ manifest = {
     "validation_peptides": 898,
     "validation_homology_clusters": 336,
     "reference_seeds": base["reference_seeds"],
-    "model_count": 12,
-    "selected_ensemble_members": equal["results"]["G10"]["members"],
+    "model_count": 13,
+    "selected_ensemble_members": equal["results"]["G11"]["members"],
     "selected_ensemble_full_validation_metrics": (
-        equal["results"]["G10"]["selected_validation_metrics"]
+        equal["results"]["G11"]["selected_validation_metrics"]
     ),
     "stacking_alpha": stack["selected_final_alpha"],
     "stacking_intercept": stack["intercept"],
@@ -458,7 +465,7 @@ for row in results:
         + " ".join(f"{x:>9}" for x in values)
     )
 
-print("\nALL_12_STRUCTURE_MODELS: PASS")
+print("\nALL_13_STRUCTURE_MODELS: PASS")
 print("SOURCE_INTEGRITY: PASS")
 print("TEST_NOT_EVALUATED: PASS")
 print("STRUCTURE_RESULT_COLLECTION: PASS")

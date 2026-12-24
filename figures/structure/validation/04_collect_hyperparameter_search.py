@@ -1,3 +1,4 @@
+import os
 import hashlib
 import json
 import math
@@ -7,15 +8,23 @@ import numpy as np
 import pandas as pd
 
 
-DATA = Path("figures/structure/validation/data")
+DATA = Path(
+    os.environ.get(
+        "AMP_STRUCTURE_FIGURE_DIR",
+        "figures/structure/validation",
+    )
+) / "data"
 BASE = Path("artifacts/gnn/homology60_v1")
 
 MANIFEST = Path(
-    "configs/model_selection/homology60_structure_base_models.json"
+    "configs/model_selection/homology60_structure_base_models_v2.json"
 )
 
 COARSE = Path("slurm/structure/homology60_coarse_grid.tsv")
 FINE = Path("slurm/structure/homology60_fine_grid.tsv")
+FINE_G7 = Path(
+    "slurm/structure/homology60_xtb_gnn_fine_grid.tsv"
+)
 
 OUTPUT = DATA / "structure_hyperparameter_search.csv"
 METADATA = DATA / "hyperparameter_search_manifest.json"
@@ -81,10 +90,21 @@ verify(
 )
 
 coarse = pd.read_csv(COARSE, sep="\t")
-fine = pd.read_csv(FINE, sep="\t")
+verify(
+    FINE_G7,
+    "db70e0d6bffc0c33fbcf4dd5fdc249c6c255a4519cfcaa3e23aad1492a0da501",
+)
+
+fine = pd.concat(
+    [
+        pd.read_csv(FINE, sep="\t"),
+        pd.read_csv(FINE_G7, sep="\t"),
+    ],
+    ignore_index=True,
+)
 
 assert len(coarse) == 48
-assert len(fine) == 144
+assert len(fine) == 168
 
 assert set(coarse["config_id"]) == {
     f"C{i:03d}" for i in range(48)
@@ -101,7 +121,7 @@ ranking = pd.read_csv(
     )
 )
 
-assert len(ranking) == 24
+assert len(ranking) == 28
 
 rows = []
 
@@ -139,7 +159,11 @@ for selected in base["selected_models"]:
 
             directory = (
                 BASE / "standard" /
-                model / "ibu_job_22027062"
+                model / (
+                    "ibu_job_22032422"
+                    if model_id == "G7"
+                    else "ibu_job_22027062"
+                )
             )
 
             expected_seeds = {
@@ -331,8 +355,8 @@ for selected in base["selected_models"]:
 
 df = pd.DataFrame(rows)
 
-assert len(df) == 432
-assert df["model_id"].nunique() == 6
+assert len(df) == 504
+assert df["model_id"].nunique() == 7
 
 assert not df.duplicated(
     ["model_id", "config_id"]
@@ -341,13 +365,13 @@ assert not df.duplicated(
 assert (df.groupby("model_id").size() == 72).all()
 
 assert df["stage"].value_counts().to_dict() == {
-    "Coarse": 282,
-    "Fine": 144,
-    "Standard": 6,
+    "Coarse": 329,
+    "Fine": 168,
+    "Standard": 7,
 }
 
-assert df["best_seed42"].sum() == 6
-assert df["final_selected"].sum() == 6
+assert df["best_seed42"].sum() == 7
+assert df["final_selected"].sum() == 7
 
 assert np.isfinite(
     df[["mae", "rmse", "r2", "spearman"]]
@@ -361,12 +385,12 @@ metadata = {
     "evaluation_split": "validation",
     "test_evaluated": False,
     "dataset_sha256": base["dataset_sha256"],
-    "architectures": 6,
+    "architectures": 7,
     "configurations_per_model": 72,
-    "total_configurations": 432,
-    "standard_configurations": 6,
-    "coarse_configurations": 282,
-    "fine_configurations": 144,
+    "total_configurations": 504,
+    "standard_configurations": 7,
+    "coarse_configurations": 329,
+    "fine_configurations": 168,
     "seed": 42,
     "selection_metric": base["selection_metric"],
     "metrics_sha256": sha(OUTPUT),
@@ -388,7 +412,7 @@ CHECKSUMS.write_text(
     f"{sha(METADATA)}  {METADATA.name}\n"
 )
 
-print("\nALL_432_CONFIGURATIONS: PASS")
+print("\nALL_504_CONFIGURATIONS: PASS")
 print("REFINEMENT_SELECTION_INTEGRITY: PASS")
 print("GRAPH_AND_DATASET_INTEGRITY: PASS")
 print("TEST_NOT_EVALUATED: PASS")

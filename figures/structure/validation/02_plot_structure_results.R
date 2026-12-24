@@ -4,7 +4,10 @@ library(jsonlite)
 
 stopifnot(requireNamespace("svglite", quietly = TRUE))
 
-OUT <- "figures/structure/validation"
+OUT <- Sys.getenv(
+  "AMP_STRUCTURE_FIGURE_DIR",
+  unset = "figures/structure/validation"
+)
 DATA <- file.path(OUT, "data")
 
 # ==================================================
@@ -63,7 +66,7 @@ manifest <- fromJSON(
 
 stopifnot(
   manifest$status == "PASS",
-  manifest$model_count == 12,
+  manifest$model_count == 13,
   manifest$validation_observations == 3467,
   manifest$validation_peptides == 898,
   manifest$validation_homology_clusters == 336,
@@ -100,7 +103,7 @@ stopifnot(
   bootstrap_manifest$paired_resampling,
   !bootstrap_manifest$models_refitted,
 
-  nrow(bootstrap) == 48,
+  nrow(bootstrap) == 52,
 
   !anyDuplicated(
     bootstrap[c("model_id", "metric")]
@@ -127,16 +130,16 @@ alpha <- read_data(
 )
 
 stopifnot(
-  nrow(performance) == 12,
-  nrow(optimization) == 18,
-  nrow(coefficients) == 6,
+  nrow(performance) == 13,
+  nrow(optimization) == 21,
+  nrow(coefficients) == 7,
   nrow(alpha) == 12,
 
   !anyDuplicated(performance$model_id),
 
   setequal(
     performance$model_id,
-    paste0("G", 0:11)
+    paste0("G", 0:12)
   ),
 
   all(table(optimization$model_id) == 3),
@@ -150,7 +153,7 @@ stopifnot(
 
 performance$model_id <- factor(
   performance$model_id,
-  levels = paste0("G", 0:11)
+  levels = paste0("G", 0:12)
 )
 
 performance$model_group <- factor(
@@ -160,7 +163,7 @@ performance$model_group <- factor(
 
 optimization$model_id <- factor(
   optimization$model_id,
-  levels = paste0("G", 1:6)
+  levels = paste0("G", 1:7)
 )
 
 optimization$evaluation <- factor(
@@ -281,7 +284,7 @@ performance_plot <- function(
   )
 
   stopifnot(
-    nrow(ci) == 12,
+    nrow(ci) == 13,
     !anyNA(idx)
   )
 
@@ -370,7 +373,7 @@ performance_plot <- function(
     ) +
 
     scale_x_discrete(
-      limits = rev(paste0("G", 0:11)),
+      limits = rev(paste0("G", 0:12)),
       labels = model_labels,
       drop = FALSE
     ) +
@@ -453,11 +456,11 @@ figure_A <- (
       "and previously selected models.\n",
 
       "G0: global mean (identical to S0); ",
-      "G1-G6: optimized graph models using seed-averaged predictions.\n",
+      "G1-G7: optimized graph models using seed-averaged predictions.\n",
 
-      "G7-G9: equal-weight ensembles; ",
-      "G10: homology-grouped out-of-fold ensemble selection; ",
-      "G11: nested homology-grouped out-of-fold ridge stacking.\n",
+      "G8-G10: equal-weight ensembles; ",
+      "G11: homology-grouped out-of-fold ensemble selection; ",
+      "G12: nested homology-grouped out-of-fold ridge stacking.\n",
 
       "Base-model hyperparameters were previously ",
       "selected on the same validation set. ",
@@ -538,9 +541,9 @@ optimization_plot <- function(
     ) +
 
     scale_x_continuous(
-      breaks = 1:6,
-      labels = paste0("G", 1:6),
-      limits = c(0.5, 6.5),
+      breaks = 1:7,
+      labels = paste0("G", 1:7),
+      limits = c(0.5, 7.5),
       expand = expansion(mult = 0)
     ) +
 
@@ -610,7 +613,7 @@ model_key <- wrap_elements(
 
     grid::textGrob(
       paste(
-        model_labels(paste0("G", 1:6)),
+        model_labels(paste0("G", 1:7)),
         collapse = "\n"
       ),
 
@@ -675,7 +678,7 @@ figure_B <- (
 
 coefficients$model_id <- factor(
   coefficients$model_id,
-  levels = rev(paste0("G", 1:6))
+  levels = rev(paste0("G", 1:7))
 )
 
 coefficients$model_group <- factor(
@@ -890,9 +893,9 @@ save_figure <- function(
 
 save_figure(
   figure_A,
-  "structure_performance_v1",
+  "structure_performance_v2",
   width = 13,
-  height = 9
+  height = 9.5
 )
 
 if ("--performance-only" %in%
@@ -905,14 +908,14 @@ if ("--performance-only" %in%
 
 save_figure(
   figure_B,
-  "structure_optimization_v1",
+  "structure_optimization_v2",
   width = 13,
   height = 8
 )
 
 save_figure(
   figure_C,
-  "structure_ridge_stacking_v1",
+  "structure_ridge_stacking_v2",
   width = 12,
   height = 6
 )
