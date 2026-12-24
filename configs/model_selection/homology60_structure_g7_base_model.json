@@ -1,0 +1,59 @@
+{
+  "dataset": "dataset/split/homology_split/mic_observations.csv",
+  "dataset_sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+  "refinement_grid_sha256": "3d44b43994e5bb767327e545fd46602306868aace91b33795ba34382deb2d141",
+  "refinement_job_id": 22038311,
+  "context": "species",
+  "reference_seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "selection_metric": "mean_validation_mae",
+  "selection_candidates_per_model": 4,
+  "validation_observations": 3467,
+  "validation_peptides": 898,
+  "prediction_matrix": "artifacts/gnn/homology60_v1/ensembles/species/g7_extension/base_validation_predictions.csv",
+  "prediction_matrix_sha256": "fa154f250a478fd7e01636d2741578c0ee24f33127eed6b1a016597a57894cbe",
+  "refinement_results": "artifacts/gnn/homology60_v1/ensembles/species/g7_extension/refinement_results.csv",
+  "refinement_results_sha256": "1b86ee88a1b288bb4574f860af9a5949a57847fae1ac7b357ced397f3c71d128",
+  "selected_models": [
+    {
+      "model_id": "G7",
+      "model_name": "xTB All-atom GNN",
+      "model": "xtb_all_atom_gnn",
+      "config_id": "F020",
+      "context": "species",
+      "artifact_directory": "artifacts/gnn/homology60_v1/refine/xtb_all_atom_gnn/F020/combined_five_seeds",
+      "prediction_path": "artifacts/gnn/homology60_v1/refine/xtb_all_atom_gnn/F020/combined_five_seeds/validation_deep_ensemble_predictions.csv",
+      "prediction_sha256": "5e2252780e68e6fc92500f5c8503aeb3c2d1b20a7b3affc17c9146fd3b22ff78",
+      "summary_sha256": "d6d6a8a77aebd47efbbfd4446770d9803abc42158f8451f07e4c12d1de2464c6",
+      "unique_fits": 5,
+      "mean_validation_mae": 0.5299459099769592,
+      "sd_validation_mae": 0.004471346256815088,
+      "ensemble_validation_mae": 0.5260476884744039,
+      "ensemble_validation_metrics": {
+        "mae": 0.5260476884744039,
+        "rmse": 0.6838944892102327,
+        "r2": 0.06739303339075953,
+        "spearman": 0.26858254872135673
+      },
+      "hyperparameters": {
+        "width": 64,
+        "layers": 3,
+        "dropout": 0.3,
+        "lr": 0.001,
+        "weight_decay": 3e-05,
+        "batch_size": 8,
+        "epochs": 100,
+        "patience": 12,
+        "graph_mode": "spatial",
+        "labels_sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+        "graph_sha256": "46ee9bbe0e083d6061e3a70e81940849fb800a15b34a95c41758ec0ae61b136d"
+      }
+    }
+  ],
+  "test_evaluated": false
+}
