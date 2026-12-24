@@ -1,0 +1,32 @@
+model_id,model_name,family,model_group,context,evaluation,unique_fits,available_seed_predictions,seed_columns,validation_mae
+B0,Global Mean,baseline,Global Mean,none,constant_prediction,1.0,0,[],0.5481460761879646
+B1,Ridge (No context),baseline,Ridge,none,seed_averaged_prediction,1.0,0,[],0.544043822813929
+B2,Ridge (Gram),baseline,Ridge,gram,seed_averaged_prediction,1.0,0,[],0.5423777403615948
+B3,Ridge (Species),baseline,Ridge,species,seed_averaged_prediction,1.0,0,[],0.5272216147163187
+B4,k-mer Ridge (No context),baseline,k-mer Ridge,none,seed_averaged_prediction,1.0,0,[],0.5509770717608048
+B5,k-mer Ridge (Gram),baseline,k-mer Ridge,gram,seed_averaged_prediction,1.0,0,[],0.5491811612502339
+B6,k-mer Ridge (Species),baseline,k-mer Ridge,species,seed_averaged_prediction,1.0,0,[],0.5400467356732035
+B7,Random Forest (No context),baseline,Random Forest,none,seed_averaged_prediction,5.0,5,"[""B7_seed_42"", ""B7_seed_123"", ""B7_seed_456"", ""B7_seed_789"", ""B7_seed_2026""]",0.536271206174967
+B8,Random Forest (Gram),baseline,Random Forest,gram,seed_averaged_prediction,5.0,5,"[""B8_seed_42"", ""B8_seed_123"", ""B8_seed_456"", ""B8_seed_789"", ""B8_seed_2026""]",0.5347926186148644
+B9,Random Forest (Species),baseline,Random Forest,species,seed_averaged_prediction,5.0,5,"[""B9_seed_42"", ""B9_seed_123"", ""B9_seed_456"", ""B9_seed_789"", ""B9_seed_2026""]",0.5236283975968548
+B10,XGBoost (No context),baseline,XGBoost,none,seed_averaged_prediction,5.0,5,"[""B10_seed_42"", ""B10_seed_123"", ""B10_seed_456"", ""B10_seed_789"", ""B10_seed_2026""]",0.5495677770046149
+B11,XGBoost (Gram),baseline,XGBoost,gram,seed_averaged_prediction,5.0,5,"[""B11_seed_42"", ""B11_seed_123"", ""B11_seed_456"", ""B11_seed_789"", ""B11_seed_2026""]",0.5495686370497554
+B12,XGBoost (Species),baseline,XGBoost,species,seed_averaged_prediction,5.0,5,"[""B12_seed_42"", ""B12_seed_123"", ""B12_seed_456"", ""B12_seed_789"", ""B12_seed_2026""]",0.5260257109374137
+S0,Global Mean,sequence,Global Mean,none,constant_prediction,1.0,0,[],0.5481460761879646
+S1,Ridge,sequence,Classical,species,seed_averaged_prediction,1.0,0,[],0.5272216147163187
+S2,k-mer Ridge,sequence,Classical,species,seed_averaged_prediction,1.0,0,[],0.5400467356732035
+S3,Random Forest,sequence,Classical,species,seed_averaged_prediction,5.0,5,"[""S3_seed_42"", ""S3_seed_123"", ""S3_seed_456"", ""S3_seed_789"", ""S3_seed_2026""]",0.5236283975968548
+S4,XGBoost,sequence,Classical,species,seed_averaged_prediction,5.0,5,"[""S4_seed_42"", ""S4_seed_123"", ""S4_seed_456"", ""S4_seed_789"", ""S4_seed_2026""]",0.5260257109374137
+S5,ESM Ridge,sequence,ESM,species,seed_averaged_prediction,1.0,0,[],0.5403926036646713
+S6,ESM Random Forest,sequence,ESM,species,seed_averaged_prediction,5.0,5,"[""S6_seed_42"", ""S6_seed_123"", ""S6_seed_456"", ""S6_seed_789"", ""S6_seed_2026""]",0.5306577822781658
+S7,ESM XGBoost,sequence,ESM,species,seed_averaged_prediction,5.0,5,"[""S7_seed_42"", ""S7_seed_123"", ""S7_seed_456"", ""S7_seed_789"", ""S7_seed_2026""]",0.5192686714054291
+S8,ESM MLP,sequence,ESM,species,seed_averaged_prediction,5.0,5,"[""S8_seed_42"", ""S8_seed_123"", ""S8_seed_456"", ""S8_seed_789"", ""S8_seed_2026""]",0.5135238561495852
+S9,ESM + k-mer Ridge,sequence,ESM + k-mer,species,seed_averaged_prediction,1.0,0,[],0.5403900742357702
+S10,ESM + k-mer Random Forest,sequence,ESM + k-mer,species,seed_averaged_prediction,5.0,5,"[""S10_seed_42"", ""S10_seed_123"", ""S10_seed_456"", ""S10_seed_789"", ""S10_seed_2026""]",0.5399173673288952
+S11,ESM + k-mer XGBoost,sequence,ESM + k-mer,species,seed_averaged_prediction,5.0,5,"[""S11_seed_42"", ""S11_seed_123"", ""S11_seed_456"", ""S11_seed_789"", ""S11_seed_2026""]",0.5296296023888362
+S12,ESM + k-mer MLP,sequence,ESM + k-mer,species,seed_averaged_prediction,5.0,5,"[""S12_seed_42"", ""S12_seed_123"", ""S12_seed_456"", ""S12_seed_789"", ""S12_seed_2026""]",0.5250279299899971
+S13,ESM Ensemble,sequence,Ensemble,species,equal_weight_prediction,,0,[],0.5146046308945759
+S14,Hybrid Ensemble,sequence,Ensemble,species,equal_weight_prediction,,0,[],0.5208368450868961
+S15,All-model Ensemble,sequence,Ensemble,species,equal_weight_prediction,,0,[],0.5144250872780972
+S16,Selected Ensemble,sequence,Ensemble,species,grouped_oof,,0,[],0.508125435429459
+S17,Ridge Stacking,sequence,Ensemble,species,nested_grouped_oof,,0,[],0.5038022486705349
