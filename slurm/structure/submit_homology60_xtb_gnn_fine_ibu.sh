@@ -46,7 +46,7 @@ echo "db70e0d6bffc0c33fbcf4dd5fdc249c6c255a4519cfcaa3e23aad1492a0da501  $GRID" |
     sha256sum --check --strict
 
 read -r ROW_TASK GRID_MODEL CONFIG ANCHOR ANCHOR_MAE WIDTH LAYERS DROPOUT LR WD < <(
-    sed -n "$((C + 2))p" "$GRID"
+    sed -n "$((C + 1))p" "$GRID"
 )
 
 test "$ROW_TASK" = "$TASK"
