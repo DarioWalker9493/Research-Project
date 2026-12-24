@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "dataset_sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+  "context": "species",
+  "validation_observations": 3467,
+  "validation_peptides": 898,
+  "validation_homology_clusters": 336,
+  "reference_seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "model_count": 12,
+  "selected_ensemble_members": [
+    "G2",
+    "G4"
+  ],
+  "selected_ensemble_full_validation_metrics": {
+    "n": 3467,
+    "mae": 0.5157378944785305,
+    "rmse": 0.6692626369272615,
+    "r2": 0.10687220069357961,
+    "spearman": 0.3281883408940587
+  },
+  "stacking_alpha": 300.0,
+  "stacking_intercept": 0.33738471681995996,
+  "test_evaluated": false,
+  "source_sha256": {
+    "configs/model_selection/homology60_structure_base_models.json": "c8e25d1d9632865e52ce676cbd72c74adfa1b0df2835b3fcd9aaa850ae8227b0",
+    "configs/model_selection/homology60_structure_equal_weight_ensembles.json": "7fa6862e9359eb88048b9949403f4f8fbe6d9f14610f4fc3b4c8d0f1bbd7f1de",
+    "configs/model_selection/homology60_structure_ridge_stacking_refined.json": "d7e18a49e2b170875fa6ad5f75ba37d153afd371f5d92568b0cc4e2e2643e4da",
+    "figures/baseline/validation/data/selection_manifest.json": "3e43d9925f54694790ca22f0488f36aeafe29c307e95400a7c00bacb23c3535b",
+    "dataset/split/homology_split/mic_observations.csv": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+    "artifacts/gnn/homology60_v1/ensembles/species/base_validation_predictions.csv": "98ef7c9d5fa2281bbd85c651ed86eb65d20881bd24f0849d8f4e6185e5a6524a",
+    "artifacts/gnn/homology60_v1/ensembles/species/equal_weight/validation_predictions.csv": "f536df72a457ab593db3d3082d6f3a076fd625ca65ea4bfd9f19452c12b44cf8",
+    "artifacts/gnn/homology60_v1/ensembles/species/ridge_stacking_refined/validation_predictions.csv": "d969f5a185d045e195a90758084f37db7fbaafa90316755b78e4ac353d6aaae9",
+    "artifacts/gnn/homology60_v1/ensembles/species/ridge_stacking_refined/stacking_model.joblib": "03eb46f3a539cdeca3ed60f4a37d04f2eee1bad38be9a16856b7b3add41fda0f",
+    "artifacts/baseline/homology60_v1/standard/mean/validation_summary.json": "c6283d22d71b7500c20df0fc5b525dc49a53351333b02194e9a925a66a59912b",
+    "artifacts/gnn/homology60_v1/refine/sequence_edge_gnn/C046/combined_five_seeds/validation_summary.json": "12afa4630a54c23b90a905e2c7bca50ed4596538c7fea55eeebeaf601ba207d2",
+    "artifacts/gnn/homology60_v1/refine/sequence_edge_gnn/C046/combined_five_seeds/validation_deep_ensemble_predictions.csv": "64a33cf381a89a72afa764538de14ff01a16f8140b3d56ea81650eb912722dc4",
+    "artifacts/gnn/homology60_v1/refine/sequence_edge_gnn/C000/combined_five_seeds/validation_summary.json": "565738a4cef01302f5ad4e7a4aacbcf88bb675fcd04602739e20e9e8dd15c603",
+    "artifacts/gnn/homology60_v1/refine/af3_ca_gnn/F019/combined_five_seeds/validation_summary.json": "28068d300d7a4da8692ab63586d73061692c641c7a4fc158421a13cd74658105",
+    "artifacts/gnn/homology60_v1/refine/af3_ca_gnn/F019/combined_five_seeds/validation_deep_ensemble_predictions.csv": "7ea82e0e0458794e8505dbc4e4f194b82613fb591d1e716b427f2ddd884776c3",
+    "artifacts/gnn/homology60_v1/refine/af3_ca_gnn/C000/combined_five_seeds/validation_summary.json": "5d8af95b5747a8b088be36839315e99a3e16226ca09efa52240d7516b43a34e9",
+    "artifacts/gnn/homology60_v1/refine/af3_ca_egnn/F008/combined_five_seeds/validation_summary.json": "94395b6865a04f9f60db06c6af4f17a067fd642be970c97897f10e11c02292bb",
+    "artifacts/gnn/homology60_v1/refine/af3_ca_egnn/F008/combined_five_seeds/validation_deep_ensemble_predictions.csv": "f7af00445506c30f5c6031fab102419df460a9fe5983f612d43c7830cc2f581d",
+    "artifacts/gnn/homology60_v1/refine/af3_ca_egnn/C000/combined_five_seeds/validation_summary.json": "f52d21057bd5b19c9e12c900b20476437cc0f7beb949839bc17f1cb6ecfbce0a",
+    "artifacts/gnn/homology60_v1/refine/af3_backbone_gnn/F019/combined_five_seeds/validation_summary.json": "835df632218cea72e6aeda3558dfab4272815063c22e3a6c90b8ce599edb067a",
+    "artifacts/gnn/homology60_v1/refine/af3_backbone_gnn/F019/combined_five_seeds/validation_deep_ensemble_predictions.csv": "c37e7fe81dd373877df48c84150686f6b55e6b30df28d8b005de054c0a4de698",
+    "artifacts/gnn/homology60_v1/refine/af3_backbone_gnn/C000/combined_five_seeds/validation_summary.json": "4f29165f8f3b0247ecfec1951527c870e1d6df078b90f4300beecf2110dd7c69",
+    "artifacts/gnn/homology60_v1/refine/af3_backbone_egnn/F009/combined_five_seeds/validation_summary.json": "ff64d9765ef3a2f8d5b34c5f045470877349fc15ae4cf1781f4f8db5e0f89e73",
+    "artifacts/gnn/homology60_v1/refine/af3_backbone_egnn/F009/combined_five_seeds/validation_deep_ensemble_predictions.csv": "4e5a618654882a0209cd7e48d06e23e1b876bcc4fd639991a36456d26ee8b255",
+    "artifacts/gnn/homology60_v1/refine/af3_backbone_egnn/C000/combined_five_seeds/validation_summary.json": "a6820e4a51f7fae92c6863a058b194032e451861a7d9fc1fdc610e960e9e2cec",
+    "artifacts/gnn/homology60_v1/refine/xtb_all_atom_egnn/F009/combined_five_seeds/validation_summary.json": "d3bacbf94083e466c95b2102ab7d7d550e18ed37f07fec71c985bf8cfb309fc0",
+    "artifacts/gnn/homology60_v1/refine/xtb_all_atom_egnn/F009/combined_five_seeds/validation_deep_ensemble_predictions.csv": "d0aa264628607ea96fe476c9e25a21bb91686b1bca1357b17a54d815fc659d59",
+    "artifacts/gnn/homology60_v1/refine/xtb_all_atom_egnn/C000/combined_five_seeds/validation_summary.json": "3910c1cf1131d33c898db0123cd72b419145d484ca7ffab26e80c88abe563c9e"
+  }
+}

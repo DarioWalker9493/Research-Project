@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "evaluation_split": "validation",
+  "test_evaluated": false,
+  "dataset_sha256": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+  "observations": 3467,
+  "peptides": 898,
+  "homology_clusters": 336,
+  "model_count": 12,
+  "method": "homology_cluster_percentile_bootstrap",
+  "resampling_unit": "homology_cluster_id",
+  "clusters_per_replicate": 336,
+  "bootstrap_replicates": 2000,
+  "random_seed": 42,
+  "confidence_level": 0.95,
+  "quantiles": [
+    0.025,
+    0.975
+  ],
+  "paired_resampling": true,
+  "models_refitted": false,
+  "predictions_fixed": true,
+  "point_estimate_precision": "float64",
+  "spearman_precision_adjusted_models": [],
+  "g10_evaluation": "grouped_oof",
+  "g11_evaluation": "nested_grouped_oof",
+  "metrics_sha256": "0279a1ead305a167c56a85dbc20e1407077e4f0451f8be4375c03e0fce547505",
+  "original_metrics_sha256": "39ce8871a16b27c71876b12130ca2ea9fa6d7f893c7c9de70c91d2487334901d",
+  "source_sha256": {
+    "configs/model_selection/homology60_structure_base_models.json": "c8e25d1d9632865e52ce676cbd72c74adfa1b0df2835b3fcd9aaa850ae8227b0",
+    "configs/model_selection/homology60_structure_equal_weight_ensembles.json": "7fa6862e9359eb88048b9949403f4f8fbe6d9f14610f4fc3b4c8d0f1bbd7f1de",
+    "configs/model_selection/homology60_structure_ridge_stacking_refined.json": "d7e18a49e2b170875fa6ad5f75ba37d153afd371f5d92568b0cc4e2e2643e4da",
+    "figures/baseline/validation/data/selection_manifest.json": "3e43d9925f54694790ca22f0488f36aeafe29c307e95400a7c00bacb23c3535b",
+    "dataset/split/homology_split/mic_observations.csv": "8fa27f4fc3e5dfc0ca5bcb8b6a1b49970bfcd081fd5931f766311d7cbb27db35",
+    "artifacts/gnn/homology60_v1/ensembles/species/base_validation_predictions.csv": "98ef7c9d5fa2281bbd85c651ed86eb65d20881bd24f0849d8f4e6185e5a6524a",
+    "artifacts/gnn/homology60_v1/ensembles/species/equal_weight/validation_predictions.csv": "f536df72a457ab593db3d3082d6f3a076fd625ca65ea4bfd9f19452c12b44cf8",
+    "artifacts/gnn/homology60_v1/ensembles/species/ridge_stacking_refined/validation_predictions.csv": "d969f5a185d045e195a90758084f37db7fbaafa90316755b78e4ac353d6aaae9",
+    "artifacts/baseline/homology60_v1/standard/mean/metrics.json": "a7f7b0ff999e18d96fe3f788a4b8393456849a6d7a071f8f3581734aaf069b1a"
+  },
+  "note": "Conditional on previously fitted and selected models. Does not quantify model-selection or training uncertainty."
+}
