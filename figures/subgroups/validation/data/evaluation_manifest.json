@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "split": "validation",
+  "test_evaluated": false,
+  "n_observations": 3467,
+  "n_model_variants": 31,
+  "n_subgroups": 332,
+  "n_result_rows": 10292,
+  "metrics": [
+    "mae",
+    "rmse",
+    "r2",
+    "spearman"
+  ],
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 42,
+  "bootstrap_unit": "homology_cluster_id",
+  "bootstrap_interval": "95% percentile",
+  "bootstrap_scope": "eligible subgroups only",
+  "global_mean_reference": "B0",
+  "species_ridge_reference": "B3",
+  "subgroup_manifest_sha256": "39072386dbbd4326c16da421e1e2d04a54c9868fe15e209ee51c2d213794bf66",
+  "prediction_manifest_sha256": "9afa9b3f18fd698199fffbff6730af56c39198be4e07cbf9cc2a9f6c57bb2745",
+  "output_sha256": {
+    "figures/subgroups/validation/data/subgroup_metrics.csv": "1beb2953d3400121fabce0c2c557e1bd56f7d4dd89183bbd6414c76f282a1cfb",
+    "figures/subgroups/validation/baseline/data/subgroup_metrics.csv": "888bbbbf5b014f98ea87c375d4e465bf4b241340f5c6544f3353b6bbb65657c1",
+    "figures/subgroups/validation/sequence/data/subgroup_metrics.csv": "9ad7150a1d57b1727231e4b292c4abd36607d72bc173c5f2cec148557baa489a"
+  }
+}
